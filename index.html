@@ -1,0 +1,1367 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>とうしクエスト｜毎日3分、投資の冒険</title>
+    <meta name="description" content="毎日3分・7問の短いレッスンで投資の基礎を学ぶ、ゲーム感覚の学習アプリ。超入門から株コースまで全21レッスン・147問。登録不要、進捗は端末内に保存されます。" />
+    <meta property="og:title" content="とうしクエスト｜毎日3分、投資の冒険" />
+    <meta property="og:description" content="投資の基礎をゲーム感覚で少しずつ。超入門「投資って何？」からチャートと判断、株コースまで全21レッスン・147問。登録不要。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:site_name" content="とうしクエスト" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="とうしクエスト｜毎日3分、投資の冒険" />
+    <meta name="twitter:description" content="毎日3分・7問で投資の基礎を学ぶ学習アプリ。超入門から株コースまで全21レッスン・147問。登録不要。" />
+    <meta name="theme-color" content="#3b4bd8" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233b4bd8'/%3E%3Cpolyline points='12,44 26,32 36,38 52,18' fill='none' stroke='%23ffffff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpolyline points='40,18 52,18 52,30' fill='none' stroke='%2358b531' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <!-- Vercel Web Analytics（匿名の利用統計）。スクリプトは同梱し、
+         Vercelにデプロイすると /_vercel/insights へ送信されます。 -->
+    <script defer src="data:application/javascript;base64,InVzZSBzdHJpY3QiOygoKT0+e3ZhciB0PSh0LGUpPT4oKT0+KHQmJihlPXQodD0wKSksZSksZT0odCxlKT0+KCk9PihlfHx0KChlPXtleHBvcnRzOnt9fSkuZXhwb3J0cyxlKSxlLmV4cG9ydHMpO2Z1bmN0aW9uIG4odCxlPWxvY2F0aW9uLmhyZWYpe2lmKHQpe2xldCBuPW5ldyBVUkwoZSk7aWYobi5wYXRobmFtZSE9PXQpcmV0dXJuIG4ucGF0aG5hbWU9dCxuLnNlYXJjaD0iIixuLmhyZWZ9cmV0dXJuIGV9ZnVuY3Rpb24gcigpe3JldHVybiEhKG5hdmlnYXRvci53ZWJkcml2ZXJ8fG5hdmlnYXRvci51c2VyQWdlbnQuaW5jbHVkZXMoIkhlYWRsZXNzIikpfXZhciBpPXQoKCk9Pnt9KTtmdW5jdGlvbiBhKHQsZSxuKXtsZXQgcj1sKCksaT1wKHQpLGE9clt0XSxvPXJbaV0sdT1hPT09ZT97Li4ubywuLi5ufTpuO2lmKGE9PT1lJiZmKG8sdSkpcmV0dXJuITE7bGV0e1tpXTpzLC4uLmN9PXI7cmV0dXJuIGQoey4uLmMsW3RdOmUsLi4uT2JqZWN0LmtleXModSkubGVuZ3RoJiZ7W2ldOnV9fSksITB9ZnVuY3Rpb24gbygpe2Qoe30pfWZ1bmN0aW9uIHUoKXtsZXR7dXNlcklkOnQsZ3JvdXBJZDplLHRyYWl0czpuLGdyb3VwVHJhaXRzOnJ9PWwoKSxpPXsuLi5ufTtmb3IobGV0W2Esb11vZiBPYmplY3QuZW50cmllcyhudWxsIT1yP3I6e30pKWlbYGdyb3VwXyR7YX1gXT1vO3JldHVybnsuLi50JiZ7dXNlcklkOnR9LC4uLmUmJntncm91cElkOmV9LC4uLk9iamVjdC5rZXlzKGkpLmxlbmd0aCYme3Byb3BzOml9fX1mdW5jdGlvbiBsKCl7aWYoZylyZXR1cm4gaDt0cnl7bGV0IHQ9bG9jYWxTdG9yYWdlLmdldEl0ZW0odik7aD10P3MoSlNPTi5wYXJzZSh0KSk6e319Y2F0Y2goZSl7fXJldHVybiBofWZ1bmN0aW9uIGQodCl7aD10O3RyeXt0LnVzZXJJZHx8dC5ncm91cElkP2xvY2FsU3RvcmFnZS5zZXRJdGVtKHYsSlNPTi5zdHJpbmdpZnkodCkpOmxvY2FsU3RvcmFnZS5yZW1vdmVJdGVtKHYpLGc9ITF9Y2F0Y2goZSl7Zz0hMH19ZnVuY3Rpb24gcyh0KXtyZXR1cm57Li4uInN0cmluZyI9PXR5cGVvZiB0LnVzZXJJZCYme3VzZXJJZDp0LnVzZXJJZCwuLi5jKHQudHJhaXRzKSYme3RyYWl0czp0LnRyYWl0c319LC4uLiJzdHJpbmciPT10eXBlb2YgdC5ncm91cElkJiZ7Z3JvdXBJZDp0Lmdyb3VwSWQsLi4uYyh0Lmdyb3VwVHJhaXRzKSYme2dyb3VwVHJhaXRzOnQuZ3JvdXBUcmFpdHN9fX19ZnVuY3Rpb24gYyh0KXtyZXR1cm4ib2JqZWN0Ij09dHlwZW9mIHQmJm51bGwhPT10JiYhQXJyYXkuaXNBcnJheSh0KX1mdW5jdGlvbiBwKHQpe3JldHVybiJ1c2VySWQiPT09dD8idHJhaXRzIjoiZ3JvdXBUcmFpdHMifWZ1bmN0aW9uIGYodD17fSxlPXt9KXtsZXQgbj1PYmplY3Qua2V5cyh0KTtyZXR1cm4gbi5sZW5ndGg9PT1PYmplY3Qua2V5cyhlKS5sZW5ndGgmJm4uZXZlcnkobj0+biBpbiBlJiZ0W25dPT09ZVtuXSl9dmFyIHYsaCxnLHk9dCgoKT0+e3Y9Il9fdmFfYXR0cmlidXRpb24iLGg9e30sZz0hMX0pO2UoKCk9PntpKCkseSgpLGZ1bmN0aW9uKCl7dmFyIHQ7bGV0IGU9IjAuMS4zIixpPXQ9PnQsbD1kb2N1bWVudCxkPWwuY3VycmVudFNjcmlwdDtpZihyKCkpcmV0dXJuO2xldCBzPW51bGwhPSh0PW51bGw9PWQ/dm9pZCAwOmQuZGF0YXNldCk/dDp7fSxjPXcocywidmlldyIpLHA9dyhzLCJldmVudCIpLGY9dyhzLCJzZXNzaW9uIiksdj13KHMsImlkZW50aWZ5IiksaD13KHMsImdyb3VwIiksZz1udWxsLHk9bnVsbCxfPSEwO2Z1bmN0aW9uIHcodCxlKXtyZXR1cm4gdFtgJHtlfUVuZHBvaW50YF18fCgiZW5kcG9pbnQiaW4gdD9gJHt0LmVuZHBvaW50fS8ke2V9YDpgJHtudWxsIT1kJiZkLnNyYy5pbmNsdWRlcygiL3ZhLyIpPyIvdmEiOiIvX3ZlcmNlbC9pbnNpZ2h0cyJ9LyR7ZX1gKX1hc3luYyBmdW5jdGlvbiBJKHQpe2lmKHQmJiFBcnJheS5pc0FycmF5KHQpKXJldHVybntwOnR9O2xldCBlPWwucXVlcnlTZWxlY3RvckFsbCgiW2RhdGEtZmxhZy12YWx1ZXNdIik7aWYoIWR8fCFlLmxlbmd0aClyZXR1cm47bGV0IG49bmV3IFVSTChkLnNyYykscj1uLnBhdGhuYW1lLnNwbGl0KCIvIiksaT1yLnBvcCgpO3JldHVybiBpJiZyLnB1c2goImZsYWdzIixpKSxuLnBhdGhuYW1lPXIuam9pbigiLyIpLGltcG9ydChuLmhyZWYpLnRoZW4obj0+bi5nYXRoZXIoZSx0KSl9YXN5bmMgZnVuY3Rpb24gbSh0LGUpe3RyeXthd2FpdCBmZXRjaCh0LHttZXRob2Q6IlBPU1QiLGtlZXBhbGl2ZTohMCxoZWFkZXJzOnsiQ29udGVudC1UeXBlIjoiYXBwbGljYXRpb24vanNvbiJ9LGJvZHk6SlNPTi5zdHJpbmdpZnkoZSl9KX1jYXRjaChuKXt9fWFzeW5jIGZ1bmN0aW9uIGsoe3R5cGU6dCxkYXRhOnIsb3B0aW9uczphfSl7dmFyIG87bGV0IGQ9bih5KSxmPW51bGw9PWE/dm9pZCAwOmEuX19jZHAsdj1sLnJlZmVycmVyLGg9aSh7dHlwZTp0LHVybDpkLHBheWxvYWQ6ciwuLi52b2lkIDAhPT1mJiZ7X19jZHA6Zn19KTtpZighMT09PWh8fG51bGw9PT1oKXJldHVybjtoJiYoZD1oLnVybCxyPW51bGwhPShvPWgucGF5bG9hZCk/bzpyLGY9aC5fX2NkcCk7bGV0IF89di5pbmNsdWRlcyhsb2NhdGlvbi5ob3N0KSx3PXtvOmQsc3Y6ZSxzZGtuOnMuc2RrbixzZGt2OnMuc2RrdiwuLi5nJiZ7ZHA6Z30sLi4ubnVsbCE9YSYmYS53aXRoUmVmZXJyZXImJiFfP3tyOnZ9Ont9LC4uLnUoKSwuLi4iZXZlbnQiPT09dCYmciYme2VuOnIubmFtZSxlZDpyLmRhdGF9LGY6YXdhaXQgSShudWxsPT1hP3ZvaWQgMDphLmZsYWdzKS5jYXRjaCgoKT0+e30pLC4uLnZvaWQgMCE9PWYmJntfX2NkcDpmfX07cmV0dXJuIG0oInBhZ2V2aWV3Ij09PXQ/YzpwLHcpfWFzeW5jIGZ1bmN0aW9uIGIodD17fSl7cmV0dXJuIGsoe3R5cGU6InBhZ2V2aWV3IixvcHRpb25zOnt3aXRoUmVmZXJyZXI6dC53aXRoUmVmZXJyZXIsX19jZHA6dC5fX2NkcH19KX1hc3luYyBmdW5jdGlvbiBTKHQsZSxuKXtyZXR1cm4gayh7dHlwZToiZXZlbnQiLGRhdGE6e25hbWU6dCxkYXRhOmV9LG9wdGlvbnM6e3dpdGhSZWZlcnJlcjohMCxmbGFnczpudWxsPT1uP3ZvaWQgMDpuLmZsYWdzLF9fY2RwOm51bGw9PW4/dm9pZCAwOm4uX19jZHB9fSl9YXN5bmMgZnVuY3Rpb24gUih0LHIsbyxsLGQpe3ZhciBjLHA7bGV0IGY9e3R5cGU6ImV2ZW50Iix1cmw6bih5KSxwYXlsb2FkOntuYW1lOnQsZGF0YTp7Li4ubCxbcl06b319LC4uLnZvaWQgMCE9PWQmJntfX2NkcDpkfX0sXz1pKGYpO2lmKCExPT09X3x8bnVsbD09PV8pcmV0dXJuO2xldCB3PV98fGY7ZD13Ll9fY2RwO2xldHtbcl06SSwuLi5rfT1udWxsIT0ocD1udWxsPT0oYz13LnBheWxvYWQpP3ZvaWQgMDpjLmRhdGEpP3A6e307aWYoInN0cmluZyIhPXR5cGVvZiBJfHwhSXx8IWEocixJLGspJiZ2b2lkIDA9PT1kKXJldHVybjtsZXQgYj17Li4ue286dy51cmwsc3Y6ZSxzZGtuOnMuc2RrbixzZGt2OnMuc2RrdiwuLi5nJiZ7ZHA6Z319LC4uLnUoKSxlbjp0LC4uLk9iamVjdC5rZXlzKGspLmxlbmd0aCYme2VkOmt9LC4uLnZvaWQgMCE9PWQmJntfX2NkcDpkfX07cmV0dXJuIG0oImlkZW50aWZ5Ij09PXQ/djpoLGIpfWFzeW5jIGZ1bmN0aW9uIE8oKXthd2FpdCBmZXRjaChmLHttZXRob2Q6IkdFVCIsa2VlcGFsaXZlOiEwfSkuY2F0Y2goKCk9Pnt9KX1mdW5jdGlvbiBqKHQpe3JldHVybiB0LnBhdGhuYW1lPT09bmV3IFVSTChBKS5wYXRobmFtZX1mdW5jdGlvbiBUKHQpe2xldCBlPXQ/InN0cmluZyI9PXR5cGVvZiB0P25ldyBVUkwodCxsb2NhdGlvbi5vcmlnaW4pOm5ldyBVUkwodC5ocmVmKTpudWxsOyFlfHxqKGUpfHxlLmhhc2gmJmooZSl8fGIoKX1sZXQgQT1uKCksTD0oKT0+e3ZhciB0O3dpbmRvdy52YT1mdW5jdGlvbih0LGUpeyJiZWZvcmVTZW5kIj09PXQ/aT1lOiJldmVudCI9PT10P2UmJlMoZS5uYW1lLGUuZGF0YSx7Li4uZS5vcHRpb25zLF9fY2RwOmUuX19jZHB9KToicGFnZXZpZXciPT09dD9lJiYoZS5yb3V0ZSYmKGc9ZS5yb3V0ZSksZS5wYXRoJiYoeT1lLnBhdGgpLGIoe3dpdGhSZWZlcnJlcjpfLF9fY2RwOmUuX19jZHB9KSxfPSExKToiaWRlbnRpZnkiPT09dD9udWxsIT1lJiZlLnVzZXJJZCYmUigiaWRlbnRpZnkiLCJ1c2VySWQiLGUudXNlcklkLGUudHJhaXRzLGUuX19jZHApOiJncm91cCI9PT10P251bGwhPWUmJmUuZ3JvdXBJZCYmUigiZ3JvdXAiLCJncm91cElkIixlLmdyb3VwSWQsZS50cmFpdHMsZS5fX2NkcCk6InJlc2V0IiE9PXR8fG8oKSwiZW5hYmxlQ29va2llIj09PXQmJk8oKX0sbnVsbD09KHQ9d2luZG93LnZhcSl8fHQuZm9yRWFjaCgoW3QsZV0pPT57d2luZG93LnZhKHQsZSl9KX07KCgpPT57aWYod2luZG93LnZhaXx8KHdpbmRvdy52YWk9ITAsTCgpLHMuZGlzYWJsZUF1dG9UcmFjaykpcmV0dXJuO2Ioe3dpdGhSZWZlcnJlcjohMH0pO2xldCB0PWhpc3RvcnkucHVzaFN0YXRlLmJpbmQoaGlzdG9yeSk7aGlzdG9yeS5wdXNoU3RhdGU9ZnVuY3Rpb24oLi4uZSl7dCguLi5lKTt0cnl7VChlWzJdKSxBPW4oKX1jYXRjaChyKXt9fSx3aW5kb3cuYWRkRXZlbnRMaXN0ZW5lcigicG9wc3RhdGUiLGZ1bmN0aW9uKCl7VChuKCkpLEE9bigpfSl9KSgpfSgpfSkoKX0pKCk7"></script>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #eef3ff;
+        --surface: #ffffff;
+        --text: #1b2340;
+        --dim: #5b6485;
+        --border: #d9e0f5;
+        --indigo: #3b4bd8;
+        --indigo-deep: #2a37a8;
+        --lime: #58b531;
+        --lime-deep: #3f8a20;
+        --coral: #ff6b5e;
+        --coral-deep: #c94a3f;
+        --amber: #f5a623;
+        --amber-deep: #c47f0a;
+        --amber-text: #4a3200;
+        --sky-soft: #dbe6ff;
+        --good-bg: #e4f6d8;
+        --bad-bg: #ffe3df;
+        --chart-bg: #fbfcff;
+        --chart-grid: #e3e9fa;
+        --candle-up: #e8483f;
+        --candle-down: #2f6fd0;
+        --locked: #aab3cc;
+        --locked-edge: #868fb0;
+        --flame: #f97316;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #12172e;
+          --surface: #1d2445;
+          --text: #eef1ff;
+          --dim: #a3abd0;
+          --border: #323c6e;
+          --indigo: #5a6bf0;
+          --indigo-deep: #4253c9;
+          --lime: #6fce4a;
+          --lime-deep: #4da332;
+          --coral: #ff8577;
+          --coral-deep: #c94a3f;
+          --amber: #ffb63d;
+          --amber-deep: #c47f0a;
+          --sky-soft: #2a3468;
+          --good-bg: #23401c;
+          --bad-bg: #4d2622;
+          --chart-bg: #171e3c;
+          --chart-grid: #2a3468;
+          --candle-up: #ff6b5e;
+          --candle-down: #5b9bf5;
+          --locked: #4a5480;
+          --locked-edge: #39436e;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: ui-rounded, "Hiragino Maru Gothic ProN", "Hiragino Sans",
+          "Yu Gothic UI", "Noto Sans JP", system-ui, sans-serif;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, summary, input, textarea { font: inherit; }
+      button { cursor: pointer; border: none; background: none; color: inherit; min-height: 2.25rem; }
+      button:disabled { cursor: not-allowed; }
+      a { color: inherit; }
+      .wrap { max-width: 36rem; margin: 0 auto; padding: 0 1rem; }
+      .num { font-variant-numeric: tabular-nums; }
+      svg.ic { flex-shrink: 0; display: inline-block; vertical-align: middle; }
+
+      /* Chunky game-style button: solid face, darker bottom edge. */
+      .btn-chunk {
+        box-shadow: 0 4px 0 var(--btn-edge, var(--indigo-deep));
+        transition: transform 60ms ease, box-shadow 60ms ease, filter 120ms ease;
+      }
+      .btn-chunk:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--btn-edge, var(--indigo-deep)); }
+      .btn-chunk:disabled { filter: grayscale(0.4) opacity(0.55); box-shadow: 0 4px 0 var(--border); }
+      .btn {
+        display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+        width: 100%; border-radius: 1rem; padding: 0.875rem 1rem;
+        font-size: 1.125rem; font-weight: 800; text-align: center;
+      }
+      .btn-indigo { background: var(--indigo); color: #fff; }
+      .btn-lime { background: var(--lime); color: #fff; --btn-edge: var(--lime-deep); }
+      .btn-coral { background: var(--coral); color: #fff; --btn-edge: var(--coral-deep); }
+      .btn-amber { background: var(--amber); color: var(--amber-text); --btn-edge: var(--amber-deep); }
+      .btn-surface { background: var(--surface); color: var(--text); --btn-edge: var(--border); }
+      .btn-sky { background: var(--sky-soft); color: var(--indigo); --btn-edge: var(--border); }
+      @media (prefers-color-scheme: dark) { .btn-sky { color: var(--text); } }
+
+      @keyframes pop-in { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+      .pop-in { animation: pop-in 220ms ease-out; }
+      @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+      .bob { animation: bob 1.6s ease-in-out infinite; }
+      @media (prefers-reduced-motion: reduce) {
+        .pop-in, .bob { animation: none; }
+        .btn-chunk, .node { transition: none; }
+      }
+
+      header.bar {
+        position: sticky; top: 0; z-index: 10;
+        background: color-mix(in srgb, var(--bg) 95%, transparent);
+        backdrop-filter: blur(6px);
+        padding-top: env(safe-area-inset-top, 0px);
+      }
+      header.bar.bordered { border-bottom: 1px solid var(--border); }
+      .bar-in { display: flex; align-items: center; gap: 0.5rem; padding-top: 0.75rem; padding-bottom: 0.75rem; }
+      .pill {
+        display: flex; align-items: center; gap: 0.375rem;
+        background: var(--surface); border-radius: 999px;
+        padding: 0.375rem 0.75rem; font-weight: 800; white-space: nowrap;
+      }
+      .pill:disabled { opacity: 0.45; }
+      .icon-btn {
+        display: flex; align-items: center; justify-content: center;
+        width: 2.5rem; height: 2.5rem; flex-shrink: 0;
+        border-radius: 999px; background: var(--surface); color: var(--dim);
+      }
+
+      .hero { margin-top: 1rem; background: var(--indigo); color: #fff; border-radius: 1.5rem; padding: 1.25rem; box-shadow: 0 10px 24px rgba(27,35,64,0.18); }
+      .hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
+      .hero-kicker { padding-top: 0.375rem; font-size: 0.875rem; font-weight: 700; opacity: 0.85; margin: 0; }
+      .info-link {
+        display: flex; align-items: center; gap: 0.25rem; flex-shrink: 0;
+        background: rgba(255,255,255,0.2); color: #fff; border-radius: 999px;
+        padding: 0.375rem 0.75rem; font-size: 0.875rem; font-weight: 800; min-height: 2.25rem;
+      }
+      .hero h1 { margin: 0.25rem 0 0; font-size: 1.875rem; font-weight: 800; line-height: 1.35; }
+      .beta-badge { margin-left: 0.5rem; vertical-align: middle; background: rgba(255,255,255,0.2); border-radius: 999px; padding: 0.125rem 0.625rem; font-size: 0.75rem; font-weight: 800; white-space: nowrap; }
+      .hero p.lead { margin: 0.5rem 0 0; font-size: 0.875rem; line-height: 1.7; opacity: 0.92; }
+      .progress-row { display: flex; align-items: center; gap: 0.75rem; margin-top: 1rem; }
+      .progress { height: 0.875rem; flex: 1; overflow: hidden; border-radius: 999px; background: rgba(255,255,255,0.25); }
+      .progress > div { height: 100%; border-radius: 999px; background: var(--lime); transition: width 300ms ease; }
+      .progress.sm { height: 0.75rem; }
+      .progress.sm > div { background: #fff; }
+      .progress.quiz { height: 1rem; background: var(--border); }
+      .progress.quiz > div { background: var(--lime); }
+      .hero .today { margin: 0.75rem 0 0; font-size: 0.875rem; font-weight: 700; }
+      .hero .continue { margin-top: 1rem; background: #fff; color: var(--indigo); --btn-edge: rgba(0,0,0,0.25); font-size: 1rem; flex-wrap: wrap; }
+
+      .review-banner {
+        margin-top: 1rem; display: flex; align-items: center; gap: 0.75rem; width: 100%;
+        background: var(--amber); color: var(--amber-text); --btn-edge: var(--amber-deep);
+        border-radius: 1.5rem; padding: 1rem; text-align: left;
+      }
+      .review-banner .t { display: block; font-size: 1.125rem; font-weight: 800; }
+      .review-banner .s { display: block; font-size: 0.875rem; font-weight: 700; opacity: 0.8; }
+
+      .section-head { margin-top: 2rem; border-radius: 1.5rem; padding: 1.25rem; color: #fff; box-shadow: 0 10px 24px rgba(27,35,64,0.15); }
+      .section-head.locked { opacity: 0.75; }
+      .section-head .row { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+      .section-head .label { font-size: 0.875rem; font-weight: 800; opacity: 0.9; margin: 0; }
+      .section-head h2 { margin: 0.25rem 0 0; font-size: 1.25rem; font-weight: 800; line-height: 1.4; }
+      .section-head .desc { margin: 0.375rem 0 0; font-size: 0.875rem; line-height: 1.7; opacity: 0.92; }
+      .state-badge { display: flex; align-items: center; gap: 0.25rem; background: rgba(255,255,255,0.2); border-radius: 999px; padding: 0.125rem 0.625rem; font-size: 0.75rem; font-weight: 800; white-space: nowrap; }
+
+      .path { position: relative; padding: 0.5rem 0; }
+      .path::before { content: ""; position: absolute; top: 2rem; bottom: 2rem; left: 50%; width: 4px; transform: translateX(-50%); border-radius: 2px; background: var(--border); }
+      .path ol { position: relative; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+      .path li { display: flex; justify-content: center; padding: 0.75rem 0; }
+      .node-col { display: flex; flex-direction: column; align-items: center; }
+      .start-tag { margin-bottom: 0.375rem; background: var(--surface); color: var(--indigo); border-radius: 0.75rem; padding: 0.25rem 0.75rem; font-size: 0.875rem; font-weight: 800; box-shadow: 0 2px 8px rgba(27,35,64,0.12); }
+      .node {
+        display: flex; align-items: center; justify-content: center;
+        width: 5rem; height: 5rem; border-radius: 999px; color: #fff;
+        box-shadow: 0 6px 0 var(--node-edge, var(--indigo-deep));
+        transition: transform 60ms ease, box-shadow 60ms ease;
+      }
+      .node:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 2px 0 var(--node-edge, var(--indigo-deep)); }
+      .node.done { background: var(--lime); --node-edge: var(--lime-deep); }
+      .node.current { background: var(--indigo); --node-edge: var(--indigo-deep); outline: 5px solid var(--sky-soft); }
+      .node.open { background: var(--indigo); --node-edge: var(--indigo-deep); }
+      .node.locked { background: var(--locked); --node-edge: var(--locked-edge); cursor: not-allowed; }
+      .node-label { margin-top: 0.5rem; width: 12rem; max-width: 70vw; text-align: center; }
+      .node-label .t { margin: 0; font-weight: 800; line-height: 1.45; }
+      .node-label .s { margin: 0.125rem 0 0; font-size: 0.75rem; font-weight: 700; color: var(--dim); line-height: 1.5; }
+
+      .coming { margin-top: 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+      .coming .card { background: var(--surface); border-radius: 1.5rem; padding: 1rem; opacity: 0.85; }
+      .coming .name { margin: 0; font-weight: 800; }
+      .coming .detail { margin: 0.125rem 0 0; font-size: 0.75rem; font-weight: 700; color: var(--dim); }
+      .soon { margin-top: 0.5rem; display: inline-block; background: var(--sky-soft); color: var(--indigo); border-radius: 999px; padding: 0.125rem 0.625rem; font-size: 0.75rem; font-weight: 800; }
+      @media (prefers-color-scheme: dark) { .soon, .start-tag { color: var(--text); } }
+
+      footer.home-foot { margin-top: 2.5rem; text-align: center; }
+      footer.home-foot p { margin: 0; font-size: 0.75rem; line-height: 1.8; color: var(--dim); }
+      footer.home-foot a { font-weight: 700; text-underline-offset: 2px; }
+      .foot-link { margin-top: 0.75rem; padding: 0.5rem 0.75rem; font-size: 0.875rem; font-weight: 700; color: var(--dim); text-decoration: underline; text-underline-offset: 4px; min-height: 2.25rem; }
+
+      .runner-title { margin: 0; font-size: 0.875rem; font-weight: 800; color: var(--dim); }
+      .runner-title.trunc { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .q-head { margin-top: 0.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+      .tag { display: inline-block; background: var(--sky-soft); color: var(--indigo); border-radius: 999px; padding: 0.25rem 0.75rem; font-size: 0.75rem; font-weight: 800; }
+      @media (prefers-color-scheme: dark) { .tag { color: var(--text); } }
+      .intro-link { display: flex; align-items: center; gap: 0.25rem; background: var(--surface); color: var(--indigo); border-radius: 999px; padding: 0.25rem 0.75rem; font-size: 0.75rem; font-weight: 800; box-shadow: 0 1px 4px rgba(27,35,64,0.1); min-height: 2.25rem; }
+      @media (prefers-color-scheme: dark) { .intro-link { color: var(--text); } }
+      h1.q { margin: 0.75rem 0 0; font-size: 1.375rem; font-weight: 800; line-height: 1.6; }
+      figure.chart { margin: 1rem 0 0; overflow: hidden; border-radius: 1.5rem; box-shadow: 0 1px 4px rgba(27,35,64,0.08); }
+      figure.chart svg { display: block; width: 100%; height: auto; }
+      figure.chart figcaption { background: var(--surface); padding: 0.5rem 1rem; font-size: 0.75rem; font-weight: 700; color: var(--dim); }
+      .choices { margin-top: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem; }
+      .choice {
+        display: flex; align-items: center; gap: 0.75rem; width: 100%; text-align: left;
+        border: 3px solid var(--border); background: var(--surface); color: var(--text);
+        border-radius: 1rem; padding: 0.875rem 1rem; font-size: 1rem; font-weight: 700; line-height: 1.6;
+        box-shadow: 0 3px 0 var(--border); transition: background-color 120ms ease, border-color 120ms ease;
+      }
+      .choice .mark { display: flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; flex-shrink: 0; border-radius: 0.5rem; background: var(--bg); font-weight: 800; }
+      .choice.selected { border-color: var(--indigo); background: var(--sky-soft); }
+      .choice.correct { border-color: var(--lime); background: var(--good-bg); box-shadow: none; }
+      .choice.wrong { border-color: var(--coral); background: var(--bad-bg); box-shadow: none; }
+      .choice.dimmed { color: var(--dim); opacity: 0.7; box-shadow: none; }
+      .choice:disabled { cursor: default; }
+
+      .runner-foot {
+        position: sticky; bottom: 0; border-top: 1px solid var(--border); background: var(--surface);
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      .runner-foot.good { border-top-color: var(--lime); background: var(--good-bg); }
+      .runner-foot.bad { border-top-color: var(--coral); background: var(--bad-bg); }
+      .runner-foot .in { padding-top: 1rem; padding-bottom: 1rem; }
+      .verdict { display: flex; align-items: center; gap: 0.5rem; margin: 0; font-size: 1.125rem; font-weight: 800; line-height: 1.5; }
+      .explain { margin: 0.5rem 0 0; max-height: 9rem; overflow-y: auto; font-size: 0.875rem; font-weight: 700; line-height: 1.75; }
+      .runner-foot .btn { margin-top: 0.75rem; }
+      .runner-foot .btn:first-child { margin-top: 0; }
+
+      .confirm-box { margin-top: 0.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; background: var(--surface); border-radius: 1.5rem; padding: 1rem; box-shadow: 0 4px 16px rgba(27,35,64,0.12); }
+      .confirm-box p { flex: 1; min-width: 12rem; margin: 0; font-weight: 800; }
+      .confirm-box .btn { width: auto; padding: 0.5rem 1rem; font-size: 1rem; }
+
+      .intro-card { background: var(--surface); border-radius: 1.5rem; padding: 1rem; box-shadow: 0 1px 4px rgba(27,35,64,0.06); }
+      .intro-card + .intro-card { margin-top: 0.625rem; }
+      .intro-card .head { display: flex; align-items: center; gap: 0.625rem; margin: 0; }
+      .intro-card .n { display: flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; flex-shrink: 0; border-radius: 999px; background: var(--sky-soft); color: var(--indigo); font-size: 0.875rem; font-weight: 800; }
+      @media (prefers-color-scheme: dark) { .intro-card .n { color: var(--text); } }
+      .intro-card .t { font-weight: 800; line-height: 1.45; }
+      .intro-card .b { margin: 0.5rem 0 0; font-size: 0.9375rem; line-height: 1.8; }
+
+      .result-hero { margin-top: 2rem; display: flex; flex-direction: column; align-items: center; text-align: center; }
+      .trophy { display: flex; align-items: center; justify-content: center; width: 6rem; height: 6rem; border-radius: 999px; background: var(--amber); color: #fff; box-shadow: 0 10px 24px rgba(27,35,64,0.18); }
+      .result-hero h1 { margin: 1rem 0 0; font-size: 1.875rem; font-weight: 800; }
+      .result-hero p { margin: 0.5rem 0 0; font-weight: 700; color: var(--dim); line-height: 1.7; }
+      .stat-grid { margin-top: 1.5rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; text-align: center; }
+      .stat { background: var(--surface); border-radius: 1.5rem; padding: 1rem 0.5rem; }
+      .stat .k { margin: 0; display: flex; align-items: center; justify-content: center; gap: 0.25rem; font-size: 0.75rem; font-weight: 800; color: var(--dim); }
+      .stat .v { margin: 0.25rem 0 0; font-size: 1.5rem; font-weight: 800; }
+      .stat .v small { font-size: 1rem; color: var(--dim); }
+      .note-center { margin: 0.75rem 0 0; text-align: center; font-size: 0.875rem; font-weight: 700; color: var(--dim); }
+      .wrong-list { margin-top: 1.5rem; background: var(--surface); border-radius: 1.5rem; padding: 1rem; }
+      .wrong-list h2 { margin: 0; font-size: 1rem; font-weight: 800; }
+      .wrong-list ul { margin: 0.5rem 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.375rem; font-size: 0.875rem; font-weight: 700; color: var(--dim); line-height: 1.6; }
+      .stack { margin-top: 2rem; display: flex; flex-direction: column; gap: 0.75rem; }
+
+      .info-card { margin-top: 1rem; background: var(--surface); border-radius: 1.5rem; padding: 1.25rem; box-shadow: 0 1px 4px rgba(27,35,64,0.06); }
+      .info-card.danger { background: var(--bad-bg); box-shadow: none; }
+      .info-card h2 { margin: 0; display: flex; align-items: center; gap: 0.5rem; font-size: 1.125rem; font-weight: 800; }
+      .info-card h2 .ic { color: var(--indigo); }
+      .info-card.danger h2 .ic { color: var(--coral); }
+      .info-card .body { margin-top: 0.625rem; font-size: 0.9375rem; line-height: 1.8; }
+      .info-card .body p { margin: 0; }
+      .info-card .body p + p { margin-top: 0.5rem; }
+      .info-card ul, .info-card ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.375rem; font-weight: 700; }
+      .info-card ol.num-list { list-style: decimal; padding-left: 1.25rem; }
+      .info-card .sub { font-size: 0.875rem; font-weight: 700; color: var(--dim); }
+      .info-card .date { margin-top: 0.5rem; font-size: 0.875rem; font-weight: 700; color: var(--dim); }
+      .info-card a { font-weight: 800; text-underline-offset: 2px; }
+      .section-block + .section-block { margin-top: 0.75rem; }
+      .section-block .name { font-weight: 800; }
+      .section-block .count { margin-left: 0.5rem; font-size: 0.875rem; font-weight: 700; color: var(--dim); }
+      .section-block ol { margin-top: 0.375rem; font-size: 0.875rem; gap: 0.125rem; }
+      .grid2 { margin-top: 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.625rem; }
+      .grid2 .btn, .info-card .btn { font-size: 1rem; padding-top: 0.75rem; padding-bottom: 0.75rem; }
+      .mt { margin-top: 0.625rem; }
+      .mt4 { margin-top: 1rem; }
+      details.paste { margin-top: 0.75rem; }
+      details.paste summary { cursor: pointer; padding: 0.5rem 0; font-size: 0.875rem; font-weight: 800; color: var(--indigo); min-height: 2.25rem; }
+      @media (prefers-color-scheme: dark) { details.paste summary { color: var(--text); } }
+      textarea.paste-box {
+        margin-top: 0.375rem; width: 100%; border: 2px solid var(--border); border-radius: 1rem;
+        background: var(--bg); color: var(--text); padding: 0.75rem; font-size: 0.875rem; font-weight: 700;
+      }
+      .msg-error { margin-top: 0.75rem; font-weight: 800; color: var(--coral); }
+      .msg-ok { margin-top: 0.75rem; font-weight: 800; color: var(--lime-deep); }
+      .pending-box { margin-top: 1rem; background: var(--bg); border-radius: 1rem; padding: 1rem; }
+      .pending-box.danger { background: var(--bad-bg); }
+      .pending-box .t { margin: 0; font-weight: 800; }
+      .pending-box .s { margin: 0.375rem 0 0; font-size: 0.875rem; font-weight: 700; line-height: 1.7; }
+      .pending-box .warn { color: var(--coral); }
+      .pending-box .row { margin-top: 0.75rem; display: flex; gap: 0.625rem; }
+      .pending-box .row .btn { flex: 1; }
+      .hidden-input { display: none; }
+
+      .guide-overlay {
+        position: fixed; inset: 0; z-index: 20; display: flex; align-items: flex-end; justify-content: center;
+        background: rgba(0,0,0,0.5); padding: 1rem;
+        padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      @media (min-width: 640px) { .guide-overlay { align-items: center; } }
+      .guide { max-height: 88dvh; width: 100%; max-width: 28rem; overflow-y: auto; background: var(--surface); color: var(--text); border-radius: 1.5rem; padding: 1.25rem; box-shadow: 0 20px 48px rgba(0,0,0,0.3); }
+      .guide .kicker { margin: 0; font-size: 0.875rem; font-weight: 800; color: var(--indigo); }
+      @media (prefers-color-scheme: dark) { .guide .kicker { color: var(--text); } }
+      .guide h2 { margin: 0.25rem 0 0; font-size: 1.5rem; font-weight: 800; line-height: 1.4; }
+      .guide .lead { margin: 0.5rem 0 0; font-size: 0.9375rem; line-height: 1.8; }
+      .guide ul { margin: 0.75rem 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9375rem; font-weight: 700; line-height: 1.7; }
+      .guide .risk { margin-top: 1rem; background: var(--bad-bg); border-radius: 1rem; padding: 0.875rem; }
+      .guide .risk .t { margin: 0; display: flex; align-items: center; gap: 0.375rem; font-weight: 800; }
+      .guide .risk .t .ic { color: var(--coral); }
+      .guide .risk .b { margin: 0.25rem 0 0; font-size: 0.875rem; font-weight: 700; line-height: 1.75; }
+      .guide .actions { margin-top: 1.25rem; display: flex; flex-direction: column; gap: 0.625rem; }
+      .guide .actions .btn { font-size: 1rem; }
+      .guide .foot { margin: 0.75rem 0 0; text-align: center; font-size: 0.75rem; font-weight: 700; color: var(--dim); }
+      main.page { padding-bottom: 4rem; }
+      .spacer-safe { padding-top: env(safe-area-inset-top, 0px); }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript>
+      <p style="padding:2rem 1rem;text-align:center;font-weight:700;">
+        とうしクエストを遊ぶにはJavaScriptを有効にしてください。
+      </p>
+    </noscript>
+    <script>
+"use strict";
+/* とうしクエスト 公開ベータ版
+   登録なし・サーバー保存なし。進捗・XP・連続日数・復習キューは
+   この端末のブラウザ（localStorage）にだけ保存されます。 */
+var ICONS = {"flame":"<path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\"/>","zap":"<path d=\"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z\"/>","rotate-ccw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","info":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>","play":"<polygon points=\"6 3 20 12 6 21 6 3\"/>","lock":"<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>","check":"<path d=\"M20 6 9 17l-5-5\"/>","x":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","trophy":"<path d=\"M6 9H4.5a2.5 2.5 0 0 1 0-5H6\"/><path d=\"M18 9h1.5a2.5 2.5 0 0 0 0-5H18\"/><path d=\"M4 22h16\"/><path d=\"M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22\"/><path d=\"M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22\"/><path d=\"M18 2H6v7a6 6 0 0 0 12 0V2Z\"/>","arrow-left":"<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>","book-open":"<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>","download":"<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"7 10 12 15 17 10\"/><line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\"/>","upload":"<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"17 8 12 3 7 8\"/><line x1=\"12\" x2=\"12\" y1=\"3\" y2=\"15\"/>","copy":"<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>","triangle-alert":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>","sprout":"<path d=\"M7 20h10\"/><path d=\"M10 20c5.5-2.5.8-6.4 3-10\"/><path d=\"M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z\"/><path d=\"M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z\"/>","layout-grid":"<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"/>","building-2":"<path d=\"M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z\"/><path d=\"M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2\"/><path d=\"M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2\"/><path d=\"M10 6h4\"/><path d=\"M10 10h4\"/><path d=\"M10 14h4\"/><path d=\"M10 18h4\"/>","layers":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>","piggy-bank":"<path d=\"M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z\"/><path d=\"M2 9v1c0 1.1.9 2 2 2h1\"/><path d=\"M16 11h.01\"/>","scale":"<path d=\"m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z\"/><path d=\"m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z\"/><path d=\"M7 21h10\"/><path d=\"M12 3v18\"/><path d=\"M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2\"/>","shield-check":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>","bar-chart-3":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M18 17V9\"/><path d=\"M13 17V5\"/><path d=\"M8 17v-3\"/>","trending-up":"<polyline points=\"22 7 13.5 15.5 8.5 10.5 2 17\"/><polyline points=\"16 7 22 7 22 13\"/>","shield":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/>","wallet":"<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\"/><path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\"/>","newspaper":"<path d=\"M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2\"/><path d=\"M18 14h-8\"/><path d=\"M15 18h-5\"/><path d=\"M10 6h8v4h-8V6Z\"/>","target":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>","arrow-left-right":"<path d=\"M8 3 4 7l4 4\"/><path d=\"M4 7h16\"/><path d=\"m16 21 4-4-4-4\"/><path d=\"M20 17H4\"/>","file-text":"<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"/><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>","clipboard-check":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"m9 14 2 2 4-4\"/>","scroll-text":"<path d=\"M15 12h-5\"/><path d=\"M15 8h-5\"/><path d=\"M19 17V5a2 2 0 0 0-2-2H4\"/><path d=\"M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3\"/>","shield-alert":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"M12 8v4\"/><path d=\"M12 16h.01\"/>"};
+var SECTIONS = [{"id":0,"label":"セクション0","title":"超入門：投資って何？","description":"投資の本の最初の章のように、超基本から。説明カードを読んでから確認問題に答えます。","lessons":[{"id":8,"section":0,"number":1,"title":"投資って何？","goal":"投資と預金の違い、増えることも減ることもあることをつかむ","intro":[{"title":"投資は「お金に働いてもらう」こと","body":"投資とは、将来増える可能性に期待して、会社や事業などにお金を出すことです。会社が成長すれば、その分け前としてお金が増えることがあります。"},{"title":"預金との一番の違い","body":"銀行預金は元本（預けたお金そのもの）が守られる仕組みで、利息は少なめです。投資は元本が保証されず、増えることも減ることもあります。"},{"title":"増える仕組みと、減る可能性","body":"会社の業績が伸びたり、配当（利益の分け前）や利息を受け取ったりして増えます。逆に業績が悪くなれば、値段が下がって元本割れ（預けた額より減ること）も起こります。"}],"questions":[{"id":"0-1-1","kind":"basic","tag":"投資の基本","prompt":"「投資」を平たく言うと、どれ？","choices":["お金を使わずに、家にしまっておくこと","借りたお金を、返すこと","将来増える可能性に期待して、会社などにお金を出すこと","銀行にお金を預けて、必ず増やすこと"],"answer":2,"explanation":"投資は、将来増える可能性に期待してお金を出すことです。「必ず増える」ものではないのが大事なポイントです。"},{"id":"0-1-2","kind":"basic","tag":"預金との違い","prompt":"銀行預金と投資の違いとして正しいのは？","choices":["預金は元本が守られる仕組みで、投資は元本が保証されない","投資のほうが、預金より必ず安全","違いは名前だけで、中身は同じ","預金も投資も、元本は必ず守られる"],"answer":0,"explanation":"預金は元本が守られる代わりに利息は少なめです。投資は増える可能性と引き換えに、減る可能性も引き受けます。"},{"id":"0-1-3","kind":"basic","tag":"投資の基本","prompt":"「元本割れ」とは、どういう状態？","choices":["お金を引き出せなくなった状態","利益が大きく増えた状態","税金がかからなくなった状態","出したお金より、金額が減ってしまった状態"],"answer":3,"explanation":"元本割れは、投資した金額より今の金額が少なくなっている状態です。投資では誰にでも起こりうることです。"},{"id":"0-1-4","kind":"basic","tag":"投資の基本","prompt":"投資でお金が増える仕組みとして、当てはまるのは？","choices":["値段が下がるほど、自動で増える","会社の業績が伸びて、株の値段が上がる","何もしなくても、毎日必ず増える","国が全員に同じ金額を配る"],"answer":1,"explanation":"会社の成長や、配当・利息の受け取りが増える仕組みです。逆に業績が悪くなれば減ることもあります。"},{"id":"0-1-5","kind":"basic","tag":"投資の基本","prompt":"投資について、正しい言い方はどれ？","choices":["長く続ければ、絶対に増える","プロに任せれば、絶対に減らない","増える可能性も、減る可能性もある","始めた人の全員が、必ず得をする"],"answer":2,"explanation":"「絶対」「必ず」と言える投資はありません。増える可能性と減る可能性の両方があるのが投資です。"},{"id":"0-1-6","kind":"chart","tag":"値段の動き","prompt":"このグラフは、値段が全体としてどう動いている？","choices":["上がっている","まったく動いていない","値段が表示されていない","下がっている"],"answer":0,"explanation":"細かく上下しながらも、全体としては右肩上がりです。投資の値段はこのように上下しながら動きます。","chart":{"candles":[[1000,1018,992,1010],[1010,1024,1000,1006],[1006,1040,1000,1032],[1032,1046,1022,1028],[1028,1064,1024,1056],[1056,1070,1046,1050],[1050,1088,1046,1080],[1080,1094,1070,1076],[1076,1112,1072,1104],[1104,1120,1096,1114]]}},{"id":"0-1-7","kind":"review","tag":"振り返り","prompt":"投資に使うお金として、向いているのはどれ？","choices":["来月の家賃に使うお金","生活費のすべて","借りてきたお金","当面使う予定のない、余っているお金"],"answer":3,"explanation":"投資は減る可能性があるので、生活に必要なお金ではなく、当面使わない余剰資金（余っているお金）で始めるのが基本です。"}]},{"id":9,"section":0,"number":2,"title":"投資の種類","goal":"株・投資信託・債券・FX・仮想通貨の大まかな違いを知る","intro":[{"title":"株と投資信託","body":"株は「会社の持ち分」を買うことです。投資信託は、多くの人から集めたお金をプロがまとめて運用し、株や債券の詰め合わせを買う仕組みです。"},{"title":"債券は「お金を貸す」こと","body":"債券は、国や会社にお金を貸して利息を受け取る仕組みです。満期（返してもらう約束の日）には元本が返る約束ですが、貸した相手が破綻すれば返らないこともあります。"},{"title":"FXと仮想通貨","body":"FXは円とドルなどの通貨を交換して値動きを狙う取引、仮想通貨（暗号資産）はインターネット上のデジタル資産です。どちらも値動きが大きく、会社の利益の分け前をもらう仕組みではありません。"}],"questions":[{"id":"0-2-1","kind":"basic","tag":"投資の種類","prompt":"「会社の持ち分」を買う投資はどれ？","choices":["債券","株","FX","預金"],"answer":1,"explanation":"株は会社の所有権の一部（持ち分）です。会社が成長すれば、その分け前を受け取れる可能性があります。"},{"id":"0-2-2","kind":"basic","tag":"投資の種類","prompt":"投資信託を平たく言うと、どれ？","choices":["1つの会社の株だけを買うこと","国にお金を貸すこと","多くの人のお金を集めて、プロがまとめて運用する詰め合わせ","通貨を交換する取引"],"answer":2,"explanation":"投資信託は、集めたお金をプロが運用する「詰め合わせパック」です。中身は株や債券など商品によって違います。"},{"id":"0-2-3","kind":"basic","tag":"投資の種類","prompt":"債券とは、どういう仕組み？","choices":["国や会社にお金を貸して、利息を受け取る","会社の持ち分を買う","ドルと円を交換する","デジタル資産を買う"],"answer":0,"explanation":"債券は「お金を貸す」側になる仕組みです。利息を受け取り、満期には元本が返る約束になっています。"},{"id":"0-2-4","kind":"basic","tag":"投資の種類","prompt":"債券でも、元本が返らないことがあるのはどんなとき？","choices":["値段が上がったとき","利息を受け取ったとき","満期が来たとき","貸した国や会社が破綻したとき"],"answer":3,"explanation":"貸した相手が破綻すれば、元本や利息が返らないことがあります。債券にもリスクはあります。"},{"id":"0-2-5","kind":"basic","tag":"投資の種類","prompt":"FXとは、どんな取引？","choices":["会社の株を買う取引","円とドルなどの通貨を交換して、値動きを狙う取引","国にお金を貸す取引","詰め合わせを買う取引"],"answer":1,"explanation":"FXは通貨同士の交換レートの動きを狙う取引です。会社の成長の分け前をもらう仕組みではありません。"},{"id":"0-2-6","kind":"basic","tag":"投資の種類","prompt":"仮想通貨（暗号資産）の特徴として正しいのは？","choices":["値動きが小さく、元本が保証されている","国の保証があり、必ず増える","インターネット上のデジタル資産で、値動きが大きいことがある","会社の配当が必ずもらえる"],"answer":2,"explanation":"仮想通貨はデジタル資産で、短期間に大きく値段が動くことがあります。元本の保証はありません。"},{"id":"0-2-7","kind":"review","tag":"振り返り","prompt":"投資の種類について、正しい考え方はどれ？","choices":["種類ごとに仕組みも値動きの大きさも違うので、違いを知って選ぶ","全部同じ仕組みなので、どれを選んでも同じ","値動きが大きいものほど、必ず得をする","種類は多いほど、必ず安全になる"],"answer":0,"explanation":"株・投資信託・債券・FX・仮想通貨は仕組みがそれぞれ違います。まず違いを知ることが、選ぶための第一歩です。"}]},{"id":10,"section":0,"number":3,"title":"株って何？","goal":"会社の持ち分、配当、株主優待の基礎を知る","intro":[{"title":"株は「会社の持ち分」","body":"株を買うと、その会社の所有者（株主）の一人になります。株主総会で会社の大事な決定に投票できる権利（議決権）も持ちます。"},{"title":"株価はなぜ動く？","body":"株価は、買いたい人と売りたい人のバランスで決まります。会社の業績が良くなりそうだと買いたい人が増えて上がり、悪くなりそうだと下がります。"},{"title":"配当と株主優待","body":"配当は、会社の利益の一部を株主に分けるお金です。株主優待は、自社商品や割引券などの特典です。どちらも会社によってあり・なしがあり、金額や内容が保証されるものではありません。"}],"questions":[{"id":"0-3-1","kind":"basic","tag":"株の基本","prompt":"株を買うと、どうなる？","choices":["会社の社員になる","会社の商品を無料でもらえる約束になる","会社にお金を貸したことになる","その会社の所有者（株主）の一人になる"],"answer":3,"explanation":"株は会社の持ち分なので、買うと株主の一人になります。会社にお金を貸すのは債券の方です。"},{"id":"0-3-2","kind":"basic","tag":"株の基本","prompt":"株主が持つ権利として、当てはまるのは？","choices":["社長を自由に決められる権利","株主総会で会社の大事な決定に投票できる権利","株価を自分で決められる権利","会社の商品をいつでも無料でもらえる権利"],"answer":1,"explanation":"株主には議決権があり、株主総会で投票できます。持っている株数に応じた影響力になります。"},{"id":"0-3-3","kind":"basic","tag":"株価の動き","prompt":"株価が上がりやすいのは、どんなとき？","choices":["国が株価を上げるよう命令したとき","売りたい人だけが増えたとき","会社の業績が良くなりそうで、買いたい人が増えたとき","会社が毎朝、値段を高く決めたとき"],"answer":2,"explanation":"株価は買いたい人と売りたい人のバランスで決まります。業績への期待が高まると買いたい人が増えます。"},{"id":"0-3-4","kind":"basic","tag":"配当","prompt":"「配当」とは何？","choices":["会社の利益の一部を、株主に分けるお金","国からもらえる補助金","株価が下がったときの補償金","株を買ったときの手数料"],"answer":0,"explanation":"配当は利益の分け前です。ただし利益の状況によって金額が変わったり、配当が出ないこともあります。"},{"id":"0-3-5","kind":"basic","tag":"株主優待","prompt":"株主優待について正しいのは？","choices":["優待がある会社の株価は下がらない","すべての会社が必ず出している","金額が国によって保証されている","会社によってあり・なしがあり、自社商品や割引券などの特典"],"answer":3,"explanation":"株主優待は会社ごとの特典で、ない会社もあります。内容が変わったり、廃止されることもあります。"},{"id":"0-3-6","kind":"basic","tag":"株のリスク","prompt":"会社の業績が悪くなると、株はどうなりやすい？","choices":["何も変わらないことが保証されている","株価が下がり、配当が減ることもある","株価が必ず上がる","配当が必ず増える"],"answer":1,"explanation":"株主は会社の成長の分け前を受け取る代わりに、業績が悪くなれば株価の下落や配当の減少も引き受けます。"},{"id":"0-3-7","kind":"review","tag":"振り返り","prompt":"株について、正しいまとめはどれ？","choices":["値段は会社が決めるので、安心できる","配当と優待が保証された、減らない投資","会社の持ち分で、成長の分け前も、業績悪化の影響も受ける","会社にお金を貸して、利息を受け取る仕組み"],"answer":2,"explanation":"株は会社の持ち分です。良いときの分け前と、悪いときの影響の両方を受けるのが株主です。"}]},{"id":11,"section":0,"number":4,"title":"投資信託って何？","goal":"プロにまとめて任せる仕組みと、分散の考え方を知る","intro":[{"title":"みんなのお金を集めて、プロが運用","body":"投資信託は、多くの投資家から集めたお金を、運用のプロがまとめて株や債券などに投資する仕組みです。1つの商品で、たくさんの投資先に少しずつ投資できます。"},{"title":"「分散」で1社の失敗に引きずられにくい","body":"投資先を分けることを分散と言います。1つの会社が倒れても、他の投資先が残るので、影響はその分だけに抑えられます。ただし全体が下がる場面では、投資信託も下がります。"},{"title":"手数料と、値段の動き","body":"運用を任せる代わりに、信託報酬（運用にかかる手数料）が毎日少しずつ差し引かれます。投資信託の値段は中身の値動きで変わり、元本は保証されません。"}],"questions":[{"id":"0-4-1","kind":"basic","tag":"投資信託の基本","prompt":"投資信託とは、どんな仕組み？","choices":["多くの人のお金を集めて、プロがまとめて運用する仕組み","1つの会社だけに集中して投資する仕組み","国が利益を保証する制度","銀行が元本を保証してくれる預金"],"answer":0,"explanation":"投資信託は、集めたお金をプロがまとめて運用します。買う人は詰め合わせの中身に少しずつ投資することになります。"},{"id":"0-4-2","kind":"basic","tag":"分散","prompt":"「分散」とは、どういうこと？","choices":["毎日売ったり買ったりすること","手数料を分けて払うこと","お金を1つの会社に集中させること","投資先を分けて、1つの失敗の影響を小さくすること"],"answer":3,"explanation":"分散は投資先を分けることです。1社が倒れても全体への影響はその分だけに抑えられます。"},{"id":"0-4-3","kind":"basic","tag":"投資信託の基本","prompt":"投資信託の中で、運用を担当するのは誰？","choices":["銀行の窓口の人","運用のプロ（運用会社）","国","買った人本人"],"answer":1,"explanation":"運用はプロ（運用会社）が行います。買う人は、どの詰め合わせを選ぶかを決める役割です。"},{"id":"0-4-4","kind":"basic","tag":"手数料","prompt":"「信託報酬」とは何？","choices":["国に払う税金","口座を開くときの入会金","運用を任せる代わりに差し引かれる手数料","利益が出たときにもらえるごほうび"],"answer":2,"explanation":"信託報酬は運用にかかる手数料で、毎日少しずつ差し引かれます。商品によって高さが違うので、選ぶときの確認ポイントです。"},{"id":"0-4-5","kind":"basic","tag":"投資信託のリスク","prompt":"投資信託について、正しいのは？","choices":["中身の値動きで値段が変わり、元本は保証されない","買った金額が必ず戻ってくる","値段は毎日同じに保たれる","プロが運用するので、絶対に減らない"],"answer":0,"explanation":"プロに任せても、市場全体が下がれば投資信託も下がります。元本保証はありません。"},{"id":"0-4-6","kind":"basic","tag":"分散","prompt":"たくさんの会社に分散した投資信託で、1社が倒れたらどうなる？","choices":["必ず利益が増える","国が損失を補償してくれる","投資信託全体がゼロになる","影響はその1社の分だけに抑えられる"],"answer":3,"explanation":"分散していると、1社の失敗は全体の一部にしか影響しません。これが詰め合わせの強みです。"},{"id":"0-4-7","kind":"review","tag":"振り返り","prompt":"投資信託を選ぶとき、確認するとよいのは？","choices":["確認しなくても、全部同じ中身","中身（何に投資しているか）と手数料の高さ","名前のかっこよさだけ","SNSで話題になっているかどうかだけ"],"answer":1,"explanation":"投資信託は中身も手数料も商品ごとに違います。何に投資しているかと手数料を確認するのが基本です。"}]},{"id":12,"section":0,"number":5,"title":"NISAって何？","goal":"利益に税金がかからない制度と、2つの枠の違いを知る","intro":[{"title":"NISAは「利益に税金がかからない」制度","body":"NISA（少額投資非課税制度）は、専用の口座で買った株や投資信託の利益に、税金がかからない国の制度です。ふつうは利益に約2割の税金がかかりますが、NISA口座の中ではそれがゼロになります。"},{"title":"2つの枠：つみたて投資枠と成長投資枠","body":"つみたて投資枠は、国の基準を満たした投資信託を積み立てで買う枠です。成長投資枠は、上場している株や幅広い投資信託を、まとめて買うことも積み立てることもできる枠です。2つの枠は同じ年に両方使えます。"},{"title":"枠には上限があり、損もありうる","body":"買える金額には1年ごとと生涯の上限があります。NISAは税金がかからない制度であって、利益が保証される制度ではありません。値下がりして損をすることもありますし、その損を税金で取り戻すこともできません。"}],"questions":[{"id":"0-5-1","kind":"basic","tag":"NISAの基本","prompt":"NISAとは、どんな制度？","choices":["銀行預金の利息が増える制度","利益が必ず出るよう国が保証する制度","専用口座で買った株や投資信託の利益に、税金がかからない制度","株を無料でもらえる制度"],"answer":2,"explanation":"NISAは少額投資非課税制度の略称です。税金がかからないのが特典で、利益そのものが保証されるわけではありません。"},{"id":"0-5-2","kind":"basic","tag":"NISAの基本","prompt":"NISA口座の外（ふつうの口座）で利益が出ると、どうなる？","choices":["利益に約2割の税金がかかる","利益が2倍になる","税金は一切かからない","利益の全額が国に取られる"],"answer":0,"explanation":"ふつうは利益に約2割の税金がかかります。NISA口座の中では、この税金がかからなくなります。"},{"id":"0-5-3","kind":"basic","tag":"つみたて投資枠","prompt":"つみたて投資枠で買えるのは、どんなもの？","choices":["好きな会社の株を、まとめて買う","仮想通貨を買う","FXの取引をする","国の基準を満たした投資信託を、積み立てで買う"],"answer":3,"explanation":"つみたて投資枠は、長期の積み立て・分散に適した基準を満たす投資信託が対象です。個別の株は買えません。"},{"id":"0-5-4","kind":"basic","tag":"成長投資枠","prompt":"成長投資枠の特徴はどれ？","choices":["投資信託しか買えない","上場している株や幅広い投資信託を買える","預金しかできない","税金が2倍かかる"],"answer":1,"explanation":"成長投資枠では、上場株式や幅広い投資信託が買えます。まとめて買うことも、積み立てることもできます。"},{"id":"0-5-5","kind":"basic","tag":"NISAの枠","prompt":"つみたて投資枠と成長投資枠は、どう使える？","choices":["両方使うと税金がかかる","どちらか1つだけ、生涯選ぶ","同じ年に両方使える","成長投資枠は、つみたてを終えた人だけ使える"],"answer":2,"explanation":"2つの枠は同じ年に併用できます。積み立てをしながら、別の株や投資信託を買うことも可能です。"},{"id":"0-5-6","kind":"basic","tag":"NISAの枠","prompt":"NISAで買える金額について、正しいのは？","choices":["1年ごとと生涯の上限がある","上限は会社が決める","上限を超えると罰金がかかる","上限はなく、いくらでも買える"],"answer":0,"explanation":"NISAには年間の上限と生涯の上限があります。制度の細かい金額は変わることもあるので、始める前に公式情報で確認しましょう。"},{"id":"0-5-7","kind":"review","tag":"振り返り","prompt":"NISAで買った投資信託が値下がりして損をしたら、どうなる？","choices":["値下がり自体が起こらない","国が損を補償してくれる","税金が戻ってきて、損が消える","損は自分の負担で、税金で取り戻すこともできない"],"answer":3,"explanation":"NISAは税金の特典がある制度で、損を防ぐ制度ではありません。値下がりの可能性は普通の投資と同じです。"}]},{"id":13,"section":0,"number":6,"title":"リスクとリターン・分散・長期・積立","goal":"値動きの振れ幅と、分散・長期・積立の考え方を知る","intro":[{"title":"リスクは「振れ幅」のこと","body":"投資でいうリスクは、単に「危険」という意味ではなく、値段の振れ幅のことです。大きく増える可能性があるものは、大きく減る可能性もあります。期待できる増え方（リターン）が大きいほど、振れ幅も大きいのが普通です。"},{"title":"分散：卵を1つのカゴに入れない","body":"投資先を分ける分散をすると、1つの投資先が大きく下がっても、全体への影響は小さくなります。「卵は1つのカゴに盛るな」という格言が、分散の考え方そのものです。"},{"title":"長期と積立","body":"長い期間持ち続けると、短期の上下に振り回されにくくなります。積立は、毎月決まった金額を買い続ける方法で、高いときは少なく、安いときは多く買う形になります。どちらも利益を保証するものではありません。"}],"questions":[{"id":"0-6-1","kind":"basic","tag":"リスクの意味","prompt":"投資でいう「リスク」とは、主に何のこと？","choices":["口座の種類のこと","値段の振れ幅のこと","手数料のこと","税金のこと"],"answer":1,"explanation":"リスクは値動きの振れ幅です。大きく増える可能性があるものほど、大きく減る可能性もあります。"},{"id":"0-6-2","kind":"basic","tag":"リスクとリターン","prompt":"期待できるリターン（増え方）が大きい投資は、普通どう？","choices":["税金がかからなくなる","振れ幅も小さく、安全","振れ幅も大きく、減る可能性も大きい","必ず増えることが保証される"],"answer":2,"explanation":"「大きく増えるかもしれない」と「大きく減るかもしれない」は表裏一体です。うまい話には振れ幅がつきものです。"},{"id":"0-6-3","kind":"basic","tag":"分散","prompt":"「卵は1つのカゴに盛るな」という格言が表す考え方は？","choices":["分散投資","短期売買","借金をして投資すること","集中投資"],"answer":0,"explanation":"カゴを落としても全部割れないように、投資先を分けるのが分散です。"},{"id":"0-6-4","kind":"basic","tag":"分散","prompt":"分散をすると、どんな効果が期待できる？","choices":["値動きが完全になくなる","手数料がゼロになる","必ず利益が増える","1つの投資先が下がっても、全体への影響が小さくなる"],"answer":3,"explanation":"分散は振れ幅を小さくする工夫です。ただし市場全体が下がる場面では、分散していても下がることがあります。"},{"id":"0-6-5","kind":"basic","tag":"長期","prompt":"長期で持ち続けることの良さとして、当てはまるのは？","choices":["値段が下がることがなくなる","短期の上下に振り回されにくくなる","必ず利益が保証される","税金が自動で戻ってくる"],"answer":1,"explanation":"長期は短期の値動きに一喜一憂しにくくなる考え方です。ただし、長く持てば必ず増えるという保証はありません。"},{"id":"0-6-6","kind":"basic","tag":"積立","prompt":"積立投資とは、どんな方法？","choices":["借りたお金で買う方法","値段が上がったときだけ買う方法","毎月決まった金額を、買い続ける方法","一度に全額を買う方法"],"answer":2,"explanation":"積立は決まった金額を定期的に買う方法です。高いときは少なく、安いときは多く買う形になります。"},{"id":"0-6-7","kind":"review","tag":"振り返り","prompt":"分散・長期・積立について、正しいまとめは？","choices":["振れ幅を抑える工夫だが、利益が保証されるわけではない","どれか1つで十分で、組み合わせる意味はない","プロだけが使える特別な方法","3つを組み合わせれば、絶対に損をしない"],"answer":0,"explanation":"分散・長期・積立は、振れ幅を抑えて続けるための工夫です。損の可能性がゼロになるわけではありません。"}]},{"id":14,"section":0,"number":7,"title":"始める前のチェック","goal":"生活防衛資金、余剰資金、詐欺の見分け方、口座開設の流れを知る","intro":[{"title":"まず「生活防衛資金」を分けておく","body":"病気や失業など、収入が止まっても生活できるお金を生活防衛資金と言います。一般に生活費の数か月分を預金に残し、それ以外のお金（余剰資金）で投資を始めるのが基本です。"},{"title":"詐欺の見分け方","body":"「元本保証で高利回り」「絶対儲かる」「今すぐ振り込んで」は詐欺の典型的なサインです。本物の投資に元本保証と高い利益の両立はなく、登録を受けた業者かどうかを公式情報で確認できます。"},{"title":"口座開設のおおまかな流れ","body":"証券会社などの金融機関を選び、本人確認書類を用意して口座を開設し、NISAを使うならNISA口座も申し込みます。NISA口座は1人1口座までです。開設後に入金して、商品を選んで買います。"}],"questions":[{"id":"0-7-1","kind":"basic","tag":"生活防衛資金","prompt":"「生活防衛資金」とは何のためのお金？","choices":["友達に貸すためのお金","税金を払うためのお金","株をたくさん買うためのお金","収入が止まっても生活できるよう、預金に残しておくお金"],"answer":3,"explanation":"生活防衛資金は、万一のときの生活を守るお金です。投資に回さず預金に残しておくのが基本です。"},{"id":"0-7-2","kind":"basic","tag":"余剰資金","prompt":"投資に使ってはいけないお金はどれ？","choices":["当面使う予定のない余剰資金","生活費や、近々支払う予定のお金","ボーナスのうち、余った分","貯金の一部で、生活防衛資金を除いた分"],"answer":1,"explanation":"生活費や支払い予定のお金を投資に回すと、値下がりのときに生活が苦しくなります。余剰資金で始めるのが基本です。"},{"id":"0-7-3","kind":"basic","tag":"詐欺の見分け方","prompt":"詐欺を疑うべき宣伝文句はどれ？","choices":["「値下がりすることもあります」","「手数料がかかります」","「元本保証で、毎月高い利益が絶対出ます」","「制度の詳細は公式サイトで確認ください」"],"answer":2,"explanation":"元本保証と高い利益は両立しません。「絶対儲かる」は詐欺の典型的なサインです。","praise":"skip"},{"id":"0-7-4","kind":"basic","tag":"詐欺の見分け方","prompt":"SNSで「今すぐ振り込めば、特別に儲かる」と急かされました。どうする？","choices":["急かす手口を疑い、振り込まずに公式情報を確認する","友達にも勧めてから振り込む","金額を増やして振り込む","急いで振り込む"],"answer":0,"explanation":"「今すぐ」と急かして考える時間を与えないのは詐欺の手口です。立ち止まって確認する判断が自分を守ります。","praise":"hold"},{"id":"0-7-5","kind":"basic","tag":"詐欺の見分け方","prompt":"投資の勧誘を受けたとき、確認するとよいのは？","choices":["宣伝画像のかっこよさ","友達がやっているかどうかだけ","勧誘した人のフォロワー数","登録を受けた業者かどうかを、公式情報で確認する"],"answer":3,"explanation":"金融商品を扱う業者は登録が必要です。公式情報で登録業者かどうかを確認できます。"},{"id":"0-7-6","kind":"basic","tag":"口座開設","prompt":"口座開設のおおまかな流れとして、正しい順番は？","choices":["商品を買う → 入金する → 口座を開く","金融機関を選ぶ → 本人確認して口座を開く → 入金して商品を選ぶ","入金する → 商品を買う → 本人確認する","NISA口座を10個作る → 商品を買う"],"answer":1,"explanation":"金融機関を選んで本人確認を行い、口座を開設してから入金・購入という流れです。NISA口座は1人1口座までです。"},{"id":"0-7-7","kind":"review","tag":"振り返り","prompt":"投資を始める前のチェックとして、いちばん正しいのは？","choices":["借金をして、大きく始める","「絶対儲かる」話に乗って始める","生活防衛資金を残し、余剰資金で、仕組みを理解してから始める","生活費のすべてを投資に回して始める"],"answer":2,"explanation":"生活を守るお金を分けたうえで、余剰資金で仕組みを理解して始める。これが超入門の卒業チェックです。お疲れさまでした。","praise":"risk"}]}]},{"id":1,"label":"セクション1","title":"チャートと判断","description":"ローソク足やトレンドを読み、損切り・資金管理まで。入る・見送る・保留の判断力を鍛えます。","lessons":[{"id":1,"section":1,"number":1,"title":"株って何？値段はなぜ動く？","goal":"株を持つ意味と、株価が需給で決まることをつかむ","questions":[{"id":"1-1","kind":"basic","tag":"株の基本","prompt":"「株を持つ」とは、どういうこと？","choices":["会社の所有権の一部を持つこと","会社の商品を先に予約すること","銀行にお金を預けること","会社にお金を貸して、利息をもらうこと"],"answer":0,"explanation":"株は会社の所有権の一部です。株主は利益の分配（配当）や株主総会での議決権を持ちます。その代わり、会社の価値が下がれば株価も下がるリスクを負います。会社にお金を貸すのは「社債」の方です。"},{"id":"1-2","kind":"basic","tag":"株価の決まり方","prompt":"株価が上がる直接の理由はどれ？","choices":["会社が毎朝その日の値段を決めるから","国が景気を見て値段を調整するから","配当が毎日支払われるから","売りたい人より買いたい人が多く、高い値段でも買う人がいるから"],"answer":3,"explanation":"株価は市場での買い手と売り手のバランス（需給）で決まります。買いたい人が多ければ、売り手の言い値が上がっていきます。会社の業績は「買いたい人が増える理由」のひとつです。"},{"id":"1-3","kind":"basic","tag":"金額の計算","prompt":"1株1,000円の株を100株買うとき、必要な金額は？（手数料は除く）","choices":["10,000円","100,000円","1,000,000円","1,000円"],"answer":1,"explanation":"1,000円 × 100株 ＝ 100,000円（10万円）です。日本の株は原則100株単位で売買されるので、表示価格の100倍が実際の支払額になることが多いです。"},{"id":"1-4","kind":"chart","tag":"チャート応用","prompt":"このチャートの値動きは、全体としてどう読める？","choices":["値動きが止まっている","下降傾向","上昇傾向","横ばい"],"answer":2,"explanation":"細かく上下しながらも、安値と高値が少しずつ切り上がっています。これが上昇傾向（上昇トレンド）の形です。","chart":{"candles":[[1000,1016,997,1012],[1012,1016,996,1004],[1004,1031,997,1026],[1026,1044,1020,1038],[1038,1044,1022,1028],[1028,1059,1023,1052],[1052,1072,1048,1064],[1064,1068,1051,1054],[1054,1082,1046,1078],[1078,1097,1071,1092],[1092,1098,1076,1082],[1082,1112,1076,1106],[1106,1127,1101,1120],[1120,1128,1108,1112],[1112,1138,1109,1134]]}},{"id":"1-5","kind":"chart","tag":"チャート応用","prompt":"急に上がったあと、高値圏で小さな陰線（青）が続いています。買いの勢いはどう見える？","choices":["弱まっている可能性がある","勢いとは関係ない形","さらに強まっていることが確実","必ず明日も大きく上がる"],"answer":0,"explanation":"急騰のあとに上ヒゲや小さな陰線が続くのは、高値では売りが出て押し戻されているサインです。買いの勢いが弱まっている可能性があり、ここで飛びつくのは慎重にいきたい場面です。","chart":{"candles":[[1000,1014,997,1010],[1010,1034,1002,1030],[1030,1067,1023,1062],[1062,1110,1056,1104],[1104,1154,1098,1148],[1148,1187,1143,1180],[1180,1188,1168,1172],[1172,1188,1169,1184],[1184,1188,1168,1176],[1176,1187,1169,1182],[1182,1188,1168,1174],[1174,1186,1168,1180],[1180,1187,1165,1170]]},"praise":"skip"},{"id":"1-6","kind":"chart","tag":"チャート応用","prompt":"大きく下げたあと、安値を更新せず横ばいになっています。いちばん慎重な見方は？","choices":["下がった分だけ必ず戻る","値動きがないので無視してよい","底を打ったので全力で買う","下げ止まりかどうか、もう少し様子を見る"],"answer":3,"explanation":"下げ止まりに見えても、再び下へ抜けることはよくあります。「分からないときは保留して確認する」のは立派な判断です。安値更新が止まったか、切り返しの形が出るかを見てからでも遅くありません。","chart":{"candles":[[1200,1204,1167,1170],[1170,1174,1128,1136],[1136,1141,1097,1104],[1104,1110,1066,1072],[1072,1078,1040,1046],[1046,1053,1023,1028],[1028,1036,1014,1018],[1018,1028,1015,1024],[1024,1028,1008,1016],[1016,1031,1009,1026],[1026,1032,1014,1020],[1020,1034,1014,1028],[1028,1035,1017,1022]]},"praise":"hold"},{"id":"1-7","kind":"review","tag":"振り返り","prompt":"「業績好調」とニュースが出た会社の株が、その日下がりました。ありうる理由は？","choices":["好業績は株価を下げる材料だから","期待がすでに株価に織り込まれ、材料出尽くしで売られたから","株価はランダムに決まるから","ニュースは株価に一切影響しないから"],"answer":1,"explanation":"株価は「これから良くなる」という期待で先に上がることがあります。実際に良いニュースが出たときには「想定通り」と受け止められ、利益確定の売りが出て下がることも珍しくありません。"}]},{"id":2,"section":1,"number":2,"title":"ローソク足の読み方","goal":"1本のローソク足から、その期間の攻防を読み取る","questions":[{"id":"2-1","kind":"basic","tag":"ローソク足の基本","prompt":"陽線（赤いローソク足）とは、どんな足？","choices":["値動きがなかった足","出来高が多かった足","終値が始値より高い足","終値が始値より安い足"],"answer":2,"explanation":"始値より終値が高ければ陽線（このアプリでは赤）、安ければ陰線（青）です。日本のチャートでは一般に陽線が赤、陰線が青で描かれます。"},{"id":"2-2","kind":"basic","tag":"ローソク足の基本","prompt":"ローソク足の「上ヒゲ」が示しているのは？","choices":["その期間につけた高値まで買われたが、終値はそれより下だったこと","翌日の予想価格","配当の金額","その期間の始値"],"answer":0,"explanation":"ヒゲの先端は、その期間の高値と安値です。長い上ヒゲは「高値まで買われたけれど、売りに押し戻されて引けた」ことを表します。"},{"id":"2-3","kind":"basic","tag":"ローソク足の基本","prompt":"実体（太い部分）が長いローソク足は、何を意味する？","choices":["取引がほとんどなかった","値段がまったく動かなかった","必ず次の足も同じ方向に動く","始値と終値の差が大きく、その方向への勢いが強かった"],"answer":3,"explanation":"実体の長さは始値から終値までの値幅です。長い陽線は買いが優勢だったこと、長い陰線は売りが優勢だったことを示します。ただし次の足の動きを保証するものではありません。"},{"id":"2-4","kind":"chart","tag":"チャート応用","prompt":"丸で囲んだ足は、どう読める？","choices":["高値で強く押し戻された","買いが優勢で、大きく上げて引けた","ほとんど値動きがなかった","売りが優勢で大きく下げて引けた"],"answer":1,"explanation":"実体の長い陽線で、ヒゲも短い形です。始値から終値まで買いが優勢なまま引けたことを表します。","chart":{"candles":[[1000,1012,997,1008],[1008,1012,994,1002],[1002,1019,995,1014],[1014,1020,1000,1006],[1010,1086,1004,1078]],"highlight":4}},{"id":"2-5","kind":"chart","tag":"チャート応用","prompt":"上昇のあと、丸で囲んだ足に長い上ヒゲが出ました。どう読める？","choices":["安値で買いが入って戻した","値動きが止まった","高値では売りが出て、押し戻された","買いがさらに加速している"],"answer":2,"explanation":"高値まで買われたものの、終値は始値付近まで戻されています。高値圏で売り圧力が強まっている可能性があり、上昇の勢いが鈍るサインとして見られます。","chart":{"candles":[[1000,1026,997,1022],[1022,1052,1014,1048],[1048,1081,1041,1076],[1076,1108,1070,1102],[1102,1130,1096,1124],[1126,1196,1118,1132]],"highlight":5},"praise":"skip"},{"id":"2-6","kind":"chart","tag":"チャート応用","prompt":"下落のあと、丸で囲んだ足に長い下ヒゲが出ました。どう読める？","choices":["安値では買いが入って、値を戻した","売りが加速して下げ止まらない","始値と終値が同じだった","高値で売りに押し戻された"],"answer":0,"explanation":"安値まで売られたものの、買いが入って終値は始値付近まで戻しています。安値圏で買いの意欲が見えた形で、下げ止まりの候補として注目されます（確定ではありません）。","chart":{"candles":[[1200,1204,1171,1174],[1174,1178,1140,1148],[1148,1153,1115,1122],[1122,1128,1092,1098],[1098,1104,1072,1078],[1076,1086,1006,1070]],"highlight":5}},{"id":"2-7","kind":"review","tag":"振り返り","prompt":"1本のローソク足だけを見て「明日も上がる」と断定できないのはなぜ？","choices":["1本では値段が分からないから","ローソク足は嘘のデータだから","色が日によって変わるから","過去の記録であり、未来を保証しないから。前後の流れと合わせて読む必要がある"],"answer":3,"explanation":"ローソク足は「その期間に何が起きたか」の記録です。1本の形だけで未来は決まりません。トレンドの方向や位置（高値圏か安値圏か）と合わせて読むのが基本です。"}]},{"id":3,"section":1,"number":3,"title":"上昇・レンジ・下降の見分け方","goal":"相場の3つの顔を見分け、入るべきでない形を避ける","questions":[{"id":"3-1","kind":"basic","tag":"トレンドの基本","prompt":"上昇トレンドの特徴はどれ？","choices":["高値も安値も切り下がっていく","高値も安値も切り上がっていく","同じ値幅を行き来する","毎日同じ値段で引ける"],"answer":1,"explanation":"上昇トレンドは、高値と安値がともに切り上がる形です。押し目（下がったところ）でも前回の安値を割らないのがポイントです。"},{"id":"3-2","kind":"basic","tag":"トレンドの基本","prompt":"「レンジ相場」とはどんな状態？","choices":["値段が一直線に上がり続ける状態","取引が停止している状態","上限と下限のあいだを、値段が行ったり来たりする状態","1日で値段が半分になる状態"],"answer":2,"explanation":"レンジは、ある上限（抵抗線）と下限（支持線）の間で値段が往復する状態です。方向感がないため、真ん中で買うと優位性が薄くなりがちです。"},{"id":"3-3","kind":"basic","tag":"トレンドの基本","prompt":"下降トレンドの途中で「安くなったから」と飛びつくのが危険な理由は？","choices":["まだ下げの途中かもしれず、底は誰にも分からないから","下がった株は二度と上がらないから","手数料が高くなるから","安い株は買ってはいけないルールがあるから"],"answer":0,"explanation":"「安くなった」と「底を打った」は別物です。下降トレンドでは高値・安値が切り下がり続けるため、買った直後からさらに下がることがよくあります。下げ止まりの確認を待つ見送りも立派な判断です。","praise":"skip"},{"id":"3-4","kind":"chart","tag":"チャート応用","prompt":"このチャートを分類すると？","choices":["判定保留が正解の乱高下","下降トレンド","レンジ","上昇トレンド"],"answer":3,"explanation":"押し目を作りながら高値・安値が切り上がっています。典型的な上昇トレンドの形です。","chart":{"candles":[[900,926,897,922],[922,926,904,912],[912,945,905,940],[940,968,934,962],[962,968,942,948],[948,985,943,978],[978,1008,974,1000],[1000,1004,983,986],[986,1020,978,1016],[1016,1043,1009,1038],[1038,1044,1018,1024],[1024,1060,1018,1054],[1054,1081,1049,1074],[1074,1082,1058,1062],[1062,1094,1059,1090]]}},{"id":"3-5","kind":"chart","tag":"チャート応用","prompt":"このチャートを分類すると？","choices":["上昇トレンド","レンジ","下降トレンド","急騰の途中"],"answer":1,"explanation":"上限1,100円付近と下限1,000円付近のあいだを往復しています。方向が出ていないレンジ相場です。","chart":{"candles":[[1020,1066,1017,1062],[1062,1094,1054,1090],[1090,1095,1051,1058],[1058,1064,1016,1022],[1022,1060,1016,1054],[1054,1095,1049,1088],[1088,1096,1056,1060],[1060,1064,1023,1026],[1026,1062,1018,1058],[1058,1097,1051,1092],[1092,1098,1056,1062],[1062,1068,1022,1028],[1028,1063,1023,1056],[1056,1094,1052,1086]],"lines":[{"price":1100,"label":"上限","tone":"bound"},{"price":1000,"label":"下限","tone":"bound"}]}},{"id":"3-6","kind":"chart","tag":"チャート応用","prompt":"このチャートを分類すると？","choices":["上昇トレンド","横ばい","下降トレンド","レンジ"],"answer":2,"explanation":"戻しても前回の高値を超えられず、安値も切り下がっています。下降トレンドの形で、安さだけで買うのは危険な場面です。","chart":{"candles":[[1300,1304,1269,1272],[1272,1290,1264,1286],[1286,1291,1241,1248],[1248,1254,1216,1222],[1222,1244,1216,1238],[1238,1245,1195,1200],[1200,1208,1170,1174],[1174,1194,1171,1190],[1190,1194,1144,1152],[1152,1157,1121,1128],[1128,1148,1122,1142],[1142,1148,1100,1106],[1106,1113,1077,1082],[1082,1102,1078,1094],[1094,1098,1057,1060]]},"praise":"skip"},{"id":"3-7","kind":"review","tag":"振り返り","prompt":"レンジの上限を、大きな陽線で上抜けて引けました。慎重で正しい見方は？","choices":["流れが変わる可能性があるが、ダマシもあるので、その後の動きも確認する","必ず上昇トレンドになるので全力で買う","上抜けは無意味なので無視する","上限を抜けた株は下がらない決まりがある"],"answer":0,"explanation":"レンジ上限の上抜けは流れが変わるサインの候補ですが、すぐに戻ってくる「ダマシ」もよくあります。抜けたあとに上限付近で支えられるかなど、確認を重ねるのが慎重な読み方です。","chart":{"candles":[[1020,1062,1017,1058],[1058,1090,1050,1086],[1086,1091,1047,1054],[1054,1060,1018,1024],[1024,1062,1018,1056],[1056,1095,1051,1088],[1088,1096,1056,1060],[1060,1064,1027,1030],[1030,1066,1022,1062],[1062,1095,1055,1090],[1090,1158,1084,1152]],"lines":[{"price":1100,"label":"レンジ上限","tone":"bound"}]},"praise":"hold"}]},{"id":4,"section":1,"number":4,"title":"損切りと損失額の計算","goal":"損を小さく確定する考え方と、損失額の計算を身につける","questions":[{"id":"4-1","kind":"basic","tag":"損切りの基本","prompt":"「損切り」とは何をすること？","choices":["値下がりした株を買い増すこと","利益が出た株を売ること","配当を受け取ること","損失が小さいうちに売って確定し、大きな損失を防ぐこと"],"answer":3,"explanation":"損切りは、見込みが外れたときに損失を小さいうちに確定させる行為です。「損を認める」のではなく「資金を守って次の機会に残す」ための仕組みです。","praise":"risk"},{"id":"4-2","kind":"basic","tag":"損失額の計算","prompt":"1株2,000円で100株買い、1,900円で損切りしました。損失はいくら？（手数料は除く）","choices":["1,000円","10,000円","100,000円","100円"],"answer":1,"explanation":"（2,000 − 1,900）円 × 100株 ＝ 10,000円です。1株あたりの値幅に株数を掛けるのが損失額の基本計算です。"},{"id":"4-3","kind":"basic","tag":"損切りの基本","prompt":"損切りラインを「買う前」に決める一番の理由は？","choices":["税金が安くなるから","証券会社のルールで決まっているから","下がってからだと感情で判断がぶれるし、損失額を先に把握できるから","買う前に決めると必ず利益が出るから"],"answer":2,"explanation":"値下がりの最中は「戻るかも」という期待で判断がぶれがちです。買う前にラインと損失額を決めておけば、冷静なうちにリスクを設計できます。これが「リスクを先に計算する」ことです。","praise":"risk"},{"id":"4-4","kind":"chart","tag":"チャート応用","prompt":"1,500円で100株買う計画です。1,400円を割ったら損切りする場合、想定損失はいくら？","choices":["10,000円","150,000円","1,000円","5,000円"],"answer":0,"explanation":"（1,500 − 1,400）円 × 100株 ＝ 10,000円です。買う前にこの金額を計算し、「この損失なら受け入れられるか」を確認するのが出発点です。","chart":{"candles":[[1380,1410,1377,1406],[1406,1410,1388,1396],[1396,1429,1389,1424],[1424,1452,1418,1446],[1446,1452,1430,1436],[1436,1469,1431,1462],[1462,1488,1458,1480],[1480,1484,1467,1470],[1470,1496,1462,1492],[1492,1507,1485,1502]],"lines":[{"price":1500,"label":"買う値段 1,500円","tone":"entry"},{"price":1400,"label":"損切りライン 1,400円","tone":"stop"}]},"praise":"risk"},{"id":"4-5","kind":"chart","tag":"チャート応用","prompt":"買った株が損切りラインを割って、下げ続けています。事前のルール通りならどうする？","choices":["取り返すため株数を2倍にする","平均取得価格を下げるため無計画に買い増す","戻るまで何年でも持ち続ける","ルール通り損切りして離れる"],"answer":3,"explanation":"損切りラインを割ったということは、買った理由（前提）が崩れたサインです。ルール通り小さく損を確定して離れることで、資金と次の機会を守れます。見送り・手仕舞いの判断は褒められるべき行動です。","chart":{"candles":[[1520,1524,1503,1506],[1506,1522,1498,1518],[1518,1523,1485,1492],[1492,1498,1464,1470],[1470,1486,1464,1480],[1480,1487,1445,1450],[1450,1458,1424,1428],[1428,1440,1425,1436],[1436,1440,1398,1406],[1406,1411,1371,1378],[1378,1384,1346,1352],[1352,1368,1346,1362],[1362,1369,1325,1330]],"lines":[{"price":1400,"label":"損切りライン 1,400円","tone":"stop"}]},"praise":"skip"},{"id":"4-6","kind":"chart","tag":"チャート応用","prompt":"値動きの荒いこの銘柄で、損切り幅を狭くしすぎるとどうなりやすい？","choices":["値動きが穏やかになる","通常の上下動でラインに引っかかり、損切りばかりになる","損失がゼロになる","必ず利益が増える"],"answer":1,"explanation":"1日の値幅が大きい銘柄では、狭い損切り幅は通常のブレで簡単に到達します。損切り幅は銘柄の値動きの大きさに見合った幅にし、その分株数で調整するのが基本です。","chart":{"candles":[[1000,1070,992,1062],[1062,1072,974,992],[992,1089,976,1078],[1078,1091,990,1004],[1004,1104,991,1090],[1090,1106,1001,1012],[1012,1102,1002,1084],[1084,1092,992,1000],[1000,1080,982,1070],[1070,1081,992,1008],[1008,1101,994,1088],[1088,1102,1003,1016]]}},{"id":"4-7","kind":"review","tag":"振り返り","prompt":"資金30万円で取引します。長く続けるために適切なのはどちらの計画？","choices":["全資金を1銘柄に入れる計画","1回の損失が最大3万円（資金の10%）になる計画","1回の損失が最大5,000円（資金の約1.7%）になる計画","損失の上限を決めない計画"],"answer":2,"explanation":"1回で資金の10%を失うと、数回の失敗で資金が大きく減り、取り返すのも難しくなります。1回の損失を資金の小さい割合（目安として1〜2%）に抑えるのが、長く続けるための土台です。","praise":"risk"}]},{"id":5,"section":1,"number":5,"title":"いくら分買うか（資金管理）","goal":"許容損失から株数を逆算し、1回の失敗で退場しない形を作る","questions":[{"id":"5-1","kind":"basic","tag":"資金管理の基本","prompt":"資金管理の一番の目的は？","choices":["1回の失敗で退場しないようにすること","税金をゼロにすること","株価を予想しやすくすること","毎回必ず利益を出すこと"],"answer":0,"explanation":"どんな手法でも負けることはあります。資金管理は「負けても次に続けられる」状態を守るための仕組みで、利益を保証するものではありません。","praise":"risk"},{"id":"5-2","kind":"basic","tag":"許容損失の計算","prompt":"資金50万円で、1回の許容損失を資金の1%にすると、いくら？","choices":["50,000円","500,000円","500円","5,000円"],"answer":3,"explanation":"500,000円 × 1% ＝ 5,000円です。まず「1回でいくらまでなら失ってもよいか」を金額で決めるのが資金管理の第一歩です。"},{"id":"5-3","kind":"basic","tag":"株数の計算","prompt":"許容損失5,000円、損切りまでの幅が1株あたり50円のとき、買える株数は最大で？","choices":["50株","100株","1,000株","10株"],"answer":1,"explanation":"5,000円 ÷ 50円 ＝ 100株です。「許容損失 ÷ 損切り幅」で株数を逆算するのが基本形です。損切り幅が広いほど、買える株数は少なくなります。","praise":"risk"},{"id":"5-4","kind":"chart","tag":"チャート応用","prompt":"上昇中ですが、損切りラインまで300円離れています。100株買うと想定損失は3万円で、許容損失は5,000円です。どうするのが適切？","choices":["借りてでも株数を増やす","勢いがあるので100株そのまま買う","見送るか、株数を減らして想定損失を許容内に収める","損切りラインを近づけて無理に合わせる"],"answer":2,"explanation":"想定損失が許容を超えるなら、株数を減らすか見送るのがルールです。100株単位でしか買えないなら、この場面は見送りが正解です。「買わない判断」も資金を守る立派な行動です。","chart":{"candles":[[1500,1534,1497,1530],[1530,1534,1510,1518],[1518,1557,1511,1552],[1552,1586,1546,1580],[1580,1586,1560,1566],[1566,1607,1561,1600],[1600,1638,1596,1630],[1630,1634,1613,1616],[1616,1656,1608,1652],[1652,1685,1645,1680],[1680,1686,1662,1668],[1668,1706,1662,1700]],"lines":[{"price":1700,"label":"買う値段 1,700円","tone":"entry"},{"price":1400,"label":"損切りライン 1,400円","tone":"stop"}]},"praise":"skip"},{"id":"5-5","kind":"chart","tag":"チャート応用","prompt":"支持線（下限）の近くで買う計画です。株数を決める材料として正しい組み合わせは？","choices":["許容損失と、損切りラインまでの幅","配当利回りの高さだけ","株価の安さと、なんとなくの自信","SNSでの話題の多さ"],"answer":0,"explanation":"株数は「許容損失 ÷ 損切り幅」で決めます。支持線の近くは損切りまでの幅が小さく、同じ許容損失でも株数を確保しやすい位置です。","chart":{"candles":[[1060,1064,1035,1038],[1038,1056,1030,1052],[1052,1057,1021,1028],[1028,1050,1022,1044],[1044,1050,1016,1022],[1022,1047,1017,1040],[1040,1048,1022,1026],[1026,1050,1023,1046],[1046,1050,1024,1032],[1032,1055,1025,1050]],"lines":[{"price":1000,"label":"支持線 1,000円","tone":"bound"}]},"praise":"risk"},{"id":"5-6","kind":"chart","tag":"チャート応用","prompt":"急騰直後の高値圏です。全資金を一度に入れることの危険は？","choices":["株価が上がらなくなる","配当がもらえなくなる","手数料が無料になってしまう","反落したときに損失が一気に大きくなり、立て直しが難しくなる"],"answer":3,"explanation":"急騰のあとは反落も急になりがちです。全資金を入れると1回の反落で大きな損失になります。分けて買う、株数を抑える、あるいは見送ることで、失敗しても続けられる形を保てます。","chart":{"candles":[[1000,1016,997,1012],[1012,1016,998,1006],[1006,1029,999,1024],[1024,1092,1018,1086],[1086,1166,1080,1160],[1160,1247,1155,1240],[1240,1318,1236,1310],[1310,1356,1307,1352],[1352,1356,1330,1338],[1338,1363,1331,1358],[1358,1364,1338,1344]]},"praise":"skip"},{"id":"5-7","kind":"review","tag":"振り返り","prompt":"連敗が続いたとき、取り返そうとして株数を増やすのはどう？","choices":["損失を早く取り返す正しい方法","損失がさらに膨らむ典型的なパターン。むしろ株数を減らすか休む","証券会社が推奨している方法","連敗中は必ず次に勝てるので増やすべき"],"answer":1,"explanation":"「取り返したい」気持ちで株数を増やすと、次も負けたときに損失が加速します。連敗時は株数を減らす、取引を休んで振り返るのが資金を守る行動です。","praise":"risk"}]},{"id":6,"section":1,"number":6,"title":"ニュースと決算の影響","goal":"材料と株価の関係を読み、飛びつきを避ける","questions":[{"id":"6-1","kind":"basic","tag":"決算の基本","prompt":"企業の「決算」とは何の発表？","choices":["社長の交代だけの発表","新しい商品の発売日","売上や利益など、その期間の経営成績","株価の翌日の予想"],"answer":2,"explanation":"決算は、一定期間の売上高・利益などをまとめた経営成績の発表です。株価は決算の数字そのものより「市場の予想と比べてどうだったか」で動くことが多いです。"},{"id":"6-2","kind":"basic","tag":"材料の読み方","prompt":"業績予想の「上方修正」は、一般にどう受け止められやすい？","choices":["好材料になりやすい。ただし織り込み済みなら反応は小さいこともある","必ず株価が下がる材料","株価とは無関係","配当がゼロになる合図"],"answer":0,"explanation":"上方修正は利益見通しが良くなったという好材料です。ただし事前に期待が株価へ織り込まれていると、発表後に材料出尽くしで下がることもあります。"},{"id":"6-3","kind":"basic","tag":"材料の読み方","prompt":"良いニュースを見て買う前に、まず確認すべきことは？","choices":["会社のロゴの色","自分の勘が冴えているか","ニュースの文字数","すでに株価に織り込まれていないか、事実か噂か"],"answer":3,"explanation":"ニュースが出た時点で、株価がすでに大きく上がっていることがよくあります。「織り込み済みかどうか」と「事実か噂か」を確認してからでも遅くありません。","praise":"hold"},{"id":"6-4","kind":"chart","tag":"チャート応用","prompt":"好材料で大きく窓を開けて上がったあと、値を消して引けました。この形で飛びつく危険は？","choices":["危険はまったくない","高値で買って、その後の売りに巻き込まれやすい","必ず翌日も窓を開けて上がる","値段が安すぎて買えない"],"answer":1,"explanation":"材料で買われたあとに売りが出て値を消す形は、期待が先行して高値掴みになりやすい場面です。落ち着いてから形を確認する見送りが有効です。","chart":{"candles":[[1000,1012,997,1008],[1008,1012,994,1002],[1002,1017,995,1012],[1012,1018,1000,1006],[1006,1020,1000,1014],[1120,1146,1048,1062],[1060,1072,1028,1038]],"highlight":5},"praise":"skip"},{"id":"6-5","kind":"chart","tag":"チャート応用","prompt":"決算後にじわじわと上昇が続いています。どう読める？","choices":["下がり始めることが保証されている","出来高がゼロになっている","買いが継続している可能性がある。ただし過熱していないかも確認する","決算とは無関係な動きが確定している"],"answer":2,"explanation":"発表直後だけでなく、その後も買いが続く形は、材料が評価されている可能性があります。同時に、短期間で上がりすぎていないか（過熱）も合わせて確認します。","chart":{"candles":[[1000,1010,997,1006],[1006,1014,998,1010],[1010,1015,997,1004],[1004,1038,998,1032],[1032,1058,1026,1052],[1052,1059,1039,1044],[1044,1078,1040,1070],[1070,1096,1067,1092],[1092,1096,1076,1084],[1084,1115,1077,1110],[1110,1136,1104,1130],[1130,1136,1116,1122],[1122,1153,1117,1146]]}},{"id":"6-6","kind":"chart","tag":"チャート応用","prompt":"悪材料で急落したあとも、下げ止まる形が見えません。慎重な判断は？","choices":["底打ちの形が確認できるまで見送る・保留する","下がった分は必ず戻るので待つだけでよい","ニュースを無視して買い増す","安くなったので即座に全力で買う"],"answer":0,"explanation":"悪材料の直後は、売りが売りを呼んで下げが続くことがあります。安値更新が止まるなどの確認ができるまで保留する判断は、資金を守る立派な選択です。","chart":{"candles":[[1200,1210,1197,1206],[1206,1210,1190,1198],[1198,1213,1191,1208],[1208,1214,1196,1202],[1090,1102,1036,1048],[1046,1056,1002,1012],[1010,1020,972,982]]},"praise":"hold"},{"id":"6-7","kind":"review","tag":"振り返り","prompt":"SNSで「この株は絶対上がる」という投稿を見ました。適切な態度は？","choices":["絶対と書いてあるので全資金で買う","投稿者にお礼を言ってから買う","拡散してから買う","根拠と出典を確認し、鵜呑みにしない"],"answer":3,"explanation":"株価に「絶対」はありません。根拠が示されているか、一次情報（決算資料など）で確認できるかを見て、自分のルール（損切り・株数）に当てはめて判断します。"}]},{"id":7,"section":1,"number":7,"title":"総合判定：入る・見送る・保留","goal":"学んだことを総動員して、入る・見送る・保留を使い分ける","questions":[{"id":"7-1","kind":"basic","tag":"総合判定","prompt":"買う前に決めておくべき3点セットはどれ？","choices":["買う理由だけ決めれば十分","買う理由・損切りライン・株数（想定損失）","目標株価・配当・株主優待","ニュースの見出し・SNSの評判・勘"],"answer":1,"explanation":"「なぜ買うか」「どこで間違いを認めるか」「いくらまで失ってよいか」を先に決めるのが土台です。特に損切りラインと株数から想定損失を先に計算しておくことが、長く続ける条件になります。","praise":"risk"},{"id":"7-2","kind":"basic","tag":"総合判定","prompt":"相場の方向が分からないとき、正しい行動は？","choices":["SNSで一番話題の銘柄を買う","とりあえず買ってみる","保留して様子を見ることも立派な判断","コインを投げて決める"],"answer":2,"explanation":"分からないときに無理に入る必要はありません。保留は「何もしない」のではなく、資金と機会を守る積極的な判断です。","praise":"hold"},{"id":"7-3","kind":"basic","tag":"総合判定","prompt":"買ったあと、計画と違う動きになりました。基本の対応は？","choices":["事前に決めたルール（損切りなど）に従う","計画をその場で書き換えて持ち続ける","見なかったことにする","株数を増やして平均を下げる"],"answer":0,"explanation":"計画と違う動きは、前提が崩れたサインです。冷静なときに決めたルールに従うことで、感情による判断のぶれを防げます。","praise":"risk"},{"id":"7-4","kind":"chart","tag":"チャート応用","prompt":"上昇トレンドで押し目を作り、支持線付近で反発の形が出ています。判定として適切なのは？","choices":["絶対に買ってはいけない形","借金してでも買うべき形","全資金で即座に買う","買う理由・損切りライン・株数を決めたうえで、入ることを検討できる形"],"answer":3,"explanation":"トレンド方向への押し目で、損切りラインも近くに置ける形は、検討候補になります。ただし入る場合も、理由・損切り・株数を先に決めることが前提です。","chart":{"candles":[[1000,1028,997,1024],[1024,1050,1016,1046],[1046,1051,1027,1034],[1034,1068,1028,1062],[1062,1092,1056,1086],[1086,1093,1067,1072],[1072,1108,1068,1100],[1100,1128,1097,1124],[1124,1128,1098,1106],[1106,1111,1081,1088],[1088,1102,1082,1096],[1096,1124,1090,1118],[1118,1149,1113,1142]],"lines":[{"price":1080,"label":"支持線の目安","tone":"bound"}]}},{"id":"7-5","kind":"chart","tag":"チャート応用","prompt":"下降トレンドの真っ最中です。判定として適切なのは？","choices":["安くなったので買う","見送る。下げ止まりの確認を待つ","株数を増やして買う","損切りラインなしで買う"],"answer":1,"explanation":"高値・安値が切り下がり続ける形では、買った直後から含み損になりやすいです。見送って下げ止まりを確認する判断が、資金を守ります。","chart":{"candles":[[1400,1404,1369,1372],[1372,1390,1364,1386],[1386,1391,1339,1346],[1346,1352,1312,1318],[1318,1338,1312,1332],[1332,1339,1287,1292],[1292,1300,1260,1264],[1264,1282,1261,1278],[1278,1282,1230,1238],[1238,1243,1205,1212],[1212,1230,1206,1224],[1224,1230,1180,1186],[1186,1193,1155,1160]]},"praise":"skip"},{"id":"7-6","kind":"chart","tag":"チャート応用","prompt":"レンジの真ん中で、上下どちらへ行くか分からない形です。判定として適切なのは？","choices":["ニュースが出るまで毎日買う","真ん中でも全力で買う","保留する。レンジの端か、抜けたあとの確認を待つ","売ってから考える"],"answer":2,"explanation":"レンジの真ん中は、上にも下にも中途半端で優位性が薄い位置です。保留して、下限付近や上限を抜けたあとの形を待つ判断が有効です。","chart":{"candles":[[1046,1076,1043,1072],[1072,1094,1064,1090],[1090,1095,1055,1062],[1062,1068,1030,1036],[1036,1070,1030,1064],[1064,1095,1059,1088],[1088,1096,1054,1058],[1058,1062,1029,1032],[1032,1060,1024,1056],[1056,1061,1041,1048]],"lines":[{"price":1100,"label":"上限","tone":"bound"},{"price":1000,"label":"下限","tone":"bound"}]},"praise":"hold"},{"id":"7-7","kind":"review","tag":"振り返り","prompt":"この単元のまとめとして、いちばん正しいのは？","choices":["損を小さく抑える仕組みを作ることが、長く続ける土台になる","毎日取引しないと上達しない","分からないときほど大きく賭けるべきだ","儲ける方法を覚えれば、損の管理は不要になる"],"answer":0,"explanation":"勝率が100%になることはありません。損切り・株数・見送り・保留といった「負けにくくする仕組み」が、長く続けて経験を積むための土台です。お疲れさまでした。","praise":"risk"}]}]},{"id":2,"label":"セクション2","title":"株コース","description":"口座とNISA、注文方法、PER・PBR、決算短信、出来高まで。説明カードを読んでから確認問題に答えます。","lessons":[{"id":15,"section":2,"number":1,"title":"NISAと証券口座の基礎","goal":"口座の種類と、NISAの非課税の仕組みをつかむ","intro":[{"title":"株を買うには証券口座が要る","body":"株は銀行口座では買えません。証券会社に証券口座を開き、そこへお金を入れて取引します。開設には本人確認書類やマイナンバーなどが必要です。口座の種類は大きく「特定口座」と「一般口座」に分かれます。"},{"title":"特定口座と一般口座、税金の扱い","body":"株で得た利益には、原則として約20%の税金がかかります。特定口座（源泉徴収あり）なら、証券会社が税金を計算して納めてくれるので、原則として確定申告は不要です。一般口座では、自分で利益を計算して申告する必要があります。初心者は特定口座（源泉徴収あり）が手間が少なくて済みます。"},{"title":"NISAは「税金がかからない枠」","body":"NISAは、決められた枠の中で投資した利益に税金がかからない制度です。枠は2種類あり、つみたて投資枠は年120万円まで、成長投資枠は年240万円まで、両方合わせて生涯1,800万円まで使えます（成長投資枠はそのうち1,200万円まで）。ただしNISA口座は1人1口座だけで、損失が出ても他の利益と相殺（損益通算）はできません。制度は変わることがあるので、最新情報は金融庁のサイトで確認しましょう。"}],"questions":[{"id":"2-1-1","kind":"basic","tag":"口座の基本","prompt":"株を買うために、まず必要なものは？","choices":["クレジットカード","会社の株主名簿への登録","銀行の普通預金口座だけ","証券会社に開く証券口座"],"answer":3,"explanation":"株の売買は証券口座を通じて行います。証券会社に口座を開き、お金を入金してから注文します。"},{"id":"2-1-2","kind":"basic","tag":"税金と口座","prompt":"特定口座（源泉徴収あり）の特徴として正しいのは？","choices":["利益に税金が一切かからない","証券会社が税金を計算して納めてくれるので、原則として確定申告が不要","損失が出たら国が補てんしてくれる","1人で何口座でも開ける"],"answer":1,"explanation":"特定口座（源泉徴収あり）では証券会社が税金の計算と納付を代行します。税金そのものが免除されるわけではありません。それがNISAとの違いです。"},{"id":"2-1-3","kind":"basic","tag":"税金と口座","prompt":"一般口座で株の利益が出た場合、どうなる？","choices":["何もしなくてよい","証券会社が自動で申告してくれる","自分で利益を計算して確定申告する必要がある","利益は全額没収される"],"answer":2,"explanation":"一般口座では税金の計算も申告も自分で行います。手間を避けたい初心者は、特定口座（源泉徴収あり）が向いています。"},{"id":"2-1-4","kind":"basic","tag":"NISA","prompt":"NISAの仕組みを平たく言うと、どれ？","choices":["決められた枠の中で投資した利益に、税金がかからない制度","損失が出たら、国がその分を返してくれる制度","株を必ず安く買える制度","配当が2倍になる制度"],"answer":0,"explanation":"NISAは非課税の枠です。利益に税金がかからない代わり、損失の補てんはありません。"},{"id":"2-1-5","kind":"basic","tag":"NISA","prompt":"NISAの枠について、正しい組み合わせは？","choices":["つみたて投資枠は年240万円まで、成長投資枠は年120万円まで","どちらの枠も無制限に使える","枠は毎月リセットされ、生涯の上限はない","つみたて投資枠は年120万円まで、成長投資枠は年240万円まで"],"answer":3,"explanation":"つみたて投資枠は年120万円、成長投資枠は年240万円までで、両方合わせて生涯1,800万円までです（成長投資枠はそのうち1,200万円まで）。"},{"id":"2-1-6","kind":"basic","tag":"NISA","prompt":"NISA口座で損失が出たとき、正しいのは？","choices":["損失分は翌年に繰り越せる","損益通算はできず、損失はそのまま自分の負担になる","国が損失の約20%を返してくれる","他の口座の利益と相殺して税金を減らせる"],"answer":1,"explanation":"NISAの損失は、他の利益との相殺（損益通算）も繰り越しもできません。「非課税の代わりに、損失の救済もない」と覚えておきましょう。"},{"id":"2-1-7","kind":"review","tag":"振り返り","prompt":"これから株を始める人の口座選びとして、いちばん無難なのは？","choices":["一般口座だけを開き、申告は自分でやる","NISA口座を複数の証券会社で開く","特定口座（源泉徴収あり）を基本に、NISAの枠も活用する","口座は開かず、現金で直接会社から株を買う"],"answer":2,"explanation":"税金の手間が少ない特定口座（源泉徴収あり）を基本にし、非課税のNISA枠を活用するのが定番です。NISA口座は1人1口座だけなので、開く証券会社はよく選んでください。"}]},{"id":16,"section":2,"number":2,"title":"単元株・指値・成行","goal":"注文の出し方と、約定する・しないの違いをつかむ","intro":[{"title":"日本の株は原則100株単位","body":"日本の上場株は、原則として100株を1単位（単元株）として売買します。株価が1,000円なら、買うのに必要なのは1,000円×100株＝10万円です。証券会社によっては1株から買える「単元未満株」のサービスもありますが、条件は会社ごとに違います。"},{"title":"指値と成行","body":"注文方法は大きく2つです。指値（さしね）は「この値段以下なら買う」と価格を指定する方法で、指定した価格まで下がらなければ買えません。成行（なりゆき）は価格を指定せず「いくらでもいいから買う」方法で、早く約定しやすい代わり、思ったより高い値段で買ってしまうことがあります。"},{"title":"値幅制限と注文の有効期限","body":"株価には1日に動ける幅の制限（値幅制限）があり、上限まで上がると「ストップ高」、下限まで下がると「ストップ安」と呼ばれます。また指値注文には有効期限があり、期限までに約定しなければ注文は消えます。注文を出す前に「価格・株数・期限」を確認するのが基本です。"}],"questions":[{"id":"2-2-1","kind":"basic","tag":"単元株","prompt":"株価2,500円の株を100株買うとき、必要な金額は？（手数料は除く）","choices":["250,000円","2,500,000円","2,500円","25,000円"],"answer":0,"explanation":"2,500円×100株＝250,000円（25万円）です。表示価格の100倍が支払額になるのが単元株の基本です。"},{"id":"2-2-2","kind":"basic","tag":"指値・成行","prompt":"「1,000円以下になったら買いたい」ときの注文方法は？","choices":["空売り","信用取引","成行注文","指値注文"],"answer":3,"explanation":"価格を指定して注文するのが指値です。1,000円以下まで下がらなければ約定しません。"},{"id":"2-2-3","kind":"basic","tag":"指値・成行","prompt":"成行注文の注意点として正しいのは？","choices":["約定するまで何日もかかる","思っていたより高い値段で買ってしまうことがある","価格を指定するので安く買える","手数料が必ず無料になる"],"answer":1,"explanation":"成行は価格を指定しないので、早く約定しやすい代わり、想定より不利な値段で約定することがあります。値動きの荒い場面では特に注意が必要です。"},{"id":"2-2-4","kind":"basic","tag":"指値・成行","prompt":"指値で買い注文を出したのに、買えなかった。ありうる理由は？","choices":["株価が上がると注文が自動で取り消される","100株単位では注文できない","指定した価格まで株価が下がらなかった","指値注文は買いに使えない"],"answer":2,"explanation":"指値は「その価格以下なら買う」という条件付き注文です。価格が下がらなければ約定せず、有効期限を過ぎれば注文は消えます。"},{"id":"2-2-5","kind":"basic","tag":"値幅制限","prompt":"「ストップ高」とは、どういう状態？","choices":["株価が1日の値幅制限の上限まで上がった状態","取引が1週間停止した状態","株価が過去最高値を更新した状態","配当が増えた状態"],"answer":0,"explanation":"値幅制限の上限まで上がった状態がストップ高、下限まで下がった状態がストップ安です。買い手が殺到すると、買いたくても買えないことがあります。"},{"id":"2-2-6","kind":"chart","tag":"チャート応用","prompt":"急騰中のチャートです。成行で買う場合のリスクとして、いちばん当てはまるのは？","choices":["約定しないので損はしない","値幅制限があるので価格は動かない","必ず安く買える","画面で見た値段より、かなり高い値段で約定する可能性がある"],"answer":3,"explanation":"急騰中は価格が一瞬で跳ね上がるため、成行だと想定より高い値段で約定しがちです。こういう場面では指値で上限を決めるか、見送る判断も大切です。","chart":{"candles":[[1000,1016,997,1012],[1012,1034,1004,1030],[1030,1071,1023,1066],[1066,1124,1060,1118],[1118,1192,1112,1186],[1186,1271,1181,1264],[1264,1348,1260,1340],[1340,1412,1337,1408]]},"praise":"skip"},{"id":"2-2-7","kind":"review","tag":"振り返り","prompt":"注文を出す前に確認すべきこととして、いちばん正しい組み合わせは？","choices":["銘柄名だけ確認すればよい","価格（指値か成行か）・株数・有効期限","昨日の天気と今日の占い","SNSで話題になっているかどうかだけ"],"answer":1,"explanation":"「いくらで・何株・いつまで有効か」を確認してから注文するのが基本です。特に株数の桁間違いは大きな損失につながるので、送信前の確認を習慣にしましょう。"}]},{"id":17,"section":2,"number":3,"title":"PER・PBR・配当利回り","goal":"株価が割安か割高かを測る3つの物差しを使えるようにする","intro":[{"title":"PERは「利益の何年分払うか」","body":"PER（株価収益率）は、株価÷1株あたり利益（EPS）で計算します。株価1,500円・EPS100円ならPERは15倍で、「今の利益水準が続けば、投資額を回収するのに15年分」という読み方をします。一般にPERが低いほど割安、高いほど割高とされますが、成長が期待される会社はPERが高くなりやすいので、数字だけで判断はできません。"},{"title":"PBRは「資産に対しての値段」","body":"PBR（株価純資産倍率）は、株価÷1株あたり純資産（BPS）です。純資産は、会社の資産から負債を引いた「解散したら株主に残る分」の目安です。PBR1倍は株価と純資産が同じ水準、1倍割れは株価が純資産より安い状態を表します。ただし、資産の中身や将来の利益力によって評価は変わります。"},{"title":"配当利回りは「もらえる割合」","body":"配当利回りは、年間配当金÷株価で計算します。株価2,000円で年間配当60円なら、利回りは3%です。利回りが高いほど配当の割合は大きいですが、業績が悪くなれば配当は減る（減配）こともあります。株価が下がった結果として利回りが高く見えている場合もあるので、理由の確認が大切です。"}],"questions":[{"id":"2-3-1","kind":"basic","tag":"PER","prompt":"株価1,500円、1株あたり利益（EPS）100円の会社のPERは？","choices":["0.15倍","1.5倍","15倍","150倍"],"answer":2,"explanation":"PER＝株価÷EPS＝1,500÷100＝15倍です。「利益の15年分を払っている」という読み方ができます。"},{"id":"2-3-2","kind":"basic","tag":"PER","prompt":"PERの読み方として、いちばん正しいのは？","choices":["一般に低いほど割安とされるが、成長期待などで高くなることもあり、数字だけで判断できない","PERは配当の多さを表す数字である","PERが低い会社は、必ず株価が上がる","PERが高い会社は、必ず割高で買ってはいけない"],"answer":0,"explanation":"PERは物差しのひとつです。成長が期待される会社はPERが高くなりやすく、同業他社やその会社の過去と比べて読むのが基本です。"},{"id":"2-3-3","kind":"basic","tag":"PBR","prompt":"PBRが1倍割れ（0.8倍など）とは、どういう状態？","choices":["株価が、過去最高値より安い状態","配当が、株価より多い状態","利益が、売上より多い状態","株価が、1株あたり純資産より安い状態"],"answer":3,"explanation":"PBR＝株価÷1株あたり純資産です。1倍割れは、株価が純資産の水準を下回っている状態を表します。割安のサインにも、将来への不安の表れにもなりえます。"},{"id":"2-3-4","kind":"basic","tag":"配当利回り","prompt":"株価2,000円、年間配当60円の株の配当利回りは？","choices":["0.3%","3%","30%","6%"],"answer":1,"explanation":"配当利回り＝年間配当÷株価＝60÷2,000＝0.03、つまり3%です。"},{"id":"2-3-5","kind":"basic","tag":"配当利回り","prompt":"配当利回りがとても高い株を見つけたとき、確認すべきことは？","choices":["利回りが高い株は、税金がかからないこと","利回りが高いので、すぐに買うこと","株価が下がった理由や、減配の可能性がないか","配当は毎年必ず増えるので、確認は不要"],"answer":2,"explanation":"利回りは「株価が下がった結果」高く見えることがあります。業績悪化で減配になれば、利回りは下がってしまいます。高い理由の確認が大切です。"},{"id":"2-3-6","kind":"basic","tag":"指標の読み方","prompt":"同じ業種の2社を比べます。A社PER10倍、B社PER25倍。読み方として慎重なのは？","choices":["B社は成長期待が株価に織り込まれている可能性があり、業績の伸びと合わせて見る","PERは業種が同じでも比較できない","B社のほうが配当が多いはずだ","A社のほうが必ず割安で、B社は買ってはいけない"],"answer":0,"explanation":"PERの差には、成長期待や利益の安定感の違いが反映されることがあります。数字の大小だけでなく、その理由まで見るのが大切です。"},{"id":"2-3-7","kind":"review","tag":"振り返り","prompt":"PER・PBR・配当利回りの使い方として、いちばん正しいのは？","choices":["指標が悪い会社は、必ず倒産する","指標はプロだけが使うもので、初心者は見なくてよい","1つの指標が良ければ、それだけで買ってよい","割安・割高を測る物差しとして、同業他社や過去と比べて使う"],"answer":3,"explanation":"3つの指標は「物差し」です。絶対の正解ではなく、同業他社やその会社の過去水準と比べて、株価の位置づけをつかむために使います。"}]},{"id":18,"section":2,"number":4,"title":"決算短信の見方","goal":"売上・営業利益・進捗率を、決算短信から読み取れるようにする","intro":[{"title":"決算短信は「成績表の速報」","body":"決算短信は、会社が四半期（3か月）ごとに発表する業績の速報です。まず見るのは売上高（いくら売れたか）と営業利益（本業でいくら儲けたか）です。経常利益は本業以外も含めた利益、純利益は税金などを引いた最終的な利益です。"},{"title":"会社予想と進捗率","body":"短信には、会社自身が立てた通期（1年分）の業績予想も載っています。進捗率は「今の時点の利益÷通期予想」で、予想に対してどれくらい進んでいるかを表します。たとえば上期（半年）で進捗率60%なら、単純計算では予想を上回るペースです。ただし業種によって利益が出る時期に偏りがあるので、過去の進捗ペースとの比較が大切です。"},{"title":"数字の裏側も見る","body":"利益が増えていても、その理由が本業の好調なのか、一時的な要因（資産の売却など）なのかで意味は変わります。事業ごとの内訳（セグメント）や、会社が書いた説明文も合わせて読むと、数字の背景が見えてきます。短信は監査前の速報なので、後で修正されることもあります。"}],"questions":[{"id":"2-4-1","kind":"basic","tag":"決算短信","prompt":"決算短信でまず見るべき組み合わせとして、基本なのは？","choices":["株主優待の内容だけ","売上高と営業利益","社長の年齢と本社所在地","株価と出来高だけ"],"answer":1,"explanation":"売上高（いくら売れたか）と営業利益（本業でいくら儲けたか）が業績の柱です。まずこの2つが増えているかを確認しましょう。"},{"id":"2-4-2","kind":"basic","tag":"決算短信","prompt":"「営業利益」とは、どういう利益？","choices":["売上高そのもの","税金を引いた最終的な利益","本業で稼いだ利益","配当として配る金額"],"answer":2,"explanation":"営業利益は本業の儲けです。税金などを引いた最終利益は純利益、本業以外も含めた利益は経常利益と呼ばれます。"},{"id":"2-4-3","kind":"basic","tag":"進捗率","prompt":"通期の営業利益予想が100億円、上期（半年）の実績が60億円のとき、進捗率は？","choices":["60%","160%","6%","40%"],"answer":0,"explanation":"進捗率＝60億÷100億＝60%です。半年で60%なら、単純計算では予想を上回るペースといえます。"},{"id":"2-4-4","kind":"basic","tag":"進捗率","prompt":"進捗率を読むときの注意点として正しいのは？","choices":["進捗率は株価に一切関係しない","進捗率は100%を超えることはない","進捗率が高ければ、必ず上方修正が出る","業種によって利益の出る時期に偏りがあるので、過去のペースと比べる"],"answer":3,"explanation":"年末商戦に利益が偏る小売業のように、時期の偏りがある業種では単純比較できません。例年の進捗ペースと比べて読むのが基本です。"},{"id":"2-4-5","kind":"basic","tag":"決算短信","prompt":"純利益が大きく増えたのに、営業利益は減っていた。慎重な見方は？","choices":["純利益が増えたので、本業も好調なはずだ","資産売却など一時的な要因で増えた可能性があり、理由を確認する","営業利益は見なくてよい数字だ","株価は必ず上がる"],"answer":1,"explanation":"純利益には一時的な要因が混ざることがあります。本業の力を見る営業利益と合わせて、増減の理由を確認しましょう。"},{"id":"2-4-6","kind":"basic","tag":"決算短信","prompt":"決算短信の説明文やセグメント情報（事業ごとの内訳）を読む理由は？","choices":["読むと配当が増えるため","義務なので仕方なく読むため","数字の背景や、どの事業が伸びているかを知るため","株価の明日の値段が書いてあるため"],"answer":2,"explanation":"どの事業が伸びて、なぜ利益が変わったのかが分かると、数字の意味がつかめます。短信は速報なので、後で修正されることもある点も覚えておきましょう。"},{"id":"2-4-7","kind":"review","tag":"振り返り","prompt":"決算短信を開いたときの読み順として、いちばん基本的なのは？","choices":["売上高・営業利益の増減 → 会社予想と進捗率 → 増減の理由","株価チャートだけ見て判断する","株主優待のページだけ読む","純利益だけ見て閉じる"],"answer":0,"explanation":"「売上と本業の利益は伸びているか」「予想に対してどのペースか」「理由は何か」の順で読むと、短信の要点がつかめます。"}]},{"id":19,"section":2,"number":5,"title":"業績予想の修正と株価","goal":"上方・下方修正への株価の反応と、織り込みの考え方をつかむ","intro":[{"title":"上方修正と下方修正","body":"会社は業績の見通しが変わると、通期予想を修正して発表します。予想を引き上げるのが上方修正、引き下げるのが下方修正です。一般に上方修正は株価にプラス、下方修正はマイナスの材料とされます。配当予想の引き上げ（増配）や引き下げ（減配）も、合わせて発表されることがあります。"},{"title":"株価は「期待との差」で動く","body":"株価は、発表された数字そのものより「市場の期待と比べてどうだったか」で動きます。アナリスト予想の平均（コンセンサス）より良い数字なら上がりやすく、悪い数字なら下がりやすい、という具合です。好業績でも「期待以下」なら下がることがあります。"},{"title":"織り込み済みと材料出尽くし","body":"良いニュースが事前に予想されていると、株価は発表前に上がってしまうことがあります（織り込み済み）。そして実際に発表された時点で「想定通り」と受け止められ、利益確定の売りが出て下がることもあります。これを材料出尽くしと呼びます。ニュースの良し悪しだけでなく、株価が先にどれだけ動いたかも見ることが大切です。"}],"questions":[{"id":"2-5-1","kind":"basic","tag":"業績修正","prompt":"「上方修正」とは、どういう発表？","choices":["株価が過去最高値を更新すること","配当をやめること","新しい株を発行すること","会社が通期の業績予想を引き上げること"],"answer":3,"explanation":"上方修正は業績予想の引き上げ、下方修正は引き下げです。一般に上方修正はプラス材料、下方修正はマイナス材料とされます。"},{"id":"2-5-2","kind":"basic","tag":"業績修正","prompt":"下方修正と一緒に発表されると、株価に特に響きやすいのは？","choices":["増配","減配","株主優待の新設","本社移転"],"answer":1,"explanation":"業績悪化に減配（配当予想の引き下げ）が重なると、配当目的の株主の売りも出やすくなります。逆に増配はプラス材料です。"},{"id":"2-5-3","kind":"basic","tag":"期待との差","prompt":"好業績の決算だったのに株価が下がった。ありうる理由は？","choices":["配当が増えすぎた","好業績は株価を下げる決まりがある","市場の期待（コンセンサス）に届かなかった","決算は株価に影響しない"],"answer":2,"explanation":"株価は「期待との差」で動きます。数字が良くても、期待ほどでなければ売られることがあります。"},{"id":"2-5-4","kind":"basic","tag":"織り込み","prompt":"「織り込み済み」とは、どういう状態？","choices":["良いニュースが予想され、株価が発表前にすでに上がっている状態","株が証券口座に入庫された状態","配当が振り込まれた状態","注文が約定した状態"],"answer":0,"explanation":"期待が先に株価へ反映されている状態です。この場合、発表後に「想定通り」と売られる材料出尽くしが起こることがあります。"},{"id":"2-5-5","kind":"chart","tag":"チャート応用","prompt":"決算発表前から株価が上がり続け、好決算の発表後に下がり始めました。考えられる説明は？","choices":["チャートが間違っている","決算発表は株価と無関係","好決算は必ず株価を下げる","期待が織り込まれ、材料出尽くしで売られた可能性がある"],"answer":3,"explanation":"発表前に期待で上がり、発表後に利益確定の売りが出る典型的な形です。ニュースの良し悪しだけでなく、株価が先にどれだけ動いたかを見ましょう。","chart":{"candles":[[1000,1018,997,1014],[1014,1040,1006,1036],[1036,1067,1029,1062],[1062,1100,1056,1094],[1094,1134,1088,1128],[1128,1167,1123,1160],[1160,1192,1156,1184],[1184,1188,1169,1172],[1172,1176,1142,1150],[1150,1155,1125,1132],[1132,1138,1112,1118]]}},{"id":"2-5-6","kind":"basic","tag":"業績修正","prompt":"下方修正が出た直後、株価が大きく下がっています。慎重な行動は？","choices":["安くなったので、理由を調べずに全力で買う","修正の理由と今後の見通しを確認してから判断する","下がった分は必ず戻るので、借金して買う","株価が下がる株は二度と上がらないので無視する"],"answer":1,"explanation":"下方修正には、一時的な要因のものと、事業の悪化が続くものがあります。理由を確認せずに飛びつくのは危険です。分からなければ見送る判断も大切です。","praise":"skip"},{"id":"2-5-7","kind":"review","tag":"振り返り","prompt":"決算や修正発表を見るときの心構えとして、いちばん正しいのは？","choices":["株価が動いたあとに理由を考えればよい","良いニュースなら株価は必ず上がる","数字そのものより、期待との差と株価の先行した動きを見る","発表の見出しだけ見れば十分だ"],"answer":2,"explanation":"「期待と比べてどうか」「株価は先にどれだけ動いたか」を合わせて見ることで、発表後の値動きに振り回されにくくなります。"}]},{"id":20,"section":2,"number":6,"title":"チャートと出来高","goal":"値動きと取引量（出来高）を合わせて読めるようにする","intro":[{"title":"出来高は「どれだけ売買されたか」","body":"出来高は、その日に売買が成立した株数です。チャートの下に棒グラフ（出来高バー）で表示されます。出来高が多い日は、多くの人がその株に注目して売買した日、少ない日は関心が薄い日といえます。"},{"title":"値動きと出来高を合わせる","body":"株価が上がりながら出来高も増えているときは、買いの勢いに裏付けがある形です。逆に、上がっているのに出来高が減っていくと、買う人が減って勢いが弱まっている可能性があります。レンジ（横ばい）の上限を、出来高を伴って超える動きは、注目が集まっているサインとして読まれます。"},{"title":"出来高の急増には注意も","body":"急騰とともに出来高が爆発的に増えたときは、盛り上がりのピークで高値づかみになることもあります。また、普段の出来高がとても少ない株は、売りたいときに売れない、少しの注文で価格が大きく跳ぶ、といったリスクがあります。値動きだけでなく、取引の厚みも確認しましょう。"}],"questions":[{"id":"2-6-1","kind":"basic","tag":"出来高","prompt":"「出来高」とは、何を表す数字？","choices":["その日に売買が成立した株数","会社の売上高","発行されている株の総数","配当の総額"],"answer":0,"explanation":"出来高は売買が成立した株数です。多いほど、その日に多くの人が売買したことを表します。"},{"id":"2-6-2","kind":"chart","tag":"チャートと出来高","prompt":"下の棒は出来高です。株価が上がりながら出来高も増えています。どう読める？","choices":["誰も買っていない形","必ず明日下がる形","出来高と値動きは無関係","買いの勢いに裏付けがある形"],"answer":3,"explanation":"上昇に出来高の増加が伴うのは、多くの買い手が参加している形です。勢いの裏付けとして読まれます。","chart":{"candles":[[1000,1012,997,1008],[1008,1012,994,1002],[1002,1023,995,1018],[1018,1036,1012,1030],[1030,1036,1018,1024],[1024,1051,1019,1044],[1044,1066,1040,1058],[1058,1062,1047,1050],[1050,1078,1042,1074],[1074,1097,1067,1092],[1092,1114,1086,1108]],"volumes":[30,26,34,40,32,48,55,44,62,70,78]}},{"id":"2-6-3","kind":"chart","tag":"チャートと出来高","prompt":"横ばいだった株価が、出来高を伴って上限を超えてきました。どう読める？","choices":["上限を超えたら取引が停止する","注目が集まり、買いの勢いが出てきた可能性がある","出来高が多いので必ず下がる","横ばいは永遠に続く"],"answer":1,"explanation":"レンジの上限突破に出来高が伴うと、多くの買い手が参加した動きとして読まれます。ただし、突破後に戻ってしまう「だまし」もあるので、過信は禁物です。","chart":{"candles":[[1000,1010,997,1006],[1006,1010,986,994],[994,1013,987,1008],[1008,1014,990,996],[996,1016,990,1010],[1010,1017,993,998],[998,1014,994,1006],[1006,1032,1003,1028],[1028,1056,1020,1052],[1052,1081,1045,1076]],"volumes":[28,24,30,25,29,23,27,58,72,66],"lines":[{"price":1012,"label":"上限 1,012","tone":"bound"}]}},{"id":"2-6-4","kind":"chart","tag":"チャートと出来高","prompt":"急騰の最後に出来高が爆発的に増え、高値で陰線（青）が出ました。慎重な見方は？","choices":["陰線は買いのサインだ","出来高は見なくてよい","盛り上がりのピークで、高値づかみになる可能性がある","出来高が多いので、まだまだ必ず上がる"],"answer":2,"explanation":"急騰＋出来高の急増＋高値での陰線は、買いの熱狂がピークに達した形とも読めます。ここで飛びつくのは慎重にいきたい場面です。","chart":{"candles":[[1000,1014,997,1010],[1010,1032,1002,1028],[1028,1063,1021,1058],[1058,1108,1052,1102],[1102,1164,1096,1158],[1158,1231,1153,1224],[1224,1296,1220,1288],[1288,1292,1259,1262]],"volumes":[30,38,52,70,95,130,175,160]},"praise":"skip"},{"id":"2-6-5","kind":"basic","tag":"出来高","prompt":"普段の出来高がとても少ない株のリスクとして正しいのは？","choices":["売りたいときに売れないことがある","配当が必ず減る","税金が高くなる","株価が毎日ストップ高になる"],"answer":0,"explanation":"取引が薄い株は、売り手・買い手が少なく、希望の価格で売買できないことがあります。少しの注文で価格が跳ぶこともあります。"},{"id":"2-6-6","kind":"chart","tag":"チャートと出来高","prompt":"株価は高値圏で横ばいですが、出来高はだんだん減っています。どう読める？","choices":["出来高が減るほど、株価は必ず上がる","高値圏では出来高は関係ない","売買が止まっているので安全だ","買う人が減り、勢いが弱まっている可能性がある"],"answer":3,"explanation":"高値圏で出来高が細っていくのは、新しい買い手が減っているサインとも読めます。勢いの弱まりに注意したい形です。","chart":{"candles":[[1180,1200,1177,1196],[1196,1222,1188,1218],[1218,1251,1211,1246],[1246,1274,1240,1268],[1268,1286,1262,1280],[1280,1287,1271,1276],[1276,1292,1272,1284],[1284,1288,1275,1278],[1278,1286,1270,1282],[1282,1287,1269,1276]],"volumes":[40,58,74,88,92,70,55,42,34,28]}},{"id":"2-6-7","kind":"review","tag":"振り返り","prompt":"チャートと出来高の読み方として、いちばん正しいのは？","choices":["出来高が増えれば、株価は必ず上がる","値動きに取引量の裏付けがあるかを合わせて読む","出来高は配当の多さを表す","出来高が少ない株ほど安全だ"],"answer":1,"explanation":"出来高は値動きの「裏付け」を読むための材料です。上昇に出来高が伴うか、急増がピークのサインになっていないか、合わせて確認しましょう。"}]},{"id":21,"section":2,"number":7,"title":"総合判定：銘柄を調べる順番","goal":"事業・業績・指標・チャートを調べる手順を型にする","intro":[{"title":"まず「何の会社か」から","body":"銘柄を調べるときは、株価からではなく事業内容から始めます。何を売って、誰からお金をもらっている会社なのか。自分が理解できない事業は、良し悪しの判断もできません。分からない会社は、無理に買わずに見送るのも立派な判断です。"},{"title":"業績と財務の健全性","body":"次に、売上と営業利益が数年単位で伸びているか、決算短信や会社予想と比べてどうかを確認します。あわせて、自己資本比率（会社の財産のうち、返さなくてよいお金の割合）などで、財務が健全かも見ます。借金が多すぎる会社は、不況のときに苦しくなりがちです。"},{"title":"指標・チャート・そして見送る判断","body":"最後に、PER・PBR・配当利回りで株価の位置づけを測り、チャートと出来高で今の勢いを確認します。材料がそろわない、割高に見える、理由が説明できない。そんなときは「買わない」という結論も含めて判断するのが、長く続けるための型です。"}],"questions":[{"id":"2-7-1","kind":"basic","tag":"調べる順番","prompt":"気になる銘柄を見つけたとき、最初に調べるべきことは？","choices":["株主優待の豪華さだけ","明日の株価予想","何を売っている会社なのか（事業内容）","SNSでの人気ランキング"],"answer":2,"explanation":"事業内容が分からなければ、業績や指標の良し悪しも判断できません。まず「何の会社か」から調べるのが型です。"},{"id":"2-7-2","kind":"basic","tag":"調べる順番","prompt":"業績を見るときの基本として正しいのは？","choices":["売上と営業利益が、数年単位でどう推移しているかを見る","利益が赤字でも、株価が安ければ問題ない","業績は株価に影響しない","直近1回の決算だけ見れば十分"],"answer":0,"explanation":"1回だけの好決算は一時的な要因のこともあります。数年の推移で、伸びている会社かを確認しましょう。"},{"id":"2-7-3","kind":"basic","tag":"財務の健全性","prompt":"「自己資本比率」が表すものは？","choices":["配当の割合","株価の上昇率","従業員の平均年齢","会社の財産のうち、返さなくてよいお金の割合"],"answer":3,"explanation":"自己資本比率が高いほど、借金への依存が少なく財務が健全とされます。業種によって水準は違うので、同業との比較が基本です。"},{"id":"2-7-4","kind":"basic","tag":"総合判定","prompt":"業績は伸びているが、PERが同業他社の3倍で、株価も急騰直後です。慎重な判断は？","choices":["業績が良いので、価格は気にせず全力で買う","期待が織り込まれていないか確認し、割高なら見送ることも考える","PERが高いほど安全なので買う","急騰直後は必ずさらに上がる"],"answer":1,"explanation":"良い会社でも、買う価格が高すぎれば報われにくくなります。指標とチャートで「今の価格は妥当か」を確認し、見送る選択肢も持ちましょう。","praise":"skip"},{"id":"2-7-5","kind":"chart","tag":"総合判定","prompt":"業績は安定して伸び、指標も同業並み。チャートは横ばいの上限を出来高を伴って超えたところです。読み方として妥当なのは？","choices":["チャートが良いので業績は見なくてよい","出来高が多いので税金がかからない","材料がそろってきた形だが、損切りラインなどリスクの計画も決めてから判断する","絶対に上がるので、生活費をすべて使う"],"answer":2,"explanation":"事業・業績・指標・チャートの材料がそろってきた形です。それでも未来は分からないので、買うなら損切りラインと株数を先に決めるのが基本です。","chart":{"candles":[[1000,1008,997,1004],[1004,1008,984,992],[992,1013,985,1008],[1008,1014,990,996],[996,1018,990,1012],[1012,1019,995,1000],[1000,1018,996,1010],[1010,1036,1007,1032],[1032,1060,1024,1056],[1056,1083,1049,1078]],"volumes":[26,22,30,24,32,25,31,60,74,68],"lines":[{"price":1014,"label":"上限 1,014","tone":"bound"}]},"praise":"risk"},{"id":"2-7-6","kind":"basic","tag":"総合判定","prompt":"調べたけれど、事業内容がよく分からず、買う理由を説明できません。どうするのが型に合う？","choices":["見送って、理解できる銘柄を探す","借金して大きく買う","株価が下がるまで毎日買い続ける","分からないまま、話題だから買う"],"answer":0,"explanation":"理由を説明できない投資は、値動きに振り回されがちです。分からないものは見送る。それも立派な判断です。","praise":"hold"},{"id":"2-7-7","kind":"review","tag":"振り返り","prompt":"銘柄を調べる順番として、いちばん型に合っているのは？","choices":["配当利回りだけ → 即購入","株価の安さだけ → 即購入","チャート → SNSの話題 → 事業内容","事業内容 → 業績と財務 → 指標とチャート → 買う・見送るの判断"],"answer":3,"explanation":"「何の会社か」から始めて、業績・財務、指標・チャートと進み、最後に買うか見送るかを決める。この手順を型にすると、思いつきの売買が減ります。セクション2、お疲れさまでした。"}]}]}];
+
+var LESSONS = [];
+SECTIONS.forEach(function (s) { s.lessons.forEach(function (l) { LESSONS.push(l); }); });
+var QUESTION_BY_ID = {};
+LESSONS.forEach(function (l) {
+  l.questions.forEach(function (q) { QUESTION_BY_ID[q.id] = { lesson: l, question: q }; });
+});
+var SECTION_ICONS = {
+  0: ["sprout", "layout-grid", "building-2", "layers", "piggy-bank", "scale", "shield-check"],
+  1: ["sprout", "bar-chart-3", "trending-up", "shield", "wallet", "newspaper", "target"],
+  2: ["wallet", "arrow-left-right", "scale", "file-text", "newspaper", "bar-chart-3", "clipboard-check"]
+};
+var SECTION_COLORS = { 0: "var(--lime-deep)", 1: "var(--indigo)", 2: "#b34a12" };
+var PRAISE_TEXT = {
+  skip: "見送る判断、すばらしい！買わないことも立派な行動です。",
+  hold: "保留できるのは強さです。分からないときは待つのが正解です。",
+  risk: "リスクを先に計算できました。これが長く続ける土台です。"
+};
+var PRAISE_DEFAULT = ["正解！その調子です。", "いい読みです！", "バッチリです！"];
+var XP_PER_CORRECT = 10;
+var XP_PER_REVIEW_CLEARED = 5;
+var PROGRESS_KEY = "toushi-quest:progress:v1";
+var GUIDE_SEEN_KEY = "toushi-quest:guide-seen";
+var FSA_NISA_URL = "https://www.fsa.go.jp/policy/nisa2/know/index.html";
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+function icon(name, size, style) {
+  var inner = ICONS[name] || "";
+  return '<svg class="ic" width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"' +
+    (style ? ' style="' + style + '"' : "") + ">" + inner + "</svg>";
+}
+function lessonLabel(lesson) { return "セクション" + lesson.section + "・レッスン" + lesson.number; }
+function todayKey() {
+  var now = new Date();
+  function pad(n) { return String(n).padStart(2, "0"); }
+  return now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+}
+function dayDiff(from, to) {
+  return Math.round((new Date(to + "T00:00:00Z").getTime() - new Date(from + "T00:00:00Z").getTime()) / 86400000);
+}
+function displayStreak(state) {
+  if (!state.lastStudyDate) return 0;
+  return dayDiff(state.lastStudyDate, todayKey()) <= 1 ? state.streak : 0;
+}
+function nextStreak(state, today) {
+  if (!state.lastStudyDate) return { streak: 1, lastStudyDate: today };
+  var diff = dayDiff(state.lastStudyDate, today);
+  if (diff <= 0) return { streak: Math.max(state.streak, 1), lastStudyDate: state.lastStudyDate };
+  if (diff === 1) return { streak: state.streak + 1, lastStudyDate: today };
+  return { streak: 1, lastStudyDate: today };
+}
+
+/* ------------------------- Progress storage ------------------------- */
+function emptyState() {
+  return { xp: 0, streak: 0, lastStudyDate: null, lessons: [], mistakes: [] };
+}
+function loadState() {
+  try {
+    var raw = window.localStorage.getItem(PROGRESS_KEY);
+    if (!raw) return emptyState();
+    var parsed = parseBackup(raw);
+    return {
+      xp: parsed.xp, streak: parsed.streak, lastStudyDate: parsed.lastStudyDate,
+      lessons: parsed.lessons, mistakes: parsed.mistakes
+    };
+  } catch (e) {
+    return emptyState();
+  }
+}
+function saveState() {
+  try {
+    window.localStorage.setItem(PROGRESS_KEY, JSON.stringify({
+      app: "toushi-quest", version: 1,
+      xp: state.xp, streak: state.streak, lastStudyDate: state.lastStudyDate,
+      lessons: state.lessons, mistakes: state.mistakes
+    }));
+  } catch (e) { /* storage unavailable: progress simply will not persist */ }
+}
+function readGuideSeen() {
+  try { return window.localStorage.getItem(GUIDE_SEEN_KEY) === "1"; } catch (e) { return false; }
+}
+function writeGuideSeen() {
+  try { window.localStorage.setItem(GUIDE_SEEN_KEY, "1"); } catch (e) { /* ignore */ }
+}
+
+var state = loadState();
+var screen = { name: "home" };
+var guideOpen = state.lessons.length === 0 && state.xp === 0 && !readGuideSeen();
+var runner = null;   /* active lesson/review run */
+var infoUi = null;   /* transient info-screen UI state */
+
+function completedIds() {
+  var set = {};
+  state.lessons.forEach(function (l) { set[l.lessonId] = true; });
+  return set;
+}
+function sectionDoneCount(section, done) {
+  return section.lessons.filter(function (l) { return done[l.id]; }).length;
+}
+function sectionUnlocked(sectionId, done) {
+  if (sectionId === 0) return true;
+  var prev = SECTIONS[sectionId - 1];
+  var self = SECTIONS[sectionId];
+  if (!prev || !self) return true;
+  return sectionDoneCount(prev, done) === prev.lessons.length || sectionDoneCount(self, done) > 0;
+}
+function isLessonUnlocked(lesson, done) {
+  if (done[lesson.id]) return true;
+  if (!sectionUnlocked(lesson.section, done)) return false;
+  var section = SECTIONS[lesson.section];
+  return section.lessons.filter(function (l) { return l.number < lesson.number; })
+    .every(function (l) { return done[l.id]; });
+}
+function currentLesson(section, done) {
+  for (var i = 0; i < section.lessons.length; i++) {
+    var l = section.lessons[i];
+    if (!done[l.id] && isLessonUnlocked(l, done)) return l;
+  }
+  return null;
+}
+function continueLesson() {
+  var done = completedIds();
+  for (var i = 0; i < SECTIONS.length; i++) {
+    var l = currentLesson(SECTIONS[i], done);
+    if (l) return l;
+  }
+  return null;
+}
+function nextLessonAfter(lesson) {
+  var done = completedIds();
+  var i, l;
+  for (i = 0; i < LESSONS.length; i++) {
+    l = LESSONS[i];
+    if (l.section === lesson.section && l.number > lesson.number && !done[l.id] && isLessonUnlocked(l, done)) return l;
+  }
+  for (i = 0; i < LESSONS.length; i++) {
+    l = LESSONS[i];
+    if (l.section !== lesson.section && !done[l.id] && isLessonUnlocked(l, done)) return l;
+  }
+  return null;
+}
+function reviewQuestions() {
+  var out = [];
+  state.mistakes.forEach(function (m) {
+    var hit = QUESTION_BY_ID[m.questionId];
+    if (hit) out.push(hit.question);
+  });
+  return out;
+}
+
+/* ------------------------- Progress mutations ------------------------- */
+function completeLesson(lesson, results) {
+  var correct = results.filter(function (r) { return r.correct; }).length;
+  var wrong = results.filter(function (r) { return !r.correct; });
+  var existing = null;
+  state.lessons.forEach(function (l) { if (l.lessonId === lesson.id) existing = l; });
+  var firstCompletion = !existing;
+  var xpEarned = firstCompletion ? correct * XP_PER_CORRECT : 0;
+  var streak = nextStreak(state, todayKey());
+  state.xp += xpEarned;
+  state.streak = streak.streak;
+  state.lastStudyDate = streak.lastStudyDate;
+  if (existing) {
+    existing.bestCorrect = Math.max(existing.bestCorrect, correct);
+    existing.attempts += 1;
+  } else {
+    state.lessons.push({ lessonId: lesson.id, bestCorrect: correct, attempts: 1 });
+  }
+  wrong.forEach(function (r) {
+    var known = null;
+    state.mistakes.forEach(function (m) { if (m.questionId === r.question.id) known = m; });
+    if (known) { known.wrongCount += 1; known.lessonId = lesson.id; }
+    else state.mistakes.push({ questionId: r.question.id, lessonId: lesson.id, wrongCount: 1 });
+  });
+  saveState();
+  return { correct: correct, wrong: wrong, xpEarned: xpEarned, firstCompletion: firstCompletion };
+}
+function completeReview(results) {
+  var cleared = results.filter(function (r) { return r.correct; });
+  var stillWrong = results.filter(function (r) { return !r.correct; });
+  var queued = {};
+  state.mistakes.forEach(function (m) { queued[m.questionId] = true; });
+  var clearedIds = cleared.map(function (r) { return r.question.id; })
+    .filter(function (id) { return queued[id]; });
+  var xpEarned = clearedIds.length * XP_PER_REVIEW_CLEARED;
+  var streak = nextStreak(state, todayKey());
+  state.xp += xpEarned;
+  state.streak = streak.streak;
+  state.lastStudyDate = streak.lastStudyDate;
+  state.mistakes = state.mistakes.filter(function (m) { return clearedIds.indexOf(m.questionId) === -1; });
+  stillWrong.forEach(function (r) {
+    state.mistakes.forEach(function (m) {
+      if (m.questionId === r.question.id) m.wrongCount += 1;
+    });
+  });
+  saveState();
+  return { cleared: cleared, stillWrong: stillWrong, xpEarned: xpEarned };
+}
+
+/* ------------------------- Candlestick chart ------------------------- */
+/* Synthetic teaching chart as SVG. Japanese convention: up red, down blue. */
+function candleChart(spec, label) {
+  var candles = spec.candles;
+  var lines = spec.lines || [];
+  var highlight = spec.highlight;
+  var volumes = spec.volumes;
+  var width = 640, height = 360, padL = 14, padR = 118, padT = 22, padB = 18;
+  var volumeH = volumes ? 64 : 0;
+  var prices = [];
+  candles.forEach(function (c) { prices.push(c[0], c[1], c[2], c[3]); });
+  lines.forEach(function (l) { prices.push(l.price); });
+  var rawMin = Math.min.apply(null, prices);
+  var rawMax = Math.max.apply(null, prices);
+  var span = Math.max(rawMax - rawMin, 40);
+  var min = rawMin - span * 0.08;
+  var max = rawMax + span * 0.08;
+  var plotW = width - padL - padR;
+  var plotH = height - padT - padB - volumeH;
+  function y(price) { return padT + ((max - price) / (max - min)) * plotH; }
+  var step = plotW / candles.length;
+  var bodyW = Math.max(10, Math.min(34, step * 0.58));
+  function cx(i) { return padL + step * i + step / 2; }
+  function lineColor(tone) {
+    return tone === "stop" ? "var(--coral)" : tone === "entry" ? "var(--indigo)" : "var(--dim)";
+  }
+  var out = '<svg viewBox="0 0 ' + width + " " + height + '" role="img" aria-label="' + esc(label) + '">';
+  out += '<rect x="0" y="0" width="' + width + '" height="' + height + '" rx="18" fill="var(--chart-bg)"/>';
+  [0.25, 0.5, 0.75].forEach(function (f) {
+    var price = min + (max - min) * f;
+    out += '<line x1="' + padL + '" x2="' + (width - padR + 8) + '" y1="' + y(price) + '" y2="' + y(price) +
+      '" stroke="var(--chart-grid)" stroke-width="1.5"/>';
+    out += '<text x="' + (width - padR + 14) + '" y="' + (y(price) + 5) +
+      '" font-size="17" fill="var(--dim)">' + Math.round(price).toLocaleString("ja-JP") + "</text>";
+  });
+  lines.forEach(function (line) {
+    var color = lineColor(line.tone);
+    var parts = line.label.split(" ");
+    out += '<line x1="' + padL + '" x2="' + (width - padR + 8) + '" y1="' + y(line.price) + '" y2="' + y(line.price) +
+      '" stroke="' + color + '" stroke-width="2.5" stroke-dasharray="8 6"/>';
+    out += '<text x="' + (width - padR + 14) + '" y="' + (y(line.price) - 8) +
+      '" font-size="16" font-weight="700" fill="' + color + '">' + esc(parts[0]) + "</text>";
+    out += '<text x="' + (width - padR + 14) + '" y="' + (y(line.price) + 14) +
+      '" font-size="16" fill="' + color + '">' + esc(parts[1] || "") + "</text>";
+  });
+  candles.forEach(function (c, i) {
+    var open = c[0], high = c[1], low = c[2], close = c[3];
+    var up = close >= open;
+    var color = up ? "var(--candle-up)" : "var(--candle-down)";
+    var top = y(Math.max(open, close));
+    var bottom = y(Math.min(open, close));
+    if (highlight === i) {
+      out += '<ellipse cx="' + cx(i) + '" cy="' + ((y(high) + y(low)) / 2) + '" rx="' + (bodyW * 1.15) +
+        '" ry="' + Math.max((y(low) - y(high)) / 2 + 14, 34) +
+        '" fill="none" stroke="var(--amber)" stroke-width="4"/>';
+    }
+    out += '<line x1="' + cx(i) + '" x2="' + cx(i) + '" y1="' + y(high) + '" y2="' + y(low) +
+      '" stroke="' + color + '" stroke-width="3"/>';
+    out += '<rect x="' + (cx(i) - bodyW / 2) + '" y="' + top + '" width="' + bodyW +
+      '" height="' + Math.max(bottom - top, 4) + '" rx="3" fill="' + color + '"/>';
+  });
+  if (volumes) {
+    var maxVolume = Math.max.apply(null, volumes.concat([1]));
+    out += '<text x="' + padL + '" y="' + (height - volumeH - 4) +
+      '" font-size="15" font-weight="700" fill="var(--dim)">出来高</text>';
+    volumes.forEach(function (volume, i) {
+      var candle = candles[i];
+      if (!candle) return;
+      var barH = (volume / maxVolume) * (volumeH - 22);
+      var up = candle[3] >= candle[0];
+      out += '<rect x="' + (cx(i) - bodyW / 2) + '" y="' + (height - padB - barH) + '" width="' + bodyW +
+        '" height="' + Math.max(barH, 2) + '" rx="2" fill="' +
+        (up ? "var(--candle-up)" : "var(--candle-down)") + '" opacity="0.55"/>';
+    });
+  }
+  out += "</svg>";
+  return out;
+}
+
+/* ------------------------- Home ------------------------- */
+function progressBar(doneCount, total, label, cls) {
+  var pct = total ? (doneCount / total) * 100 : 0;
+  return '<div class="progress ' + (cls || "") + '" role="progressbar" aria-valuenow="' + doneCount +
+    '" aria-valuemin="0" aria-valuemax="' + total + '" aria-label="' + esc(label) + '">' +
+    '<div style="width:' + pct + '%"></div></div>';
+}
+function sectionPathHtml(section, done) {
+  var completed = {};
+  state.lessons.forEach(function (l) { completed[l.lessonId] = l; });
+  var doneCount = sectionDoneCount(section, done);
+  var total = section.lessons.length;
+  var complete = doneCount === total;
+  var locked = !sectionUnlocked(section.id, done);
+  var current = currentLesson(section, done);
+  var offsets = [0, -44, -64, -44, 0, 44, 64];
+  var badge = complete
+    ? icon("check", 14) + "コンプリート"
+    : locked
+      ? icon("lock", 14) + "セクション" + (section.id - 1) + "を終えると解放"
+      : "学習中";
+  var html = '<section aria-label="' + esc(section.label + " " + section.title) + '">';
+  html += '<div class="section-head' + (locked ? " locked" : "") + '" style="background-color:' + SECTION_COLORS[section.id] + '">';
+  html += '<div class="row"><p class="label">' + esc(section.label) + '</p>' +
+    '<span class="state-badge">' + badge + "</span></div>";
+  html += "<h2>" + esc(section.title) + "</h2>";
+  html += '<p class="desc">' + esc(section.description) + "</p>";
+  html += '<div class="progress-row">' + progressBar(doneCount, total, section.label + "の進捗", "sm") +
+    '<span class="num" style="font-size:0.875rem;font-weight:800;">' + doneCount + "/" + total + "</span></div>";
+  html += "</div>";
+  html += '<div class="path"><ol>';
+  section.lessons.forEach(function (lesson, i) {
+    var progress = completed[lesson.id];
+    var isDone = !!progress;
+    var isCurrent = current && current.id === lesson.id;
+    var isLocked = !isDone && !isLessonUnlocked(lesson, done);
+    var iconName = (SECTION_ICONS[section.id] || [])[i] || "book-open";
+    var nodeCls = isDone ? "done" : isLocked ? "locked" : isCurrent ? "current" : "open";
+    var nodeInner = isDone ? icon("check", 38) : isLocked ? icon("lock", 32) : icon(iconName, 36);
+    var sub = isDone
+      ? "クリア済み・ベスト " + progress.bestCorrect + "/7問正解"
+      : isLocked
+        ? (locked ? "セクション" + (section.id - 1) + "を終えると解放" : "前のレッスンをクリアすると解放")
+        : lesson.goal;
+    html += "<li><div class=\"node-col\" style=\"transform:translateX(" + (offsets[i] || 0) + 'px)">';
+    if (isCurrent) {
+      html += '<span class="start-tag bob">' + (doneCount === 0 ? "スタート" : "つづき") + "</span>";
+    }
+    html += '<button type="button" class="node ' + nodeCls + '" data-action="start-lesson" data-lesson="' + lesson.id + '"' +
+      (isLocked ? " disabled" : "") +
+      ' aria-label="' + esc(lessonLabel(lesson) + " " + lesson.title + (isLocked ? "（ロック中）" : "を始める")) + '">' +
+      nodeInner + "</button>";
+    html += '<div class="node-label"><p class="t">' + lesson.number + ". " + esc(lesson.title) + "</p>" +
+      '<p class="s">' + esc(sub) + "</p></div>";
+    html += "</div></li>";
+  });
+  html += "</ol></div></section>";
+  return html;
+}
+function homeHtml() {
+  var done = completedIds();
+  var doneCount = LESSONS.filter(function (l) { return done[l.id]; }).length;
+  var streak = displayStreak(state);
+  var studiedToday = state.lastStudyDate === todayKey();
+  var cont = continueLesson();
+  var html = '<header class="bar bordered"><div class="wrap bar-in" style="justify-content:space-between;">';
+  html += '<span class="pill num">' + icon("flame", 20, streak > 0 ? "color:var(--flame)" : "color:var(--dim)") + streak + "日連続</span>";
+  html += '<span class="pill num">' + icon("zap", 20, "color:var(--amber)") + state.xp + " XP</span>";
+  html += '<button type="button" class="pill num" data-action="start-review"' +
+    (state.mistakes.length === 0 ? " disabled" : "") +
+    ' aria-label="復習する（' + state.mistakes.length + '問）">' +
+    icon("rotate-ccw", 19, "color:var(--coral)") + "復習 " + state.mistakes.length + "</button>";
+  html += "</div></header>";
+  html += '<main class="wrap page">';
+  html += '<section class="hero"><div class="hero-top">' +
+    '<p class="hero-kicker">毎日3分、投資の冒険</p>' +
+    '<button type="button" class="info-link" data-action="open-info">' + icon("info", 16) + "アプリ情報</button></div>";
+  html += '<h1>とうしクエスト<span class="beta-badge">公開ベータ</span></h1>';
+  html += '<p class="lead">まずは「投資って何？」から。セクション0は超入門、セクション1はチャートと判断、' +
+    "セクション2は株コースです。説明カードを読んでから答える形で、1レッスン約3分・7問です。</p>";
+  html += '<div class="progress-row">' + progressBar(doneCount, LESSONS.length, "全体の進捗") +
+    '<span class="num" style="font-size:0.875rem;font-weight:800;">' + doneCount + "/" + LESSONS.length + "</span></div>";
+  html += '<p class="today">' + (doneCount === LESSONS.length
+    ? "全セクションコンプリート！お疲れさまでした。復習で定着させましょう。"
+    : studiedToday
+      ? "今日の学習は完了。もう1レッスン進めてもOKです。"
+      : "今日の1レッスンを始めましょう。") + "</p>";
+  if (cont) {
+    html += '<button type="button" class="btn btn-chunk continue" data-action="start-lesson" data-lesson="' + cont.id + '">' +
+      icon("play", 20) + "<span>つづきを始める：" + esc(lessonLabel(cont)) + " " + esc(cont.title) + "</span></button>";
+  }
+  html += "</section>";
+  if (state.mistakes.length > 0) {
+    html += '<button type="button" class="review-banner btn-chunk" data-action="start-review">' +
+      icon("rotate-ccw", 28) +
+      '<span style="flex:1;"><span class="t">復習が' + state.mistakes.length + "問たまっています</span>" +
+      '<span class="s">間違えた問題に戻ってきてもらいましょう</span></span>' +
+      icon("play", 24) + "</button>";
+  }
+  SECTIONS.forEach(function (section) { html += sectionPathHtml(section, done); });
+  html += '<section aria-label="今後のコース" class="coming">';
+  [{ name: "FXコース", detail: "為替の基礎と値動き" },
+   { name: "仮想通貨コース", detail: "暗号資産の基礎とリスク" }].forEach(function (course) {
+    html += '<div class="card"><p class="name">' + course.name + '</p><p class="detail">' + course.detail +
+      '</p><span class="soon">近日追加</span></div>';
+  });
+  html += "</section>";
+  html += '<footer class="home-foot"><p>公開ベータ版の学習アプリです。投資には元本割れのリスクがあります。' +
+    "チャートは学習用に作ったもので、実在の銘柄・株価ではありません。" +
+    "特定の商品や銘柄を勧めるものではなく、投資判断はご自身で行ってください。" +
+    'NISAなどの制度は変わることがあるので、最新情報は<a href="' + FSA_NISA_URL +
+    '" target="_blank" rel="noreferrer">金融庁のNISA特設サイト</a>で確認してください。</p>' +
+    '<button type="button" class="foot-link" data-action="open-info">アプリ情報・利用規約・プライバシーポリシー</button></footer>';
+  html += "</main>";
+  if (guideOpen) html += guideHtml();
+  return html;
+}
+function guideHtml() {
+  var cont = continueLesson();
+  var html = '<div class="guide-overlay"><div class="guide pop-in" role="dialog" aria-modal="true" aria-label="初回ガイド">';
+  html += '<p class="kicker">毎日3分、投資の冒険</p>';
+  html += "<h2>とうしクエストへようこそ！</h2>";
+  html += '<p class="lead">投資の基礎を、ゲーム感覚で少しずつ学ぶアプリです。まずは<strong>セクション0「超入門：投資って何？」</strong>から始めましょう。</p>';
+  html += "<ul>" +
+    "<li>・1日1レッスン、約3分・7問が目安です</li>" +
+    "<li>・説明カードを読んでから確認問題に答えます</li>" +
+    "<li>・間違えた問題は復習に戻ってくるので安心です</li>" +
+    "<li>・登録は不要。進捗はこの端末のブラウザに保存されます</li></ul>";
+  html += '<div class="risk"><p class="t">' + icon("triangle-alert", 18) + "投資のリスクについて</p>" +
+    '<p class="b">投資には元本割れのリスクがあります。このアプリは教育目的の学習用で、' +
+    "特定の銘柄や商品の売買を推奨するものではありません。実際の投資判断はご自身の責任で行ってください。</p></div>";
+  html += '<div class="actions">';
+  if (cont) {
+    html += '<button type="button" class="btn btn-chunk btn-indigo" data-action="guide-start" data-lesson="' + cont.id + '">' +
+      icon("play", 20) + "<span>" + esc(lessonLabel(cont)) + "「" + esc(cont.title) + "」を始める</span></button>";
+  }
+  html += '<button type="button" class="btn btn-chunk btn-surface" data-action="guide-close">学習パスを見てみる</button>';
+  html += "</div>";
+  html += '<p class="foot">このガイドは次回から表示されません。アプリ情報画面からいつでも見直せます。</p>';
+  html += "</div></div>";
+  return html;
+}
+
+/* ------------------------- Lesson / review runner ------------------------- */
+function startLesson(lesson) {
+  runner = {
+    kind: "lesson", lesson: lesson,
+    title: lessonLabel(lesson) + "：" + lesson.title,
+    intro: lesson.intro || null, introGoal: lesson.goal,
+    questions: lesson.questions,
+    showIntro: !!(lesson.intro && lesson.intro.length),
+    index: 0, selected: null, checked: false, results: [], confirmingExit: false
+  };
+  screen = { name: "runner" };
+  render(true);
+}
+function startReview() {
+  var questions = reviewQuestions();
+  if (!questions.length) return;
+  runner = {
+    kind: "review", lesson: null, title: "復習",
+    intro: null, introGoal: null, questions: questions,
+    showIntro: false, index: 0, selected: null, checked: false,
+    results: [], confirmingExit: false
+  };
+  screen = { name: "runner" };
+  render(true);
+}
+function runnerHtml() {
+  var r = runner;
+  var question = r.questions[r.index];
+  var total = r.questions.length;
+  var started = r.index > 0 || r.results.length > 0 || r.checked;
+  if (r.showIntro && r.intro && r.intro.length) {
+    var html = '<div style="display:flex;flex-direction:column;min-height:100dvh;">';
+    html += '<header class="bar"><div class="wrap bar-in">' +
+      '<button type="button" class="icon-btn" data-action="intro-close" aria-label="' +
+      (started ? "説明カードを閉じる" : "レッスンをやめる") + '">' + icon("x", 22) + "</button>" +
+      '<p class="runner-title trunc">' + esc(r.title) + "</p></div></header>";
+    html += '<main class="wrap" style="flex:1;width:100%;padding-top:0.5rem;padding-bottom:1.5rem;">';
+    html += '<h1 class="q" style="margin-top:0;">まずは説明を読んでみよう</h1>';
+    if (r.introGoal) {
+      html += '<p style="margin:0.375rem 0 0;font-size:0.875rem;font-weight:700;line-height:1.7;color:var(--dim);">このレッスンのゴール：' + esc(r.introGoal) + "</p>";
+    }
+    html += '<div style="margin-top:1rem;">';
+    r.intro.forEach(function (card, i) {
+      html += '<article class="intro-card pop-in" style="animation-delay:' + i * 70 + 'ms">' +
+        '<p class="head"><span class="n num">' + (i + 1) + '</span><span class="t">' + esc(card.title) + "</span></p>" +
+        '<p class="b">' + esc(card.body) + "</p></article>";
+    });
+    html += "</div>";
+    html += '<p style="margin-top:1rem;text-align:center;font-size:0.875rem;font-weight:700;color:var(--dim);line-height:1.7;">' +
+      "この説明の中から確認問題が出ます。分からなくなったら、問題の途中でも説明カードに戻れます。</p>";
+    html += "</main>";
+    html += '<footer class="runner-foot"><div class="wrap in">' +
+      '<button type="button" class="btn btn-chunk btn-indigo" data-action="intro-done">' +
+      (started ? "問題に戻る" : "確認問題を始める（7問）") + "</button></div></footer>";
+    html += "</div>";
+    return html;
+  }
+  var isLast = r.index === total - 1;
+  var correctNow = r.checked && r.selected === question.answer;
+  var praise = question.praise ? (PRAISE_TEXT[question.praise] || "") : PRAISE_DEFAULT[r.index % PRAISE_DEFAULT.length];
+  var html2 = '<div style="display:flex;flex-direction:column;min-height:100dvh;">';
+  html2 += '<header class="bar"><div class="wrap bar-in">' +
+    '<button type="button" class="icon-btn" data-action="exit-ask" aria-label="レッスンをやめる">' + icon("x", 22) + "</button>" +
+    progressBar(r.index + (r.checked ? 1 : 0), total, "レッスンの進捗", "quiz") +
+    '<span class="num" style="font-weight:800;">' + (r.index + 1) + "/" + total + "</span></div></header>";
+  if (r.confirmingExit) {
+    html2 += '<div class="wrap" style="width:100%;"><div class="confirm-box pop-in">' +
+      "<p>ここまでの回答は保存されません。やめますか？</p>" +
+      '<button type="button" class="btn btn-chunk btn-coral" data-action="exit-yes">やめる</button>' +
+      '<button type="button" class="btn btn-chunk btn-indigo" data-action="exit-no">続ける</button>' +
+      "</div></div>";
+  }
+  html2 += '<main class="wrap" style="flex:1;width:100%;padding-top:0.5rem;padding-bottom:1.5rem;">';
+  html2 += '<p class="runner-title">' + esc(r.title) + "</p>";
+  html2 += '<div class="q-head"><span class="tag">' +
+    (question.kind === "basic" ? "基礎" : question.kind === "chart" ? "チャート応用" : "振り返り") +
+    "・" + esc(question.tag) + "</span>";
+  if (r.intro && r.intro.length) {
+    html2 += '<button type="button" class="intro-link" data-action="intro-open">' + icon("book-open", 14) + "説明カードを見る</button>";
+  }
+  html2 += "</div>";
+  html2 += '<h1 class="q">' + esc(question.prompt) + "</h1>";
+  if (question.chart) {
+    html2 += '<figure class="chart">' +
+      candleChart(question.chart, "学習用ローソク足チャート：" + question.prompt) +
+      "<figcaption>学習用に作ったチャートです（赤＝陽線、青＝陰線）</figcaption></figure>";
+  }
+  html2 += '<div class="choices" role="group" aria-label="選択肢">';
+  question.choices.forEach(function (choice, i) {
+    var isSelected = r.selected === i;
+    var isAnswer = question.answer === i;
+    var cls = "choice";
+    if (!r.checked && isSelected) cls += " selected";
+    if (r.checked && isAnswer) cls += " correct";
+    else if (r.checked && isSelected) cls += " wrong";
+    else if (r.checked) cls += " dimmed";
+    var mark = r.checked && isAnswer
+      ? icon("check", 19, "color:var(--lime-deep)")
+      : r.checked && isSelected
+        ? icon("x", 19, "color:var(--coral)")
+        : "ABCD"[i];
+    html2 += '<button type="button" class="' + cls + '" data-action="choose" data-choice="' + i + '"' +
+      (r.checked ? " disabled" : "") + ' aria-pressed="' + (isSelected ? "true" : "false") + '">' +
+      '<span class="mark" aria-hidden="true">' + mark + "</span><span>" + esc(choice) + "</span></button>";
+  });
+  html2 += "</div></main>";
+  html2 += '<footer class="runner-foot' + (r.checked ? (correctNow ? " good" : " bad") : "") + '"><div class="wrap in">';
+  if (r.checked) {
+    html2 += '<div class="pop-in"><p class="verdict">' +
+      (correctNow
+        ? icon("check", 26, "color:var(--lime-deep)") + "<span>" + esc(praise) + "</span>"
+        : icon("x", 26, "color:var(--coral)") + "<span>おしい！正解は「" + esc(question.choices[question.answer]) + "」</span>") +
+      "</p>";
+    html2 += '<p class="explain">' + esc(question.explanation) + "</p>";
+    html2 += '<button type="button" class="btn btn-chunk ' + (correctNow ? "btn-lime" : "btn-coral") +
+      '" data-action="advance">' + (isLast ? "結果を見る" : "次へ") + "</button></div>";
+  } else {
+    html2 += '<button type="button" class="btn btn-chunk btn-indigo" data-action="check"' +
+      (r.selected === null ? " disabled" : "") + ">" +
+      (r.selected === null ? "答えを選んでね" : "答え合わせ") + "</button>";
+  }
+  html2 += "</div></footer></div>";
+  return html2;
+}
+function finishRunner() {
+  var r = runner;
+  if (r.kind === "lesson") {
+    var res = completeLesson(r.lesson, r.results);
+    screen = {
+      name: "result", kind: "lesson",
+      title: lessonLabel(r.lesson) + " クリア！",
+      correct: res.correct, total: r.results.length,
+      xpEarned: res.xpEarned, firstCompletion: res.firstCompletion,
+      wrongTitles: res.wrong.map(function (x) { return x.question.tag + "：" + x.question.prompt; }),
+      nextLesson: nextLessonAfter(r.lesson)
+    };
+  } else {
+    var res2 = completeReview(r.results);
+    screen = {
+      name: "result", kind: "review", title: "復習おつかれさま！",
+      correct: res2.cleared.length, total: r.results.length,
+      xpEarned: res2.xpEarned, firstCompletion: true,
+      wrongTitles: res2.stillWrong.map(function (x) { return x.question.tag + "：" + x.question.prompt; }),
+      nextLesson: null
+    };
+  }
+  runner = null;
+  render(true);
+}
+
+/* ------------------------- Result ------------------------- */
+function resultHtml() {
+  var s = screen;
+  var allCorrect = s.correct === s.total;
+  var streak = displayStreak(state);
+  var html = '<main class="wrap page spacer-safe">';
+  html += '<div class="result-hero pop-in"><span class="trophy">' + icon("trophy", 52) + "</span>";
+  html += "<h1>" + esc(s.title) + "</h1>";
+  html += "<p>" + (allCorrect
+    ? "全問正解！判断の土台がしっかりしてきました。"
+    : s.kind === "review"
+      ? "間違えた問題は、また復習に戻ってきます。"
+      : "間違えた問題は復習に戻ってくるので安心してください。") + "</p></div>";
+  html += '<div class="stat-grid">';
+  html += '<div class="stat"><p class="k">正答数</p><p class="v num">' + s.correct + "<small>/" + s.total + "</small></p></div>";
+  html += '<div class="stat"><p class="k">' + icon("zap", 14, "color:var(--amber)") + '獲得XP</p><p class="v num">+' + s.xpEarned + "</p></div>";
+  html += '<div class="stat"><p class="k">' + icon("flame", 14, "color:var(--flame)") + '連続日数</p><p class="v num">' + streak + "日</p></div>";
+  html += "</div>";
+  if (s.kind === "lesson" && !s.firstCompletion) {
+    html += '<p class="note-center">復習プレイのためXPは付きません（初回クリア時のみ獲得）。</p>';
+  }
+  html += '<p class="note-center">累計 ' + state.xp + " XP</p>";
+  if (s.wrongTitles.length) {
+    html += '<section class="wrong-list"><h2>' +
+      (s.kind === "review" ? "もう一度復習に戻る問題" : "復習キューに入った問題") + "</h2><ul>";
+    s.wrongTitles.forEach(function (t) { html += "<li>・" + esc(t) + "</li>"; });
+    html += "</ul></section>";
+  }
+  html += '<div class="stack">';
+  if (s.nextLesson) {
+    html += '<button type="button" class="btn btn-chunk btn-indigo" data-action="start-lesson" data-lesson="' + s.nextLesson.id + '">' +
+      "<span>次のレッスンへ：" + esc(lessonLabel(s.nextLesson)) + " " + esc(s.nextLesson.title) + "</span></button>";
+  }
+  if (state.mistakes.length > 0) {
+    html += '<button type="button" class="btn btn-chunk btn-amber" data-action="start-review">復習する（' + state.mistakes.length + "問）</button>";
+  }
+  html += '<button type="button" class="btn btn-chunk btn-surface" data-action="go-home">学習パスに戻る</button>';
+  html += "</div></main>";
+  return html;
+}
+
+/* ------------------------- Progress backup ------------------------- */
+function backupJson() {
+  return JSON.stringify({
+    app: "toushi-quest", version: 1, exportedAt: new Date().toISOString(),
+    xp: state.xp, streak: state.streak, lastStudyDate: state.lastStudyDate,
+    lessons: state.lessons, mistakes: state.mistakes
+  }, null, 2);
+}
+function isRecord(v) { return typeof v === "object" && v !== null && !Array.isArray(v); }
+function intIn(v, min, max) {
+  return typeof v === "number" && Number.isInteger(v) && v >= min && v <= max ? v : null;
+}
+/* Parse and validate an exported backup; throws a user-facing message. */
+function parseBackup(text) {
+  var raw;
+  try { raw = JSON.parse(text); }
+  catch (e) { throw new Error("JSONとして読み取れませんでした。エクスポートしたファイルか確認してください。"); }
+  if (!isRecord(raw)) throw new Error("バックアップの形式が正しくありません。");
+  if (raw.app !== undefined && raw.app !== "toushi-quest") {
+    throw new Error("とうしクエストのバックアップではないようです。");
+  }
+  var xp = intIn(raw.xp, 0, 1000000);
+  var streak = intIn(raw.streak, 0, 10000);
+  if (xp === null || streak === null) throw new Error("XP・連続日数の値が正しくありません。");
+  var lastStudyDate = null;
+  if (raw.lastStudyDate !== null && raw.lastStudyDate !== undefined) {
+    if (typeof raw.lastStudyDate !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(raw.lastStudyDate)) {
+      throw new Error("最終学習日の値が正しくありません。");
+    }
+    lastStudyDate = raw.lastStudyDate;
+  }
+  if (!Array.isArray(raw.lessons) || !Array.isArray(raw.mistakes)) {
+    throw new Error("レッスン・復習のデータが見つかりません。");
+  }
+  var skipped = 0;
+  var validLessonIds = {};
+  LESSONS.forEach(function (l) { validLessonIds[l.id] = true; });
+  var lessonMap = {};
+  raw.lessons.forEach(function (entry) {
+    if (!isRecord(entry)) { skipped += 1; return; }
+    var lessonId = intIn(entry.lessonId, 1, 10000);
+    var bestCorrect = intIn(entry.bestCorrect, 0, 7);
+    var attempts = intIn(entry.attempts === undefined ? 1 : entry.attempts, 0, 10000);
+    if (lessonId === null || !validLessonIds[lessonId] || bestCorrect === null || attempts === null) {
+      skipped += 1; return;
+    }
+    lessonMap[lessonId] = { lessonId: lessonId, bestCorrect: bestCorrect, attempts: attempts };
+  });
+  var mistakeMap = {};
+  raw.mistakes.forEach(function (entry) {
+    if (!isRecord(entry) || typeof entry.questionId !== "string") { skipped += 1; return; }
+    var known = QUESTION_BY_ID[entry.questionId];
+    var wrongCount = intIn(entry.wrongCount === undefined ? 1 : entry.wrongCount, 1, 10000);
+    if (!known || wrongCount === null) { skipped += 1; return; }
+    mistakeMap[entry.questionId] = {
+      questionId: entry.questionId, lessonId: known.lesson.id, wrongCount: wrongCount
+    };
+  });
+  return {
+    xp: xp, streak: streak, lastStudyDate: lastStudyDate,
+    lessons: Object.keys(lessonMap).map(function (k) { return lessonMap[k]; }),
+    mistakes: Object.keys(mistakeMap).map(function (k) { return mistakeMap[k]; }),
+    exportedAt: typeof raw.exportedAt === "string" ? raw.exportedAt : null,
+    skipped: skipped
+  };
+}
+
+/* ------------------------- App info ------------------------- */
+function infoSection(iconName, title, bodyHtml, danger) {
+  return '<section class="info-card' + (danger ? " danger" : "") + '"><h2>' +
+    icon(iconName, 22) + esc(title) + '</h2><div class="body">' + bodyHtml + "</div></section>";
+}
+function freshInfoUi() {
+  return {
+    pending: null, pasteText: "", pasteOpen: false,
+    transferMessage: "", transferError: "",
+    confirmingReset: false, resetMessage: "", resetError: ""
+  };
+}
+function infoHtml() {
+  var ui = infoUi;
+  var doneCount = state.lessons.length;
+  var streak = displayStreak(state);
+  var html = '<header class="bar bordered"><div class="wrap bar-in">' +
+    '<button type="button" class="icon-btn" data-action="go-home" aria-label="ホームに戻る">' + icon("arrow-left", 22) + "</button>" +
+    '<h1 style="margin:0;font-size:1.125rem;font-weight:800;">アプリ情報</h1>' +
+    '<span class="soon" style="margin-top:0;">公開ベータ版</span></div></header>';
+  html += '<main class="wrap page">';
+
+  html += infoSection("info", "このアプリについて",
+    "<p>「とうしクエスト」は、毎日3分・7問の短いレッスンで投資の基礎を学ぶ、" +
+    "ゲーム感覚の学習アプリです。これから投資を始めてみようかなという人から、" +
+    "少し株を知っている人までを対象にしています。</p>" +
+    "<p>現在は公開ベータ版で、全" + LESSONS.length + "レッスン・" + LESSONS.length * 7 + "問を収録しています。" +
+    "チャートは学習用に作ったもので、実在の銘柄・株価ではありません。</p>");
+
+  html += infoSection("book-open", "使い方",
+    "<ul>" +
+    "<li>・1日1レッスン、約3分・7問が目安です。無理なく続けるのがコツです。</li>" +
+    "<li>・セクション0から順に進めます。レッスンは説明カードを読んでから確認問題に答える形で、途中でも説明カードに戻れます。</li>" +
+    "<li>・間違えた問題は復習キューに入り、復習で正解すると卒業します。</li>" +
+    "<li>・XPはレッスンの初回クリア時と復習の卒業時に獲得できます。学習した日が連続日数にカウントされます。</li>" +
+    "<li>・次のレッスン・セクションは、前のものを終えると解放されます。</li></ul>" +
+    '<button type="button" class="btn btn-chunk btn-sky mt4" data-action="show-guide">初回ガイドをもう一度見る</button>');
+
+  var sectionsBody = "";
+  SECTIONS.forEach(function (section) {
+    sectionsBody += '<div class="section-block"><p class="name">' + esc(section.label) + "「" + esc(section.title) + "」" +
+      '<span class="count">' + section.lessons.length + "レッスン</span></p>" +
+      '<p class="sub">' + esc(section.description) + "</p><ol>";
+    section.lessons.forEach(function (lesson) {
+      sectionsBody += "<li>" + lesson.number + ". " + esc(lesson.title) + "</li>";
+    });
+    sectionsBody += "</ol></div>";
+  });
+  sectionsBody += '<p class="sub" style="margin-top:0.75rem;">FXコース・仮想通貨コースは近日追加予定です。</p>';
+  html += infoSection("layout-grid", "セクション構成", sectionsBody);
+
+  html += infoSection("triangle-alert", "投資のリスクと免責",
+    "<p><strong>投資には元本割れのリスクがあります。</strong>預金と違い元本は保証されず、" +
+    "価格の変動によって損失が生じる場合があります。</p>" +
+    "<p>このアプリは教育目的の学習用であり、特定の銘柄・金融商品の売買を" +
+    "推奨・勧誘するものではありません。学習した内容が利益を保証するものでもありません。</p>" +
+    "<p>実際の投資判断は、ご自身の責任で行ってください。" +
+    "NISAなどの制度は変更される場合があるため、最新情報は" +
+    '<a href="' + FSA_NISA_URL + '" target="_blank" rel="noreferrer">金融庁のNISA特設サイト</a>' +
+    "などで確認してください。</p>", true);
+
+  html += infoSection("scroll-text", "利用規約",
+    '<ol class="num-list">' +
+    "<li>本アプリは、投資の基礎を学ぶための教育目的の学習アプリです。</li>" +
+    "<li>本アプリは、特定の銘柄・金融商品の売買を推奨・勧誘するものではなく、投資助言にあたるものではありません。</li>" +
+    "<li>実際の投資判断は利用者自身の責任で行ってください。投資には元本割れを含む損失のリスクがあります。</li>" +
+    "<li>内容の正確性・最新性に努めますが、完全であることは保証しません。制度や税制は変更される場合があります。</li>" +
+    "<li>本アプリは公開ベータ版です。予告なく仕様の変更、機能の追加・削除、提供の停止を行う場合があります。</li>" +
+    "<li>本規約は、必要に応じて変更される場合があります。</li></ol>" +
+    '<p class="date">制定日：2026年12月12日</p>');
+
+  html += infoSection("shield-alert", "プライバシーポリシー",
+    "<ul>" +
+    "<li>・アカウント登録は不要です。氏名・メールアドレス・電話番号などの個人情報は収集しません。</li>" +
+    "<li>・学習進捗（XP、連続日数、最終学習日、レッスンごとの完了状況、復習キューの問題）は、" +
+    "お使いの端末のブラウザ内（localStorage）にのみ保存されます。サーバーへ送信されることはなく、他の利用者に公開されることもありません。</li>" +
+    "<li>・初回ガイドを表示したかどうかも、ブラウザ内に保存します。</li>" +
+    "<li>・サービス改善のため、アクセス解析（Vercel Web Analytics）を使い、匿名の利用統計（ページの閲覧数など）を収集します。" +
+    "個人を特定する情報は収集しません。</li>" +
+    "<li>・エクスポートしたJSONファイルには学習進捗のみが含まれます。保管はご自身で行ってください。</li>" +
+    "<li>・進捗は下の「進捗のリセット」からいつでも削除できます。ブラウザのサイトデータを削除しても消えます。</li></ul>" +
+    '<p class="date">制定日：2026年12月12日</p>');
+
+  var transfer = "<p><strong>現在の進捗：完了 " + doneCount + "/" + LESSONS.length + " レッスン・" +
+    state.xp + " XP・" + streak + "日連続・復習 " + state.mistakes.length + "問</strong></p>" +
+    '<p class="sub" style="margin-top:0.375rem;">端末を変えるときや、バックアップを取りたいときに使います。' +
+    "進捗はこの端末のブラウザ内にのみ保存されるため、ブラウザのデータを消すと進捗も消えます。" +
+    "インポートすると現在の進捗は上書きされます。</p>";
+  transfer += '<div class="grid2">' +
+    '<button type="button" class="btn btn-chunk btn-indigo" data-action="export-file">' + icon("download", 19) + "ファイルに保存</button>" +
+    '<button type="button" class="btn btn-chunk btn-sky" data-action="copy-json">' + icon("copy", 19) + "JSONをコピー</button></div>";
+  transfer += '<input type="file" id="import-file" class="hidden-input" accept=".json,application/json" aria-label="進捗JSONファイルを選ぶ">';
+  transfer += '<button type="button" class="btn btn-chunk btn-lime mt" data-action="import-file-open">' +
+    icon("upload", 19) + "JSONファイルからインポート</button>";
+  transfer += '<details class="paste"' + (ui.pasteOpen ? " open" : "") + ">" +
+    "<summary>ファイルが使えない場合はJSONを貼り付け</summary>" +
+    '<label for="import-paste" class="sub" style="display:block;margin-top:0.5rem;">エクスポートしたJSONを貼り付けてください</label>' +
+    '<textarea id="import-paste" class="paste-box" rows="5" placeholder="{&quot;app&quot;: &quot;toushi-quest&quot;, ...}">' +
+    esc(ui.pasteText) + "</textarea>" +
+    '<button type="button" class="btn btn-chunk btn-lime mt" data-action="import-paste"' +
+    (ui.pasteText.trim() === "" ? " disabled" : "") + ">貼り付けたJSONを読み込む</button></details>";
+  if (ui.transferError) transfer += '<p class="msg-error" role="alert">' + esc(ui.transferError) + "</p>";
+  if (ui.transferMessage) transfer += '<p class="msg-ok" role="status">' + esc(ui.transferMessage) + "</p>";
+  if (ui.pending) {
+    var p = ui.pending;
+    transfer += '<div class="pending-box pop-in"><p class="t">この進捗で上書きしますか？</p>' +
+      '<p class="s">完了 ' + p.lessons.length + "/" + LESSONS.length + " レッスン・" + p.xp + " XP・" +
+      p.streak + "日連続・復習 " + p.mistakes.length + "問" +
+      (p.exportedAt ? "（" + esc(p.exportedAt.slice(0, 10)) + " にエクスポート）" : "") + "</p>";
+    if (p.skipped > 0) {
+      transfer += '<p class="s" style="color:var(--dim);">このバージョンに存在しないデータ ' + p.skipped + " 件は取り込まれません。</p>";
+    }
+    transfer += '<p class="s warn">現在の進捗（完了 ' + doneCount + " レッスン・" + state.xp + " XP）は置き換えられます。元に戻せません。</p>";
+    transfer += '<div class="row">' +
+      '<button type="button" class="btn btn-chunk btn-lime" data-action="import-apply">上書きしてインポート</button>' +
+      '<button type="button" class="btn btn-chunk btn-surface" data-action="import-cancel">やめる</button></div></div>';
+  }
+  html += infoSection("arrow-left-right", "進捗の移行（エクスポート／インポート）", transfer);
+
+  var reset = "<p>XP・連続日数・レッスンの完了状況・復習キューをすべて消して、最初からやり直せます。</p>";
+  if (ui.resetMessage) reset += '<p class="msg-ok" role="status">' + esc(ui.resetMessage) + "</p>";
+  if (ui.resetError) reset += '<p class="msg-error" role="alert">' + esc(ui.resetError) + "</p>";
+  if (ui.confirmingReset) {
+    reset += '<div class="pending-box danger pop-in"><p class="t">進捗・XP・復習をすべてリセットしますか？</p>' +
+      '<p class="s">現在の進捗（完了 ' + doneCount + " レッスン・" + state.xp + " XP）は消え、元に戻せません。必要なら先にエクスポートしてください。</p>" +
+      '<div class="row">' +
+      '<button type="button" class="btn btn-chunk btn-coral" data-action="reset-apply">リセットする</button>' +
+      '<button type="button" class="btn btn-chunk btn-surface" data-action="reset-cancel">やめる</button></div></div>';
+  } else {
+    reset += '<button type="button" class="btn btn-chunk btn-surface mt4" data-action="reset-ask" style="color:var(--coral);">進捗をリセットする</button>';
+  }
+  html += infoSection("rotate-ccw", "進捗のリセット", reset);
+
+  html += '<button type="button" class="btn btn-chunk btn-indigo" data-action="go-home" style="margin-top:1.5rem;padding-top:1rem;padding-bottom:1rem;">学習パスに戻る</button>';
+  html += "</main>";
+  return html;
+}
+
+/* ------------------------- Render & events ------------------------- */
+function render(scrollTop) {
+  var app = document.getElementById("app");
+  if (screen.name === "runner") app.innerHTML = runnerHtml();
+  else if (screen.name === "result") app.innerHTML = resultHtml();
+  else if (screen.name === "info") app.innerHTML = infoHtml();
+  else app.innerHTML = homeHtml();
+  if (scrollTop) window.scrollTo({ top: 0 });
+}
+function lessonById(id) {
+  for (var i = 0; i < LESSONS.length; i++) if (LESSONS[i].id === id) return LESSONS[i];
+  return null;
+}
+function handleImportText(text) {
+  infoUi.transferMessage = "";
+  try {
+    infoUi.pending = parseBackup(text);
+    infoUi.transferError = "";
+  } catch (e) {
+    infoUi.pending = null;
+    infoUi.transferError = e && e.message ? e.message : "読み取れませんでした。";
+  }
+  render(false);
+}
+
+document.addEventListener("click", function (event) {
+  var el = event.target.closest("[data-action]");
+  if (!el || el.disabled) return;
+  var action = el.getAttribute("data-action");
+  if (action === "start-lesson") {
+    var lesson = lessonById(Number(el.getAttribute("data-lesson")));
+    if (lesson) startLesson(lesson);
+  } else if (action === "start-review") {
+    startReview();
+  } else if (action === "open-info") {
+    infoUi = freshInfoUi();
+    screen = { name: "info" };
+    render(true);
+  } else if (action === "go-home") {
+    screen = { name: "home" };
+    runner = null;
+    render(true);
+  } else if (action === "guide-close") {
+    writeGuideSeen();
+    guideOpen = false;
+    render(false);
+  } else if (action === "guide-start") {
+    writeGuideSeen();
+    guideOpen = false;
+    var gl = lessonById(Number(el.getAttribute("data-lesson")));
+    if (gl) startLesson(gl); else render(false);
+  } else if (action === "show-guide") {
+    screen = { name: "home" };
+    guideOpen = true;
+    render(true);
+  } else if (action === "intro-open") {
+    runner.showIntro = true;
+    render(true);
+  } else if (action === "intro-done") {
+    runner.showIntro = false;
+    render(true);
+  } else if (action === "intro-close") {
+    var started = runner.index > 0 || runner.results.length > 0 || runner.checked;
+    if (started) { runner.showIntro = false; render(true); }
+    else { runner = null; screen = { name: "home" }; render(true); }
+  } else if (action === "exit-ask") {
+    runner.confirmingExit = true;
+    render(false);
+  } else if (action === "exit-no") {
+    runner.confirmingExit = false;
+    render(false);
+  } else if (action === "exit-yes") {
+    runner = null;
+    screen = { name: "home" };
+    render(true);
+  } else if (action === "choose") {
+    if (!runner.checked) {
+      runner.selected = Number(el.getAttribute("data-choice"));
+      render(false);
+    }
+  } else if (action === "check") {
+    if (runner.selected !== null) {
+      runner.checked = true;
+      render(false);
+    }
+  } else if (action === "advance") {
+    var question = runner.questions[runner.index];
+    runner.results.push({ question: question, correct: runner.selected === question.answer });
+    if (runner.index < runner.questions.length - 1) {
+      runner.index += 1;
+      runner.selected = null;
+      runner.checked = false;
+      render(true);
+    } else {
+      finishRunner();
+    }
+  } else if (action === "export-file") {
+    infoUi.transferError = "";
+    try {
+      var blob = new Blob([backupJson()], { type: "application/json" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "toushi-quest-progress-" + todayKey().replace(/-/g, "") + ".json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      infoUi.transferMessage = "バックアップをエクスポートしました。ダウンロードしたJSONファイルを保管してください。";
+    } catch (e) {
+      infoUi.transferError = "エクスポートできませんでした。「JSONをコピー」を使ってください。";
+    }
+    render(false);
+  } else if (action === "copy-json") {
+    infoUi.transferError = "";
+    var done = function (ok) {
+      if (ok) infoUi.transferMessage = "進捗JSONをコピーしました。メモなどに貼り付けて保管してください。";
+      else infoUi.transferError = "コピーできませんでした。「ファイルに保存」を使ってください。";
+      render(false);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(backupJson()).then(function () { done(true); }, function () { done(false); });
+    } else {
+      done(false);
+    }
+  } else if (action === "import-file-open") {
+    var input = document.getElementById("import-file");
+    if (input) input.click();
+  } else if (action === "import-paste") {
+    var ta = document.getElementById("import-paste");
+    infoUi.pasteText = ta ? ta.value : "";
+    infoUi.pasteOpen = true;
+    handleImportText(infoUi.pasteText);
+  } else if (action === "import-apply") {
+    if (infoUi.pending) {
+      state = {
+        xp: infoUi.pending.xp, streak: infoUi.pending.streak,
+        lastStudyDate: infoUi.pending.lastStudyDate,
+        lessons: infoUi.pending.lessons, mistakes: infoUi.pending.mistakes
+      };
+      saveState();
+      infoUi.pending = null;
+      infoUi.pasteText = "";
+      infoUi.transferError = "";
+      infoUi.transferMessage = "インポートしました。学習パスに進捗が反映されています。";
+    }
+    render(false);
+  } else if (action === "import-cancel") {
+    infoUi.pending = null;
+    render(false);
+  } else if (action === "reset-ask") {
+    infoUi.resetMessage = "";
+    infoUi.resetError = "";
+    infoUi.confirmingReset = true;
+    render(false);
+  } else if (action === "reset-cancel") {
+    infoUi.confirmingReset = false;
+    render(false);
+  } else if (action === "reset-apply") {
+    state = emptyState();
+    saveState();
+    infoUi.confirmingReset = false;
+    infoUi.pending = null;
+    infoUi.resetError = "";
+    infoUi.resetMessage = "リセットしました。ホームからセクション0を始められます。";
+    render(false);
+  }
+});
+
+document.addEventListener("change", function (event) {
+  if (event.target && event.target.id === "import-file") {
+    var file = event.target.files && event.target.files[0];
+    event.target.value = "";
+    if (!file) return;
+    file.text().then(function (text) { handleImportText(text); }, function () {
+      infoUi.transferError = "ファイルを読み取れませんでした。";
+      render(false);
+    });
+  }
+});
+document.addEventListener("input", function (event) {
+  if (event.target && event.target.id === "import-paste") {
+    infoUi.pasteText = event.target.value;
+    infoUi.pasteOpen = true;
+    var btn = document.querySelector('[data-action="import-paste"]');
+    if (btn) btn.disabled = infoUi.pasteText.trim() === "";
+  }
+});
+
+render(false);
+
+</script>
+</body>
+</html>
