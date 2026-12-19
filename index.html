@@ -238,8 +238,24 @@
       .choice:disabled { cursor: default; }
 
       .runner-foot {
-        position: sticky; bottom: 0; border-top: 1px solid var(--border); background: var(--surface);
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 15;
+        border-top: 1px solid var(--border); background: var(--surface);
         padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      /* Space below the content equal to the fixed bottom bar, so the
+         last explanation card / choices can always scroll clear of it. */
+      .runner-main {
+        flex: 1; width: 100%; padding-top: 0.5rem;
+        padding-bottom: calc(8rem + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      .runner-main.checked {
+        padding-bottom: calc(20.5rem + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      .q-count {
+        flex-shrink: 0; white-space: nowrap; font-weight: 800;
+        background: var(--surface); border: 1.5px solid var(--card-line);
+        border-radius: 999px; padding: 0.3rem 0.7rem;
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.65), 0 2px 0 rgba(59,75,216,0.10);
       }
       .runner-foot.good { border-top-color: var(--lime); background: var(--good-bg); }
       .runner-foot.bad { border-top-color: var(--coral); background: var(--bad-bg); }
@@ -546,7 +562,7 @@
       }
       .hero-top, .hero-body, .hero .speech { position: relative; z-index: 1; }
       .hero-kicker { letter-spacing: 0.06em; }
-      .hero-kicker::before { content: "✦ "; color: var(--gold-soft); }
+      .hero-kicker::before { content: ""; display: inline-block; width: 0.72em; height: 0.72em; margin-right: 0.4em; vertical-align: -0.04em; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); background: var(--gold-soft); }
       .info-link, .beta-badge, .state-badge {
         border: 1.5px solid rgba(255,255,255,0.38);
         box-shadow: inset 0 1px 0 rgba(255,255,255,0.3);
@@ -591,7 +607,7 @@
       .section-head .head-main, .section-head .progress-row { position: relative; z-index: 1; }
       .section-guide { z-index: 1; }
       .section-head .label { letter-spacing: 0.06em; }
-      .section-head .label::before { content: "✦ "; color: var(--gold-soft); }
+      .section-head .label::before { content: ""; display: inline-block; width: 0.72em; height: 0.72em; margin-right: 0.4em; vertical-align: -0.04em; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); background: var(--gold-soft); }
       @media (max-width: 480px) { .section-head::before { right: 0.2rem; width: 6.9rem; height: 9.2rem; } }
 
       /* Learning path: dotted pilgrim trail, coin-like nodes,
@@ -719,7 +735,7 @@
           var(--surface);
         box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--surface) 60%, transparent), 0 24px 54px rgba(10,14,40,0.4);
       }
-      .guide .kicker::before { content: "✦ "; color: var(--gold); }
+      .guide .kicker::before { content: ""; display: inline-block; width: 0.72em; height: 0.72em; margin-right: 0.4em; vertical-align: -0.04em; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); background: var(--gold); }
 
       /* Result share: generated card preview + posting actions. */
       .share-card {
@@ -1278,7 +1294,7 @@ function runnerHtml() {
       '<button type="button" class="icon-btn" data-action="intro-close" aria-label="' +
       (started ? "説明カードを閉じる" : "レッスンをやめる") + '">' + icon("x", 22) + "</button>" +
       '<p class="runner-title trunc">' + esc(r.title) + "</p></div></header>";
-    html += '<main class="wrap" style="flex:1;width:100%;padding-top:0.5rem;padding-bottom:1.5rem;">';
+    html += '<main class="wrap runner-main">';
     html += '<h1 class="q" style="margin-top:0;">まずは説明を読んでみよう</h1>';
     if (r.introGoal) {
       html += '<p style="margin:0.375rem 0 0;font-size:0.875rem;font-weight:700;line-height:1.7;color:var(--dim);">このレッスンのゴール：' + esc(r.introGoal) + "</p>";
@@ -1313,7 +1329,8 @@ function runnerHtml() {
   html2 += '<header class="bar"><div class="wrap bar-in">' +
     '<button type="button" class="icon-btn" data-action="exit-ask" aria-label="レッスンをやめる">' + icon("x", 22) + "</button>" +
     progressBar(r.index + (r.checked ? 1 : 0), total, "レッスンの進捗", "quiz") +
-    '<span class="num" style="font-weight:800;">' + (r.index + 1) + "/" + total + "</span></div></header>";
+    '<span class="q-count num" aria-label="全' + total + '問中' + (r.index + 1) + '問目">' +
+    (r.index + 1) + "/" + total + "問</span></div></header>";
   if (r.confirmingExit) {
     html2 += '<div class="wrap" style="width:100%;"><div class="confirm-box pop-in">' +
       "<p>ここまでの回答は保存されません。やめますか？</p>" +
@@ -1321,7 +1338,7 @@ function runnerHtml() {
       '<button type="button" class="btn btn-chunk btn-indigo" data-action="exit-no">続ける</button>' +
       "</div></div>";
   }
-  html2 += '<main class="wrap" style="flex:1;width:100%;padding-top:0.5rem;padding-bottom:1.5rem;">';
+  html2 += '<main class="wrap runner-main' + (r.checked ? " checked" : "") + '">';
   html2 += '<p class="runner-title">' + esc(r.title) + "</p>";
   html2 += '<div class="q-head"><span class="tag">' +
     (question.kind === "basic" ? "基礎" : question.kind === "chart" ? "チャート応用" : "振り返り") +
@@ -1621,9 +1638,10 @@ function drawShareCard(canvas, d) {
   /* 左側テキスト */
   ctx.textAlign = "left";
   ctx.textBaseline = "alphabetic";
+  drawStar(ctx, 88, 80, 15, "#f3d489");
   ctx.fillStyle = "#f3d489";
   ctx.font = shareFont(800, 36);
-  ctx.fillText("✦ とうしクエスト", 72, 92);
+  ctx.fillText("とうしクエスト", 114, 92);
   ctx.fillStyle = "rgba(255,255,255,0.18)";
   roundRectPath(ctx, 408, 58, 196, 46, 23); ctx.fill();
   ctx.fillStyle = "#ffffff";
@@ -1633,13 +1651,18 @@ function drawShareCard(canvas, d) {
   ctx.textAlign = "left";
 
   ctx.fillStyle = "rgba(255,255,255,0.88)";
-  ctx.font = shareFont(800, 30);
+  var labelSize = 30;
+  ctx.font = shareFont(800, labelSize);
+  while (labelSize > 20 && ctx.measureText(d.label).width > 628) {
+    labelSize -= 2;
+    ctx.font = shareFont(800, labelSize);
+  }
   ctx.fillText(d.label, 72, 152);
 
   var titleSize = 60, titleLines = [];
   while (titleSize >= 42) {
     ctx.font = shareFont(800, titleSize);
-    titleLines = wrapLines(ctx, "「" + d.title + "」", 652, 2);
+    titleLines = wrapLines(ctx, "「" + d.title + "」", 628, 2);
     if (titleLines.join("").length >= d.title.length + 2) break;
     titleSize -= 6;
   }
@@ -1656,20 +1679,33 @@ function drawShareCard(canvas, d) {
   ctx.fillStyle = "#ffffff";
   roundRectPath(ctx, 72, 340, 648, 146, 32); ctx.fill();
   ctx.restore();
+  var scoreText = d.correct + "/" + d.total;
+  var scoreSize = 92;
   ctx.fillStyle = "#3b4bd8";
-  ctx.font = shareFont(800, 92);
-  ctx.fillText(d.correct + "/" + d.total, 108, 442);
+  ctx.font = shareFont(800, scoreSize);
+  while (scoreSize > 56 && ctx.measureText(scoreText).width > 176) {
+    scoreSize -= 6;
+    ctx.font = shareFont(800, scoreSize);
+  }
+  ctx.fillText(scoreText, 108, 442);
+  var statsX = Math.max(308, 108 + ctx.measureText(scoreText).width + 24);
   var badge = d.allCorrect ? "全問正解！" : d.kind === "review" ? "復習完了！" : "クリア！";
   ctx.fillStyle = d.allCorrect ? "#58b531" : "#f5a623";
-  roundRectPath(ctx, 308, 368, 176, 50, 25); ctx.fill();
+  roundRectPath(ctx, statsX, 368, 176, 50, 25); ctx.fill();
   ctx.fillStyle = d.allCorrect ? "#ffffff" : "#4a3200";
   ctx.font = shareFont(800, 28);
   ctx.textAlign = "center";
-  ctx.fillText(badge, 396, 403);
+  ctx.fillText(badge, statsX + 88, 403);
   ctx.textAlign = "left";
+  var statsText = "+" + d.xpEarned + " XP ・ " + d.streak + "日連続 ・ 累計 " + d.totalXp + " XP";
+  var statsSize = 29;
   ctx.fillStyle = "#1b2340";
-  ctx.font = shareFont(800, 29);
-  ctx.fillText("+" + d.xpEarned + " XP ・ " + d.streak + "日連続 ・ 累計 " + d.totalXp + " XP", 308, 462);
+  ctx.font = shareFont(800, statsSize);
+  while (statsSize > 19 && ctx.measureText(statsText).width > 696 - statsX) {
+    statsSize -= 1;
+    ctx.font = shareFont(800, statsSize);
+  }
+  ctx.fillText(statsText, statsX, 462);
 
   ctx.fillStyle = "#ffffff";
   ctx.font = shareFont(800, 31);
@@ -1700,7 +1736,7 @@ function drawShareCard(canvas, d) {
     }
     var img = new Image();
     img.onload = function () {
-      var maxW = 368, maxH = 330;
+      var maxW = 320, maxH = 330;
       var scale = Math.min(maxW / img.naturalWidth, maxH / img.naturalHeight);
       var w = img.naturalWidth * scale, h = img.naturalHeight * scale;
       ctx.drawImage(img, 955 - w / 2, 472 - h, w, h);
