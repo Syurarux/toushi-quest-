@@ -11,9 +11,20 @@
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ja_JP" />
     <meta property="og:site_name" content="とうしクエスト" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:url" content="https://toushi-quest.vercel.app/" />
+    <!-- OGP画像は assets/ogp.png。同梱の配置のまま公開サイトへ置くこと
+         （index.htmlと一緒に assets/ogp.png をアップロード）。
+         data URIはSNSのプレビューに使えないため、絶対URLで参照する。 -->
+    <meta property="og:image" content="https://toushi-quest.vercel.app/assets/ogp.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="とうしクエスト｜毎日3分、投資の冒険。全21レッスン・147問、登録不要。案内役シスター3人" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="とうしクエスト｜毎日3分、投資の冒険" />
     <meta name="twitter:description" content="毎日3分・7問で投資の基礎を学ぶ学習アプリ。超入門から株コースまで全21レッスン・147問。登録不要。" />
+    <meta name="twitter:image" content="https://toushi-quest.vercel.app/assets/ogp.png" />
+    <meta name="twitter:image:alt" content="とうしクエスト｜毎日3分、投資の冒険。全21レッスン・147問、登録不要。案内役シスター3人" />
     <meta name="theme-color" content="#3b4bd8" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233b4bd8'/%3E%3Cpolyline points='12,44 26,32 36,38 52,18' fill='none' stroke='%23ffffff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpolyline points='40,18 52,18 52,30' fill='none' stroke='%2358b531' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
     <!-- Vercel Web Analytics（匿名の利用統計）。スクリプトは同梱し、
@@ -251,6 +262,12 @@
       .runner-main.checked {
         padding-bottom: calc(20.5rem + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
       }
+      /* 説明カード画面は固定の開始バー分に加えて余白を厚くし、
+         最後の補足文がバーの裏に隠れずスクロールで出し切れるようにする。 */
+      .runner-main.intro-main {
+        padding-bottom: calc(11rem + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      .intro-note { margin: 1rem 0 0; text-align: center; font-size: 0.875rem; font-weight: 700; color: var(--dim); line-height: 1.7; line-break: strict; text-wrap: pretty; }
       .q-count {
         flex-shrink: 0; white-space: nowrap; font-weight: 800;
         background: var(--surface); border: 1.5px solid var(--card-line);
@@ -337,10 +354,17 @@
         padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
       }
       @media (min-width: 640px) { .guide-overlay { align-items: center; } }
-      .guide { max-height: 88dvh; width: 100%; max-width: 28rem; overflow-y: auto; background: var(--surface); color: var(--text); border-radius: 1.5rem; padding: 1.25rem; box-shadow: 0 20px 48px rgba(0,0,0,0.3); }
+      .guide { max-height: min(88dvh, calc(100dvh - 2rem - max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))); width: 100%; max-width: 28rem; overflow-y: auto; overscroll-behavior: contain; background: var(--surface); color: var(--text); border-radius: 1.5rem; padding: 1.25rem 1.25rem 1.75rem; box-shadow: 0 20px 48px rgba(0,0,0,0.3); }
       .guide .kicker { margin: 0; font-size: 0.875rem; font-weight: 800; color: var(--indigo); }
       @media (prefers-color-scheme: dark) { .guide .kicker { color: var(--text); } }
-      .guide h2 { margin: 0.25rem 0 0; font-size: 1.5rem; font-weight: 800; line-height: 1.4; }
+      .guide h2 { margin: 0.25rem 0 0; font-size: 1.5rem; font-weight: 800; line-height: 1.45; line-break: strict; text-wrap: balance; }
+      .guide .lead, .guide li, .guide .risk .b, .guide .foot { line-break: strict; overflow-wrap: break-word; text-wrap: pretty; }
+      .guide .actions .btn { line-height: 1.5; text-wrap: balance; }
+      @media (max-width: 480px) {
+        .guide .guide-head img { height: 4.5rem; }
+        .guide h2 { font-size: 1.375rem; }
+        .guide .kicker { font-size: 0.8125rem; white-space: nowrap; }
+      }
       .guide .lead { margin: 0.5rem 0 0; font-size: 0.9375rem; line-height: 1.8; }
       .guide ul { margin: 0.75rem 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9375rem; font-weight: 700; line-height: 1.7; }
       .guide .risk { margin-top: 1rem; background: var(--bad-bg); border-radius: 1rem; padding: 0.875rem; }
@@ -1235,17 +1259,17 @@ function guideHtml() {
   html += '<div class="guide-head"><img class="sister-cut" src="' + SISTER_IMG.normal + '" ' +
     'alt="案内役シスター・エンの笑顔" width="380" height="323"><div class="guide-text">';
   html += '<p class="kicker">毎日3分、投資の冒険</p>';
-  html += "<h2>とうしクエストへようこそ！</h2>";
+  html += "<h2>とうしクエストへ<br>ようこそ！</h2>";
   html += "</div></div>";
-  html += '<p class="lead">案内役のシスター・エンと一緒に、投資の基礎をゲーム感覚で少しずつ学ぶアプリです。まずは<strong>セクション0「超入門：投資って何？」</strong>から始めましょう。</p>';
+  html += '<p class="lead">案内役のシスター・エンと一緒に、<br>投資の基礎をゲーム感覚で学ぶアプリです。<br>まずは<strong>セクション0<span style="white-space:nowrap;">「超入門：投資って何？」</span></strong>から始めましょう。</p>';
   html += "<ul>" +
     "<li>・1日1レッスン、約3分・7問が目安です</li>" +
-    "<li>・説明カードを読んでから確認問題に答えます</li>" +
-    "<li>・間違えた問題は復習に戻ってくるので安心です</li>" +
-    "<li>・登録は不要。進捗はこの端末のブラウザに保存されます</li></ul>";
+    "<li>・説明カードを読んでから問題に答えます</li>" +
+    "<li>・間違えた問題は復習に戻ってきます</li>" +
+    "<li>・登録不要。進捗はこの端末に保存されます</li></ul>";
   html += '<div class="risk"><p class="t">' + icon("triangle-alert", 18) + "投資のリスクについて</p>" +
     '<p class="b">投資には元本割れのリスクがあります。このアプリは教育目的の学習用で、' +
-    "特定の銘柄や商品の売買を推奨するものではありません。実際の投資判断はご自身の責任で行ってください。</p></div>";
+    "特定の銘柄や商品の売買を推奨するものではありません。投資判断はご自身の責任で行ってください。</p></div>";
   html += '<div class="actions">';
   if (cont) {
     html += '<button type="button" class="btn btn-chunk btn-indigo" data-action="guide-start" data-lesson="' + cont.id + '">' +
@@ -1253,7 +1277,7 @@ function guideHtml() {
   }
   html += '<button type="button" class="btn btn-chunk btn-surface" data-action="guide-close">学習パスを見てみる</button>';
   html += "</div>";
-  html += '<p class="foot">このガイドは次回から表示されません。アプリ情報画面からいつでも見直せます。</p>';
+  html += '<p class="foot">このガイドは次回から表示されません。<br>アプリ情報画面からいつでも見直せます。</p>';
   html += "</div></div>";
   return html;
 }
@@ -1294,7 +1318,7 @@ function runnerHtml() {
       '<button type="button" class="icon-btn" data-action="intro-close" aria-label="' +
       (started ? "説明カードを閉じる" : "レッスンをやめる") + '">' + icon("x", 22) + "</button>" +
       '<p class="runner-title trunc">' + esc(r.title) + "</p></div></header>";
-    html += '<main class="wrap runner-main">';
+    html += '<main class="wrap runner-main intro-main">';
     html += '<h1 class="q" style="margin-top:0;">まずは説明を読んでみよう</h1>';
     if (r.introGoal) {
       html += '<p style="margin:0.375rem 0 0;font-size:0.875rem;font-weight:700;line-height:1.7;color:var(--dim);">このレッスンのゴール：' + esc(r.introGoal) + "</p>";
@@ -1313,7 +1337,7 @@ function runnerHtml() {
         '<p class="b">' + esc(card.body) + "</p></article>";
     });
     html += "</div>";
-    html += '<p style="margin-top:1rem;text-align:center;font-size:0.875rem;font-weight:700;color:var(--dim);line-height:1.7;">' +
+    html += '<p class="intro-note">' +
       "この説明の中から確認問題が出ます。分からなくなったら、問題の途中でも説明カードに戻れます。</p>";
     html += "</main>";
     html += '<footer class="runner-foot"><div class="wrap in">' +
@@ -1340,9 +1364,9 @@ function runnerHtml() {
   }
   html2 += '<main class="wrap runner-main' + (r.checked ? " checked" : "") + '">';
   html2 += '<p class="runner-title">' + esc(r.title) + "</p>";
-  html2 += '<div class="q-head"><span class="tag">' +
-    (question.kind === "basic" ? "基礎" : question.kind === "chart" ? "チャート応用" : "振り返り") +
-    "・" + esc(question.tag) + "</span>";
+  var kindLabel = question.kind === "basic" ? "基礎" : question.kind === "chart" ? "チャート応用" : "振り返り";
+  var tagLabel = question.tag === kindLabel ? kindLabel : kindLabel + "・" + question.tag;
+  html2 += '<div class="q-head"><span class="tag">' + esc(tagLabel) + "</span>";
   if (r.intro && r.intro.length) {
     html2 += '<button type="button" class="intro-link" data-action="intro-open">' + icon("book-open", 14) + "説明カードを見る</button>";
   }
@@ -1565,12 +1589,23 @@ function drawStar(ctx, cx, cy, r, color) {
 }
 function wrapLines(ctx, text, maxWidth, maxLines) {
   var lines = [], line = "", i, ch;
+  /* 禁則処理：閉じ括弧・句読点を行頭に置かず、開き括弧を行末に残さない */
+  var noStart = "」）】〕〉》、。，．！？・ー…‥";
+  var noEnd = "「（【〔〈《";
   for (i = 0; i < text.length; i++) {
     ch = text[i];
     if (line && ctx.measureText(line + ch).width > maxWidth) {
-      lines.push(line);
-      line = ch;
-      if (lines.length === maxLines) break;
+      if (noStart.indexOf(ch) !== -1) {
+        line += ch;
+      } else if (line.length > 1 && noEnd.indexOf(line[line.length - 1]) !== -1) {
+        lines.push(line.slice(0, -1));
+        line = line[line.length - 1] + ch;
+        if (lines.length === maxLines) break;
+      } else {
+        lines.push(line);
+        line = ch;
+        if (lines.length === maxLines) break;
+      }
     } else {
       line += ch;
     }
@@ -1642,12 +1677,15 @@ function drawShareCard(canvas, d) {
   ctx.fillStyle = "#f3d489";
   ctx.font = shareFont(800, 36);
   ctx.fillText("とうしクエスト", 114, 92);
-  ctx.fillStyle = "rgba(255,255,255,0.18)";
-  roundRectPath(ctx, 408, 58, 196, 46, 23); ctx.fill();
-  ctx.fillStyle = "#ffffff";
+  /* 復習は問題数が7問とは限らないので、実際の問数を出す */
+  var topBadge = d.kind === "review" ? "復習・" + d.total + "問" : "毎日3分・7問";
   ctx.font = shareFont(800, 24);
+  var topBadgeW = Math.max(196, ctx.measureText(topBadge).width + 48);
+  ctx.fillStyle = "rgba(255,255,255,0.18)";
+  roundRectPath(ctx, 408, 58, topBadgeW, 46, 23); ctx.fill();
+  ctx.fillStyle = "#ffffff";
   ctx.textAlign = "center";
-  ctx.fillText("毎日3分・7問", 506, 90);
+  ctx.fillText(topBadge, 408 + topBadgeW / 2, 90);
   ctx.textAlign = "left";
 
   ctx.fillStyle = "rgba(255,255,255,0.88)";
@@ -1659,12 +1697,27 @@ function drawShareCard(canvas, d) {
   }
   ctx.fillText(d.label, 72, 152);
 
+  var titleText = "「" + d.title + "」";
   var titleSize = 60, titleLines = [];
-  while (titleSize >= 42) {
+  /* まず1行に収まる大きさを探す（「間違えた問題の復習」で
+     閉じ括弧だけが2行目に落ちるような改行を避ける） */
+  for (titleSize = 60; titleSize >= 48; titleSize -= 4) {
     ctx.font = shareFont(800, titleSize);
-    titleLines = wrapLines(ctx, "「" + d.title + "」", 628, 2);
-    if (titleLines.join("").length >= d.title.length + 2) break;
-    titleSize -= 6;
+    if (ctx.measureText(titleText).width <= 628) { titleLines = [titleText]; break; }
+  }
+  if (!titleLines.length) {
+    for (titleSize = 60; titleSize >= 42; titleSize -= 6) {
+      ctx.font = shareFont(800, titleSize);
+      titleLines = wrapLines(ctx, titleText, 628, 2);
+      var fitsAll = titleLines.join("").length >= titleText.length;
+      var balanced = titleLines.length === 1 || titleLines[titleLines.length - 1].length >= 4;
+      if (fitsAll && balanced) break;
+    }
+    if (titleSize < 42) {
+      titleSize = 42;
+      ctx.font = shareFont(800, titleSize);
+      titleLines = wrapLines(ctx, titleText, 628, 2);
+    }
   }
   ctx.fillStyle = "#ffffff";
   titleLines.forEach(function (line, idx) {
