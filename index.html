@@ -873,21 +873,53 @@ function todayKey() {
 function dayDiff(from, to) {
   return Math.round((new Date(to + "T00:00:00Z").getTime() - new Date(from + "T00:00:00Z").getTime()) / 86400000);
 }
+function addDaysKey(key, days) {
+  var d = new Date(key + "T00:00:00Z");
+  d.setUTCDate(d.getUTCDate() + days);
+  function pad(n) { return String(n).padStart(2, "0"); }
+  return d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate());
+}
 function displayStreak(state) {
   if (!state.lastStudyDate) return 0;
-  return dayDiff(state.lastStudyDate, todayKey()) <= 1 ? state.streak : 0;
+  var diff = dayDiff(state.lastStudyDate, todayKey());
+  if (diff <= 1) return state.streak;
+  /* ストリーク保護があれば、休んだ日数分をまかなえる間は連続表示を保つ */
+  if (diff - 1 <= (state.freezes || 0)) return state.streak;
+  return 0;
 }
 function nextStreak(state, today) {
-  if (!state.lastStudyDate) return { streak: 1, lastStudyDate: today };
+  var freezes = state.freezes || 0;
+  if (!state.lastStudyDate) return { streak: 1, lastStudyDate: today, freezes: freezes, freezeUsed: 0, freezeEarned: 0 };
   var diff = dayDiff(state.lastStudyDate, today);
-  if (diff <= 0) return { streak: Math.max(state.streak, 1), lastStudyDate: state.lastStudyDate };
-  if (diff === 1) return { streak: state.streak + 1, lastStudyDate: today };
-  return { streak: 1, lastStudyDate: today };
+  if (diff <= 0) return { streak: Math.max(state.streak, 1), lastStudyDate: state.lastStudyDate, freezes: freezes, freezeUsed: 0, freezeEarned: 0 };
+  var missed = diff - 1;
+  var freezeUsed = 0;
+  var streak;
+  if (missed === 0) {
+    streak = state.streak + 1;
+  } else if (missed <= freezes) {
+    /* 休んだ日を保護でまかない、連続を切らさない */
+    freezeUsed = missed;
+    freezes -= missed;
+    streak = state.streak + 1;
+  } else {
+    streak = 1;
+  }
+  /* 7日連続ごとに保護を1つ獲得（最大2つまで保持） */
+  var freezeEarned = 0;
+  if (streak > 1 && streak % 7 === 0 && freezes < 2) { freezes += 1; freezeEarned = 1; }
+  return { streak: streak, lastStudyDate: today, freezes: freezes, freezeUsed: freezeUsed, freezeEarned: freezeEarned };
+}
+function applyStreakResult(streak) {
+  state.streak = streak.streak;
+  state.lastStudyDate = streak.lastStudyDate;
+  state.freezes = streak.freezes;
+  return { freezeUsed: streak.freezeUsed || 0, freezeEarned: streak.freezeEarned || 0 };
 }
 
 /* ------------------------- Progress storage ------------------------- */
 function emptyState() {
-  return { xp: 0, streak: 0, lastStudyDate: null, lessons: [], mistakes: [] };
+  return { xp: 0, streak: 0, lastStudyDate: null, lessons: [], mistakes: [], freezes: 0, diagnosis: null };
 }
 function loadState() {
   try {
@@ -896,7 +928,8 @@ function loadState() {
     var parsed = parseBackup(raw);
     return {
       xp: parsed.xp, streak: parsed.streak, lastStudyDate: parsed.lastStudyDate,
-      lessons: parsed.lessons, mistakes: parsed.mistakes
+      lessons: parsed.lessons, mistakes: parsed.mistakes,
+      freezes: parsed.freezes || 0, diagnosis: parsed.diagnosis || null
     };
   } catch (e) {
     return emptyState();
@@ -907,7 +940,8 @@ function saveState() {
     window.localStorage.setItem(PROGRESS_KEY, JSON.stringify({
       app: "toushi-quest", version: 1,
       xp: state.xp, streak: state.streak, lastStudyDate: state.lastStudyDate,
-      lessons: state.lessons, mistakes: state.mistakes
+      lessons: state.lessons, mistakes: state.mistakes,
+      freezes: state.freezes || 0, diagnosis: state.diagnosis || null
     }));
   } catch (e) { /* storage unavailable: progress simply will not persist */ }
 }
@@ -974,9 +1008,13 @@ function nextLessonAfter(lesson) {
   }
   return null;
 }
+function dueMistakes() {
+  var today = todayKey();
+  return state.mistakes.filter(function (m) { return !m.dueDate || m.dueDate <= today; });
+}
 function reviewQuestions() {
   var out = [];
-  state.mistakes.forEach(function (m) {
+  dueMistakes().forEach(function (m) {
     var hit = QUESTION_BY_ID[m.questionId];
     if (hit) out.push(hit.question);
   });
@@ -993,8 +1031,7 @@ function completeLesson(lesson, results) {
   var xpEarned = firstCompletion ? correct * XP_PER_CORRECT : 0;
   var streak = nextStreak(state, todayKey());
   state.xp += xpEarned;
-  state.streak = streak.streak;
-  state.lastStudyDate = streak.lastStudyDate;
+  var freezeInfo = applyStreakResult(streak);
   if (existing) {
     existing.bestCorrect = Math.max(existing.bestCorrect, correct);
     existing.attempts += 1;
@@ -1004,11 +1041,11 @@ function completeLesson(lesson, results) {
   wrong.forEach(function (r) {
     var known = null;
     state.mistakes.forEach(function (m) { if (m.questionId === r.question.id) known = m; });
-    if (known) { known.wrongCount += 1; known.lessonId = lesson.id; }
-    else state.mistakes.push({ questionId: r.question.id, lessonId: lesson.id, wrongCount: 1 });
+    if (known) { known.wrongCount += 1; known.lessonId = lesson.id; known.stage = 0; known.dueDate = addDaysKey(todayKey(), 1); }
+    else state.mistakes.push({ questionId: r.question.id, lessonId: lesson.id, wrongCount: 1, stage: 0, dueDate: addDaysKey(todayKey(), 1) });
   });
   saveState();
-  return { correct: correct, wrong: wrong, xpEarned: xpEarned, firstCompletion: firstCompletion };
+  return { correct: correct, wrong: wrong, xpEarned: xpEarned, firstCompletion: firstCompletion, freezeUsed: freezeInfo.freezeUsed, freezeEarned: freezeInfo.freezeEarned };
 }
 function completeReview(results) {
   var cleared = results.filter(function (r) { return r.correct; });
@@ -1020,16 +1057,25 @@ function completeReview(results) {
   var xpEarned = clearedIds.length * XP_PER_REVIEW_CLEARED;
   var streak = nextStreak(state, todayKey());
   state.xp += xpEarned;
-  state.streak = streak.streak;
-  state.lastStudyDate = streak.lastStudyDate;
-  state.mistakes = state.mistakes.filter(function (m) { return clearedIds.indexOf(m.questionId) === -1; });
+  var freezeInfo = applyStreakResult(streak);
+  /* 間隔反復: 正解したら翌日→3日後と間隔を伸ばし、3日後も正解で卒業 */
+  state.mistakes = state.mistakes.filter(function (m) {
+    if (clearedIds.indexOf(m.questionId) === -1) return true;
+    var stage = m.stage || 0;
+    if (stage >= 1) return false;
+    m.stage = 1;
+    m.dueDate = addDaysKey(todayKey(), 3);
+    return true;
+  });
   stillWrong.forEach(function (r) {
     state.mistakes.forEach(function (m) {
-      if (m.questionId === r.question.id) m.wrongCount += 1;
+      if (m.questionId === r.question.id) {
+        m.wrongCount += 1; m.stage = 0; m.dueDate = addDaysKey(todayKey(), 1);
+      }
     });
   });
   saveState();
-  return { cleared: cleared, stillWrong: stillWrong, xpEarned: xpEarned };
+  return { cleared: cleared, stillWrong: stillWrong, xpEarned: xpEarned, freezeUsed: freezeInfo.freezeUsed, freezeEarned: freezeInfo.freezeEarned };
 }
 
 /* ------------------------- Candlestick chart ------------------------- */
@@ -1189,10 +1235,14 @@ function homeHtml() {
   var html = '<header class="bar bordered"><div class="wrap bar-in" style="justify-content:space-between;">';
   html += '<span class="pill num">' + icon("flame", 20, streak > 0 ? "color:var(--flame)" : "color:var(--dim)") + streak + "日連続</span>";
   html += '<span class="pill num">' + icon("zap", 20, "color:var(--amber)") + state.xp + " XP</span>";
+  if ((state.freezes || 0) > 0) {
+    html += '<span class="pill num" aria-label="ストリーク保護' + state.freezes + '個">保護×' + state.freezes + "</span>";
+  }
+  var dueCount = dueMistakes().length;
   html += '<button type="button" class="pill num" data-action="start-review"' +
-    (state.mistakes.length === 0 ? " disabled" : "") +
-    ' aria-label="復習する（' + state.mistakes.length + '問）">' +
-    icon("rotate-ccw", 19, "color:var(--coral)") + "復習 " + state.mistakes.length + "</button>";
+    (dueCount === 0 ? " disabled" : "") +
+    ' aria-label="今日の復習（' + dueCount + '問）">' +
+    icon("rotate-ccw", 19, "color:var(--coral)") + "今日の復習 " + dueCount + "</button>";
   html += "</div></header>";
   html += '<main class="wrap page">';
   html += '<section class="hero"><div class="hero-top">' +
@@ -1208,8 +1258,8 @@ function homeHtml() {
     "<figcaption>シスター・エン</figcaption></figure></div>";
   var enMessage = doneCount === LESSONS.length
     ? "全セクション制覇です、すばらしい！復習で知識を定着させましょう。"
-    : state.mistakes.length > 0
-      ? "復習が" + state.mistakes.length + "問たまっています。間違いは宝物です、一緒に覚え直しましょう。"
+    : dueMistakes().length > 0
+      ? "今日の復習が" + dueMistakes().length + "問あります。間違いは宝物です、一緒に覚え直しましょう。"
       : studiedToday
         ? "今日の学習、おつかれさまでした。明日も3分だけ、一緒に進みましょう。"
         : doneCount === 0
@@ -1228,13 +1278,18 @@ function homeHtml() {
       icon("play", 20) + "<span>つづきを始める：" + esc(lessonLabel(cont)) + " " + esc(cont.title) + "</span></button>";
   }
   html += "</section>";
-  if (state.mistakes.length > 0) {
+  if (dueMistakes().length > 0) {
     html += '<button type="button" class="review-banner btn-chunk" data-action="start-review">' +
       icon("rotate-ccw", 28) +
-      '<span style="flex:1;"><span class="t">復習が' + state.mistakes.length + "問たまっています</span>" +
-      '<span class="s">間違えた問題に戻ってきてもらいましょう</span></span>' +
+      '<span style="flex:1;"><span class="t">今日の復習が' + dueMistakes().length + "問あります</span>" +
+      '<span class="s">間違えた問題は翌日と3日後に戻ってきます</span></span>' +
       icon("play", 24) + "</button>";
   }
+  html += '<button type="button" class="review-banner btn-chunk" data-action="start-diagnosis">' +
+    icon("trophy", 28) +
+    '<span style="flex:1;"><span class="t">60秒シスター診断</span>' +
+    '<span class="s">' + (state.diagnosis ? "前回のタイプ：" + esc(state.diagnosis) + "。もう一度診断できます" : "6問であなたの投資タイプとおすすめレッスンが分かります") + "</span></span>" +
+    icon("play", 24) + "</button>";
   SECTIONS.forEach(function (section) { html += sectionPathHtml(section, done); });
   html += '<section aria-label="今後のコース" class="coming">';
   [{ name: "FXコース", detail: "為替の基礎と値動き" },
@@ -1265,7 +1320,8 @@ function guideHtml() {
   html += "<ul>" +
     "<li>・1日1レッスン、約3分・7問が目安です</li>" +
     "<li>・説明カードを読んでから問題に答えます</li>" +
-    "<li>・間違えた問題は復習に戻ってきます</li>" +
+    "<li>・間違えた問題は翌日と3日後に復習に戻ってきます</li>" +
+    "<li>・7日連続でストリーク保護がもらえます</li>" +
     "<li>・登録不要。進捗はこの端末に保存されます</li></ul>";
   html += '<div class="risk"><p class="t">' + icon("triangle-alert", 18) + "投資のリスクについて</p>" +
     '<p class="b">投資には元本割れのリスクがあります。このアプリは教育目的の学習用で、' +
@@ -1428,6 +1484,7 @@ function finishRunner() {
       shareLabel: lessonLabel(r.lesson), shareTitle: r.lesson.title,
       correct: res.correct, total: r.results.length,
       xpEarned: res.xpEarned, firstCompletion: res.firstCompletion,
+      freezeUsed: res.freezeUsed, freezeEarned: res.freezeEarned,
       wrongTitles: res.wrong.map(function (x) { return x.question.tag + "：" + x.question.prompt; }),
       nextLesson: nextLessonAfter(r.lesson)
     };
@@ -1438,12 +1495,88 @@ function finishRunner() {
       shareLabel: "復習クエスト", shareTitle: "間違えた問題の復習",
       correct: res2.cleared.length, total: r.results.length,
       xpEarned: res2.xpEarned, firstCompletion: true,
+      freezeUsed: res2.freezeUsed, freezeEarned: res2.freezeEarned,
       wrongTitles: res2.stillWrong.map(function (x) { return x.question.tag + "：" + x.question.prompt; }),
       nextLesson: null
     };
   }
   runner = null;
   render(true);
+}
+
+
+/* ------------------------- 60秒シスター診断 ------------------------- */
+var DIAG_QUESTIONS = [
+  { sister: "en", q: "投資について、今の気持ちに一番近いのは？",
+    choices: [ { t: "何から始めるか分からない", a: "en" }, { t: "NISAや積立が気になる", a: "midori" }, { t: "株の値動きが気になる", a: "akane" } ] },
+  { sister: "midori", q: "お金を増やすなら、どちらが合っていそう？",
+    choices: [ { t: "毎月コツコツ積み立てたい", a: "midori" }, { t: "タイミングを見て売買したい", a: "akane" }, { t: "まずは仕組みを知りたい", a: "en" } ] },
+  { sister: "akane", q: "チャート（値動きのグラフ）を見ると？",
+    choices: [ { t: "読めるようになりたい", a: "akane" }, { t: "あまり見ずに続けたい", a: "midori" }, { t: "何が描いてあるか分からない", a: "en" } ] },
+  { sister: "en", q: "値段が下がったら、どうしそう？",
+    choices: [ { t: "怖くてすぐ売りたくなる", a: "en" }, { t: "安く買えるかもと考える", a: "midori" }, { t: "損切りの決め方を学びたい", a: "akane" } ] },
+  { sister: "midori", q: "続けられそうなペースは？",
+    choices: [ { t: "月1回の自動積立", a: "midori" }, { t: "毎日少しずつチェック", a: "akane" }, { t: "まず1週間だけ試したい", a: "en" } ] },
+  { sister: "akane", q: "一番知りたいのは？",
+    choices: [ { t: "買う・見送るの判断", a: "akane" }, { t: "NISAの使い方", a: "midori" }, { t: "投資と預金の違い", a: "en" } ] }
+];
+var DIAG_TYPES = {
+  en: { name: "基礎から冒険タイプ", sister: "シスター・エン", img: "normal",
+    desc: "まずは仕組みを知るのが近道です。セクション0の超入門から、エンと一緒に進みましょう。", section: 0 },
+  midori: { name: "コツコツ積立タイプ", sister: "シスター・ミドリ", img: "midori",
+    desc: "毎月の積立とNISAが合っていそうです。ミドリと一緒に、無理のない続け方を学びましょう。", section: 0 },
+  akane: { name: "チャート判断タイプ", sister: "シスター・アカネ", img: "akane",
+    desc: "値動きを読んで判断する力が伸びそうです。基礎を固めてから、アカネのチャート編へ進みましょう。", section: 1 }
+};
+var diag = null;
+function startDiagnosis() {
+  diag = { index: 0, scores: { en: 0, midori: 0, akane: 0 }, result: null };
+  screen = { name: "diagnosis" };
+  render(true);
+}
+function diagnosisHtml() {
+  var html = '<main class="wrap page spacer-safe">';
+  if (diag.result) {
+    var type = DIAG_TYPES[diag.result];
+    var cont = continueLesson();
+    var shareBody = "「とうしクエスト」60秒シスター診断の結果は「" + type.name + "」でした！\n" +
+      type.sister + "と一緒に毎日3分・7問で投資の基礎を学べる、登録不要の無料アプリです。\n" +
+      "https://toushi-quest.vercel.app/\n#とうしクエスト #投資の勉強";
+    html += '<div class="result-hero pop-in"><img class="sister-cut result-sister" src="' + SISTER_IMG[type.img] +
+      '" alt="' + esc(type.sister) + '" width="380" height="400">';
+    html += "<h1>あなたは「" + esc(type.name) + "」</h1>";
+    html += '<p class="result-speech"><span class="who">' + esc(type.sister) + "</span>" + esc(type.desc) + "</p></div>";
+    html += '<section class="share-card"><h2>' + icon("share-2", 22) + "診断結果をシェアしよう</h2>" +
+      '<p class="lead">結果を投稿して、友だちにも診断してもらいましょう。</p>' +
+      '<div class="share-grid">' +
+      '<a class="btn btn-chunk btn-indigo" href="https://www.threads.com/intent/post?text=' + encodeURIComponent(shareBody) + '" target="_blank" rel="noopener noreferrer">Threadsに投稿</a>' +
+      '<a class="btn btn-chunk btn-surface" href="https://x.com/intent/post?text=' + encodeURIComponent(shareBody) + '" target="_blank" rel="noopener noreferrer">Xにポスト</a>' +
+      '<button type="button" class="btn btn-chunk btn-sky" data-action="diag-copy">文章をコピー</button>' +
+      '<button type="button" class="btn btn-chunk btn-sky" data-action="start-diagnosis">もう一度診断</button>' +
+      '</div><p id="share-status" class="share-status" role="status" aria-live="polite"></p></section>';
+    html += '<div class="stack">';
+    if (cont) {
+      html += '<button type="button" class="btn btn-chunk btn-indigo" data-action="start-lesson" data-lesson="' + cont.id + '">' +
+        "<span>おすすめレッスンを始める：" + esc(lessonLabel(cont)) + " " + esc(cont.title) + "</span></button>";
+    }
+    html += '<button type="button" class="btn btn-chunk btn-surface" data-action="go-home">学習パスに戻る</button></div>';
+  } else {
+    var q = DIAG_QUESTIONS[diag.index];
+    var sisterName = q.sister === "midori" ? "シスター・ミドリ" : q.sister === "akane" ? "シスター・アカネ" : "シスター・エン";
+    html += '<p class="runner-title">60秒シスター診断（' + (diag.index + 1) + "/" + DIAG_QUESTIONS.length + "）</p>";
+    html += '<div class="guide-row pop-in"><img class="sister-cut" src="' + SISTER_IMG[q.sister === "en" ? "normal" : q.sister] +
+      '" alt="' + esc(sisterName) + '" width="380" height="400"><div class="guide-text">' +
+      '<p class="who">' + esc(sisterName) + '</p><p class="msg">' + esc(q.q) + "</p></div></div>";
+    html += '<div class="choices" role="group" aria-label="選択肢" style="margin-top:1rem;">';
+    q.choices.forEach(function (c, i) {
+      html += '<button type="button" class="choice" data-action="diag-answer" data-choice="' + i + '">' +
+        '<span class="mark" aria-hidden="true">' + "ABC"[i] + "</span><span>" + esc(c.t) + "</span></button>";
+    });
+    html += "</div>";
+    html += '<div class="stack" style="margin-top:1rem;"><button type="button" class="btn btn-chunk btn-surface" data-action="go-home">やめる</button></div>';
+  }
+  html += "</main>";
+  return html;
 }
 
 /* ------------------------- Result ------------------------- */
@@ -1470,6 +1603,8 @@ function resultHtml() {
     html += '<p class="note-center">復習プレイのためXPは付きません（初回クリア時のみ獲得）。</p>';
   }
   html += '<p class="note-center">累計 ' + state.xp + " XP</p>";
+  if (s.freezeEarned) html += '<p class="note-center">7日連続達成！ストリーク保護を1つ獲得しました（休んでも連続が切れません）。</p>';
+  if (s.freezeUsed) html += '<p class="note-center">ストリーク保護を使って連続記録を守りました。</p>';
   if (s.wrongTitles.length) {
     html += '<section class="wrong-list"><h2>' +
       (s.kind === "review" ? "もう一度復習に戻る問題" : "復習キューに入った問題") + "</h2><ul>";
@@ -1504,8 +1639,8 @@ function resultHtml() {
     html += '<button type="button" class="btn btn-chunk btn-indigo" data-action="start-lesson" data-lesson="' + s.nextLesson.id + '">' +
       "<span>次のレッスンへ：" + esc(lessonLabel(s.nextLesson)) + " " + esc(s.nextLesson.title) + "</span></button>";
   }
-  if (state.mistakes.length > 0) {
-    html += '<button type="button" class="btn btn-chunk btn-amber" data-action="start-review">復習する（' + state.mistakes.length + "問）</button>";
+  if (dueMistakes().length > 0) {
+    html += '<button type="button" class="btn btn-chunk btn-amber" data-action="start-review">今日の復習（' + dueMistakes().length + "問）</button>";
   }
   html += '<button type="button" class="btn btn-chunk btn-surface" data-action="go-home">学習パスに戻る</button>';
   html += "</div></main>";
@@ -1914,7 +2049,8 @@ function backupJson() {
   return JSON.stringify({
     app: "toushi-quest", version: 1, exportedAt: new Date().toISOString(),
     xp: state.xp, streak: state.streak, lastStudyDate: state.lastStudyDate,
-    lessons: state.lessons, mistakes: state.mistakes
+    lessons: state.lessons, mistakes: state.mistakes,
+    freezes: state.freezes || 0, diagnosis: state.diagnosis || null
   }, null, 2);
 }
 function isRecord(v) { return typeof v === "object" && v !== null && !Array.isArray(v); }
@@ -1963,12 +2099,18 @@ function parseBackup(text) {
     var known = QUESTION_BY_ID[entry.questionId];
     var wrongCount = intIn(entry.wrongCount === undefined ? 1 : entry.wrongCount, 1, 10000);
     if (!known || wrongCount === null) { skipped += 1; return; }
+    var stage = intIn(entry.stage === undefined ? 0 : entry.stage, 0, 2);
+    var dueDate = typeof entry.dueDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(entry.dueDate) ? entry.dueDate : null;
     mistakeMap[entry.questionId] = {
-      questionId: entry.questionId, lessonId: known.lesson.id, wrongCount: wrongCount
+      questionId: entry.questionId, lessonId: known.lesson.id, wrongCount: wrongCount,
+      stage: stage === null ? 0 : stage, dueDate: dueDate
     };
   });
+  var freezes = intIn(raw.freezes === undefined ? 0 : raw.freezes, 0, 2);
   return {
     xp: xp, streak: streak, lastStudyDate: lastStudyDate,
+    freezes: freezes === null ? 0 : freezes,
+    diagnosis: typeof raw.diagnosis === "string" ? raw.diagnosis : null,
     lessons: Object.keys(lessonMap).map(function (k) { return lessonMap[k]; }),
     mistakes: Object.keys(mistakeMap).map(function (k) { return mistakeMap[k]; }),
     exportedAt: typeof raw.exportedAt === "string" ? raw.exportedAt : null,
@@ -2121,6 +2263,7 @@ function render(scrollTop) {
   if (screen.name === "runner") app.innerHTML = runnerHtml();
   else if (screen.name === "result") app.innerHTML = resultHtml();
   else if (screen.name === "info") app.innerHTML = infoHtml();
+  else if (screen.name === "diagnosis") app.innerHTML = diagnosisHtml();
   else app.innerHTML = homeHtml();
   if (screen.name === "result") prepareShareImage();
   if (scrollTop) window.scrollTo({ top: 0 });
@@ -2150,6 +2293,28 @@ document.addEventListener("click", function (event) {
     if (lesson) startLesson(lesson);
   } else if (action === "start-review") {
     startReview();
+  } else if (action === "start-diagnosis") {
+    startDiagnosis();
+  } else if (action === "diag-answer") {
+    var dq = DIAG_QUESTIONS[diag.index];
+    var dc = dq.choices[Number(el.getAttribute("data-choice"))];
+    if (dc) diag.scores[dc.a] += 1;
+    diag.index += 1;
+    if (diag.index >= DIAG_QUESTIONS.length) {
+      var best = "en";
+      ["midori", "akane"].forEach(function (k) { if (diag.scores[k] > diag.scores[best]) best = k; });
+      diag.result = best;
+      state.diagnosis = DIAG_TYPES[best].name;
+      saveState();
+    }
+    render(true);
+  } else if (action === "diag-copy") {
+    var dtype = DIAG_TYPES[diag.result];
+    copyText("「とうしクエスト」60秒シスター診断の結果は「" + dtype.name + "」でした！\n" +
+      dtype.sister + "と一緒に毎日3分・7問で投資の基礎を学べる、登録不要の無料アプリです。\n" +
+      "https://toushi-quest.vercel.app/\n#とうしクエスト #投資の勉強").then(function (ok) {
+      setShareStatus(ok ? "診断結果をコピーしました。" : "コピーできませんでした。", !ok);
+    });
   } else if (action === "open-info") {
     infoUi = freshInfoUi();
     screen = { name: "info" };
@@ -2273,7 +2438,8 @@ document.addEventListener("click", function (event) {
       state = {
         xp: infoUi.pending.xp, streak: infoUi.pending.streak,
         lastStudyDate: infoUi.pending.lastStudyDate,
-        lessons: infoUi.pending.lessons, mistakes: infoUi.pending.mistakes
+        lessons: infoUi.pending.lessons, mistakes: infoUi.pending.mistakes,
+        freezes: infoUi.pending.freezes || 0, diagnosis: infoUi.pending.diagnosis || null
       };
       saveState();
       infoUi.pending = null;
