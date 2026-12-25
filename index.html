@@ -265,7 +265,7 @@
       /* 説明カード画面は固定の開始バー分に加えて余白を厚くし、
          最後の補足文がバーの裏に隠れずスクロールで出し切れるようにする。 */
       .runner-main.intro-main {
-        padding-bottom: calc(11rem + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        padding-bottom: calc(12.5rem + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
       }
       .intro-note { margin: 1rem 0 0; text-align: center; font-size: 0.875rem; font-weight: 700; color: var(--dim); line-height: 1.7; line-break: strict; text-wrap: pretty; }
       .q-count {
@@ -792,6 +792,76 @@
         .share-grid .btn { font-size: 0.9375rem; }
       }
 
+      /* 60-second diagnosis banner + streak-freeze card on home. */
+      .diag-banner {
+        margin-top: 1rem; display: flex; align-items: center; gap: 0.875rem; width: 100%;
+        text-align: left; border-radius: 1.5rem; padding: 0.75rem 1rem 0.75rem 1.25rem;
+        color: #fff; --btn-edge: var(--indigo-deep);
+        border: 2px solid color-mix(in srgb, var(--gold-soft) 72%, transparent);
+        background:
+          radial-gradient(10rem 10rem at 96% -30%, rgba(243,212,137,0.4), rgba(243,212,137,0) 70%),
+          linear-gradient(150deg, #4a5bf0 0%, var(--indigo) 52%, #232f8f 100%);
+        box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.35), 0 4px 0 var(--btn-edge), 0 14px 28px rgba(27,35,64,0.24);
+      }
+      .diag-banner img { height: 4.75rem; width: auto; margin-bottom: -0.75rem; align-self: flex-end; }
+      .diag-banner .t { display: block; font-size: 1.125rem; font-weight: 800; line-height: 1.45; }
+      .diag-banner .s { display: block; margin-top: 0.125rem; font-size: 0.875rem; font-weight: 700; line-height: 1.6; opacity: 0.92; }
+      .freeze-card {
+        margin-top: 1rem; display: flex; gap: 0.875rem; align-items: flex-start;
+        border: 1.5px solid var(--card-line); border-radius: 1.5rem; padding: 1rem 1.25rem;
+        background:
+          radial-gradient(9rem 9rem at 108% -18%, color-mix(in srgb, var(--sky-soft) 70%, transparent), transparent 70%),
+          var(--surface);
+        box-shadow: var(--card-shadow);
+      }
+      .freeze-card .shield-badge {
+        display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        width: 3rem; height: 3rem; border-radius: 999px 999px 1rem 1rem;
+        background: linear-gradient(180deg, color-mix(in srgb, var(--sky-soft) 66%, #fff), var(--sky-soft));
+        border: 1.5px solid var(--card-line); color: var(--indigo);
+      }
+      @media (prefers-color-scheme: dark) { .freeze-card .shield-badge { color: var(--text); } }
+      .freeze-card .t { margin: 0; font-weight: 800; line-height: 1.5; }
+      .freeze-card .b { margin: 0.25rem 0 0; font-size: 0.875rem; font-weight: 700; line-height: 1.75; color: var(--dim); }
+      .review-card {
+        margin-top: 1rem; display: flex; gap: 0.875rem; align-items: flex-start;
+        border: 1.5px solid var(--card-line); border-radius: 1.5rem; padding: 1rem 1.25rem;
+        background:
+          radial-gradient(9rem 9rem at 108% -18%, color-mix(in srgb, var(--amber) 34%, transparent), transparent 70%),
+          var(--surface);
+        box-shadow: var(--card-shadow);
+      }
+      .review-card .review-badge {
+        display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        width: 3rem; height: 3rem; border-radius: 999px 999px 1rem 1rem;
+        background: linear-gradient(180deg, color-mix(in srgb, var(--amber) 52%, #fff), var(--amber));
+        border: 1.5px solid color-mix(in srgb, var(--gold-deep) 45%, transparent);
+        color: var(--amber-text);
+      }
+      .review-card .t { margin: 0; font-weight: 800; line-height: 1.5; }
+      .review-card .b { margin: 0.25rem 0 0; font-size: 0.875rem; font-weight: 700; line-height: 1.75; color: var(--dim); }
+      .freeze-slots { display: flex; gap: 0.375rem; margin-top: 0.5rem; }
+      .freeze-slot {
+        display: flex; align-items: center; justify-content: center;
+        width: 2.25rem; height: 2.25rem; border-radius: 999px;
+        border: 1.5px dashed var(--card-line); color: var(--locked);
+      }
+      .freeze-slot.filled {
+        border: 1.5px solid color-mix(in srgb, var(--gold-deep) 55%, transparent);
+        background: linear-gradient(180deg, #ffe9ad, var(--amber) 65%);
+        color: var(--amber-text);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 2px 0 color-mix(in srgb, var(--gold-deep) 55%, transparent);
+      }
+      .back-pill {
+        display: flex; align-items: center; gap: 0.375rem; flex-shrink: 0;
+        background: var(--surface); border: 1.5px solid var(--card-line); border-radius: 999px;
+        padding: 0.375rem 0.875rem 0.375rem 0.625rem; font-weight: 800; white-space: nowrap;
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.65), 0 2px 0 rgba(59,75,216,0.10);
+        min-height: 2.5rem;
+      }
+      .diag-sister { height: 9.5rem; width: auto; }
+      .diag-back-row { margin-top: 1.25rem; text-align: center; }
+
       @media (prefers-reduced-motion: reduce) {
         .node.current { animation: none; outline: 5px solid var(--sky-soft); }
       }
@@ -848,8 +918,16 @@ var PRAISE_TEXT = {
 var PRAISE_DEFAULT = ["正解！その調子です。", "いい読みです！", "バッチリです！"];
 ICONS["share-2"] = '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/>';
 ICONS["image"] = '<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>';
+ICONS["compass"] = '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>';
+var FREEZE_EVERY = 7;  /* 7日連続でストリーク保護を1個 */
+var FREEZE_MAX = 2;    /* ストリーク保護の所持上限 */
 var XP_PER_CORRECT = 10;
 var XP_PER_REVIEW_CLEARED = 5;
+/* 間隔復習: 間違えた問題は翌日に「今日の復習」へ出る。
+   復習で正解したら3日後にもう一度出て、そこで正解したら卒業。
+   復習で間違えたら翌日に戻る。 */
+var REVIEW_FIRST_DAYS = 1;
+var REVIEW_SECOND_DAYS = 3;
 var PROGRESS_KEY = "toushi-quest:progress:v1";
 var GUIDE_SEEN_KEY = "toushi-quest:guide-seen";
 var FSA_NISA_URL = "https://www.fsa.go.jp/policy/nisa2/know/index.html";
@@ -870,56 +948,73 @@ function todayKey() {
   function pad(n) { return String(n).padStart(2, "0"); }
   return now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
 }
-function dayDiff(from, to) {
-  return Math.round((new Date(to + "T00:00:00Z").getTime() - new Date(from + "T00:00:00Z").getTime()) / 86400000);
+function isDateKey(v) {
+  if (typeof v !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
+  var y = Number(v.slice(0, 4)), m = Number(v.slice(5, 7)), d = Number(v.slice(8, 10));
+  var dt = new Date(Date.UTC(y, m - 1, d));
+  return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
 }
 function addDaysKey(key, days) {
-  var d = new Date(key + "T00:00:00Z");
-  d.setUTCDate(d.getUTCDate() + days);
+  var dt = new Date(Date.UTC(Number(key.slice(0, 4)), Number(key.slice(5, 7)) - 1,
+    Number(key.slice(8, 10)) + days));
   function pad(n) { return String(n).padStart(2, "0"); }
-  return d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate());
+  return dt.getUTCFullYear() + "-" + pad(dt.getUTCMonth() + 1) + "-" + pad(dt.getUTCDate());
+}
+function formatDateKey(key) {
+  return Number(key.slice(5, 7)) + "月" + Number(key.slice(8, 10)) + "日";
+}
+function dayDiff(from, to) {
+  return Math.round((new Date(to + "T00:00:00Z").getTime() - new Date(from + "T00:00:00Z").getTime()) / 86400000);
 }
 function displayStreak(state) {
   if (!state.lastStudyDate) return 0;
   var diff = dayDiff(state.lastStudyDate, todayKey());
   if (diff <= 1) return state.streak;
-  /* ストリーク保護があれば、休んだ日数分をまかなえる間は連続表示を保つ */
-  if (diff - 1 <= (state.freezes || 0)) return state.streak;
-  return 0;
+  /* お休みした日数ぶん保護があれば、まだ連続は途切れていない */
+  return diff - 1 <= (state.freezes || 0) ? state.streak : 0;
 }
+/* 今日学習したときの連続日数とストリーク保護の増減。
+   7日連続に到達するたびに保護を1個獲得（最大2個）。
+   間が空いた場合は、空いた日数ぶん保護を自動で使って連続を守る。 */
 function nextStreak(state, today) {
   var freezes = state.freezes || 0;
-  if (!state.lastStudyDate) return { streak: 1, lastStudyDate: today, freezes: freezes, freezeUsed: 0, freezeEarned: 0 };
+  if (!state.lastStudyDate) {
+    return { streak: 1, lastStudyDate: today, freezes: freezes, freezeUsed: 0, freezeEarned: 0 };
+  }
   var diff = dayDiff(state.lastStudyDate, today);
-  if (diff <= 0) return { streak: Math.max(state.streak, 1), lastStudyDate: state.lastStudyDate, freezes: freezes, freezeUsed: 0, freezeEarned: 0 };
-  var missed = diff - 1;
-  var freezeUsed = 0;
-  var streak;
-  if (missed === 0) {
+  if (diff <= 0) {
+    return { streak: Math.max(state.streak, 1), lastStudyDate: state.lastStudyDate,
+      freezes: freezes, freezeUsed: 0, freezeEarned: 0 };
+  }
+  var streak, freezeUsed = 0;
+  if (diff === 1) {
     streak = state.streak + 1;
-  } else if (missed <= freezes) {
-    /* 休んだ日を保護でまかない、連続を切らさない */
-    freezeUsed = missed;
-    freezes -= missed;
+  } else if (diff - 1 <= freezes) {
+    freezeUsed = diff - 1;
+    freezes -= freezeUsed;
     streak = state.streak + 1;
   } else {
     streak = 1;
   }
-  /* 7日連続ごとに保護を1つ獲得（最大2つまで保持） */
   var freezeEarned = 0;
-  if (streak > 1 && streak % 7 === 0 && freezes < 2) { freezes += 1; freezeEarned = 1; }
-  return { streak: streak, lastStudyDate: today, freezes: freezes, freezeUsed: freezeUsed, freezeEarned: freezeEarned };
+  if (streak % FREEZE_EVERY === 0 && freezes < FREEZE_MAX) {
+    freezes += 1;
+    freezeEarned = 1;
+  }
+  return { streak: streak, lastStudyDate: today, freezes: freezes,
+    freezeUsed: freezeUsed, freezeEarned: freezeEarned };
 }
-function applyStreakResult(streak) {
-  state.streak = streak.streak;
-  state.lastStudyDate = streak.lastStudyDate;
-  state.freezes = streak.freezes;
-  return { freezeUsed: streak.freezeUsed || 0, freezeEarned: streak.freezeEarned || 0 };
+function applyStudyDay() {
+  var s = nextStreak(state, todayKey());
+  state.streak = s.streak;
+  state.lastStudyDate = s.lastStudyDate;
+  state.freezes = s.freezes;
+  return s;
 }
 
 /* ------------------------- Progress storage ------------------------- */
 function emptyState() {
-  return { xp: 0, streak: 0, lastStudyDate: null, lessons: [], mistakes: [], freezes: 0, diagnosis: null };
+  return { xp: 0, streak: 0, freezes: 0, lastStudyDate: null, lessons: [], mistakes: [] };
 }
 function loadState() {
   try {
@@ -927,9 +1022,9 @@ function loadState() {
     if (!raw) return emptyState();
     var parsed = parseBackup(raw);
     return {
-      xp: parsed.xp, streak: parsed.streak, lastStudyDate: parsed.lastStudyDate,
-      lessons: parsed.lessons, mistakes: parsed.mistakes,
-      freezes: parsed.freezes || 0, diagnosis: parsed.diagnosis || null
+      xp: parsed.xp, streak: parsed.streak, freezes: parsed.freezes || 0,
+      lastStudyDate: parsed.lastStudyDate,
+      lessons: parsed.lessons, mistakes: parsed.mistakes
     };
   } catch (e) {
     return emptyState();
@@ -939,9 +1034,9 @@ function saveState() {
   try {
     window.localStorage.setItem(PROGRESS_KEY, JSON.stringify({
       app: "toushi-quest", version: 1,
-      xp: state.xp, streak: state.streak, lastStudyDate: state.lastStudyDate,
-      lessons: state.lessons, mistakes: state.mistakes,
-      freezes: state.freezes || 0, diagnosis: state.diagnosis || null
+      xp: state.xp, streak: state.streak, freezes: state.freezes || 0,
+      lastStudyDate: state.lastStudyDate,
+      lessons: state.lessons, mistakes: state.mistakes
     }));
   } catch (e) { /* storage unavailable: progress simply will not persist */ }
 }
@@ -956,6 +1051,7 @@ var state = loadState();
 var screen = { name: "home" };
 var guideOpen = state.lessons.length === 0 && state.xp === 0 && !readGuideSeen();
 var runner = null;   /* active lesson/review run */
+var diag = null;     /* active 60-second diagnosis */
 var infoUi = null;   /* transient info-screen UI state */
 
 function completedIds() {
@@ -1008,9 +1104,50 @@ function nextLessonAfter(lesson) {
   }
   return null;
 }
+/* 復習キューの1件を正規化する。旧データ（日付情報なし）や
+   別名フィールドのデータも壊さず読み込む:
+   日付が無ければ「今日の復習」に出るよう今日を期限にし、
+   段階が無ければ最初の段階（stage 0）として扱う。 */
+function normalizeMistake(entry, lessonId, wrongCount) {
+  var due = null;
+  var dueFields = ["dueDate", "nextReviewDate", "reviewDueDate", "dueAt", "nextReviewAt", "due"];
+  for (var i = 0; i < dueFields.length && !due; i++) {
+    var v = entry[dueFields[i]];
+    if (typeof v === "string" && isDateKey(v.slice(0, 10))) due = v.slice(0, 10);
+  }
+  var stage = 0;
+  var stageFields = ["stage", "reviewStage", "step"];
+  for (var j = 0; j < stageFields.length; j++) {
+    var sv = entry[stageFields[j]];
+    if (typeof sv === "number" && Number.isInteger(sv) && sv >= 0) {
+      stage = Math.min(sv, 1);
+      break;
+    }
+  }
+  return { questionId: entry.questionId, lessonId: lessonId, wrongCount: wrongCount,
+    stage: stage, dueDate: due || todayKey() };
+}
+function mistakeDueDate(m) {
+  return m && isDateKey(m.dueDate) ? m.dueDate : todayKey();
+}
+function mistakeStage(m) {
+  return m && typeof m.stage === "number" && m.stage >= 1 ? 1 : 0;
+}
+function sortByDue(list) {
+  return list.sort(function (a, b) {
+    var da = mistakeDueDate(a), db = mistakeDueDate(b);
+    return da < db ? -1 : da > db ? 1 : 0;
+  });
+}
+/* 今日（以前）が期限の復習 = 「今日の復習」 */
 function dueMistakes() {
   var today = todayKey();
-  return state.mistakes.filter(function (m) { return !m.dueDate || m.dueDate <= today; });
+  return sortByDue(state.mistakes.filter(function (m) { return mistakeDueDate(m) <= today; }));
+}
+/* まだ期限が来ていない復習（明日以降） */
+function upcomingMistakes() {
+  var today = todayKey();
+  return sortByDue(state.mistakes.filter(function (m) { return mistakeDueDate(m) > today; }));
 }
 function reviewQuestions() {
   var out = [];
@@ -1029,53 +1166,69 @@ function completeLesson(lesson, results) {
   state.lessons.forEach(function (l) { if (l.lessonId === lesson.id) existing = l; });
   var firstCompletion = !existing;
   var xpEarned = firstCompletion ? correct * XP_PER_CORRECT : 0;
-  var streak = nextStreak(state, todayKey());
+  var streak = applyStudyDay();
   state.xp += xpEarned;
-  var freezeInfo = applyStreakResult(streak);
   if (existing) {
     existing.bestCorrect = Math.max(existing.bestCorrect, correct);
     existing.attempts += 1;
   } else {
     state.lessons.push({ lessonId: lesson.id, bestCorrect: correct, attempts: 1 });
   }
+  var reviewDue = addDaysKey(todayKey(), REVIEW_FIRST_DAYS);
   wrong.forEach(function (r) {
     var known = null;
     state.mistakes.forEach(function (m) { if (m.questionId === r.question.id) known = m; });
-    if (known) { known.wrongCount += 1; known.lessonId = lesson.id; known.stage = 0; known.dueDate = addDaysKey(todayKey(), 1); }
-    else state.mistakes.push({ questionId: r.question.id, lessonId: lesson.id, wrongCount: 1, stage: 0, dueDate: addDaysKey(todayKey(), 1) });
+    if (known) {
+      known.wrongCount += 1;
+      known.lessonId = lesson.id;
+      known.stage = 0;
+      known.dueDate = reviewDue;
+    } else {
+      state.mistakes.push({ questionId: r.question.id, lessonId: lesson.id,
+        wrongCount: 1, stage: 0, dueDate: reviewDue });
+    }
   });
   saveState();
-  return { correct: correct, wrong: wrong, xpEarned: xpEarned, firstCompletion: firstCompletion, freezeUsed: freezeInfo.freezeUsed, freezeEarned: freezeInfo.freezeEarned };
+  return { correct: correct, wrong: wrong, xpEarned: xpEarned, firstCompletion: firstCompletion,
+    freezeUsed: streak.freezeUsed, freezeEarned: streak.freezeEarned };
 }
 function completeReview(results) {
-  var cleared = results.filter(function (r) { return r.correct; });
-  var stillWrong = results.filter(function (r) { return !r.correct; });
-  var queued = {};
-  state.mistakes.forEach(function (m) { queued[m.questionId] = true; });
-  var clearedIds = cleared.map(function (r) { return r.question.id; })
-    .filter(function (id) { return queued[id]; });
-  var xpEarned = clearedIds.length * XP_PER_REVIEW_CLEARED;
-  var streak = nextStreak(state, todayKey());
-  state.xp += xpEarned;
-  var freezeInfo = applyStreakResult(streak);
-  /* 間隔反復: 正解したら翌日→3日後と間隔を伸ばし、3日後も正解で卒業 */
-  state.mistakes = state.mistakes.filter(function (m) {
-    if (clearedIds.indexOf(m.questionId) === -1) return true;
-    var stage = m.stage || 0;
-    if (stage >= 1) return false;
-    m.stage = 1;
-    m.dueDate = addDaysKey(todayKey(), 3);
-    return true;
-  });
-  stillWrong.forEach(function (r) {
-    state.mistakes.forEach(function (m) {
-      if (m.questionId === r.question.id) {
-        m.wrongCount += 1; m.stage = 0; m.dueDate = addDaysKey(todayKey(), 1);
+  var today = todayKey();
+  var graduated = [];   /* 2回目の正解で卒業した問題 */
+  var advanced = [];    /* 1回目の正解で3日後へ進んだ問題 */
+  var stillWrong = [];  /* 間違えて翌日に戻る問題 */
+  var correctCount = 0;
+  results.forEach(function (r) {
+    var entry = null;
+    state.mistakes.forEach(function (m) { if (m.questionId === r.question.id) entry = m; });
+    if (!entry) return;
+    if (r.correct) {
+      correctCount += 1;
+      if (mistakeStage(entry) >= 1) {
+        graduated.push(r);
+      } else {
+        entry.stage = 1;
+        entry.dueDate = addDaysKey(today, REVIEW_SECOND_DAYS);
+        advanced.push(r);
       }
-    });
+    } else {
+      entry.wrongCount += 1;
+      entry.stage = 0;
+      entry.dueDate = addDaysKey(today, REVIEW_FIRST_DAYS);
+      stillWrong.push(r);
+    }
+  });
+  var graduatedIds = graduated.map(function (r) { return r.question.id; });
+  var xpEarned = graduatedIds.length * XP_PER_REVIEW_CLEARED;
+  var streak = applyStudyDay();
+  state.xp += xpEarned;
+  state.mistakes = state.mistakes.filter(function (m) {
+    return graduatedIds.indexOf(m.questionId) === -1;
   });
   saveState();
-  return { cleared: cleared, stillWrong: stillWrong, xpEarned: xpEarned, freezeUsed: freezeInfo.freezeUsed, freezeEarned: freezeInfo.freezeEarned };
+  return { graduated: graduated, advanced: advanced, stillWrong: stillWrong,
+    correctCount: correctCount, xpEarned: xpEarned,
+    freezeUsed: streak.freezeUsed, freezeEarned: streak.freezeEarned };
 }
 
 /* ------------------------- Candlestick chart ------------------------- */
@@ -1227,6 +1380,8 @@ function sectionPathHtml(section, done) {
   return html;
 }
 function homeHtml() {
+  var due = dueMistakes();
+  var upcoming = upcomingMistakes();
   var done = completedIds();
   var doneCount = LESSONS.filter(function (l) { return done[l.id]; }).length;
   var streak = displayStreak(state);
@@ -1235,14 +1390,10 @@ function homeHtml() {
   var html = '<header class="bar bordered"><div class="wrap bar-in" style="justify-content:space-between;">';
   html += '<span class="pill num">' + icon("flame", 20, streak > 0 ? "color:var(--flame)" : "color:var(--dim)") + streak + "日連続</span>";
   html += '<span class="pill num">' + icon("zap", 20, "color:var(--amber)") + state.xp + " XP</span>";
-  if ((state.freezes || 0) > 0) {
-    html += '<span class="pill num" aria-label="ストリーク保護' + state.freezes + '個">保護×' + state.freezes + "</span>";
-  }
-  var dueCount = dueMistakes().length;
   html += '<button type="button" class="pill num" data-action="start-review"' +
-    (dueCount === 0 ? " disabled" : "") +
-    ' aria-label="今日の復習（' + dueCount + '問）">' +
-    icon("rotate-ccw", 19, "color:var(--coral)") + "今日の復習 " + dueCount + "</button>";
+    (due.length === 0 ? " disabled" : "") +
+    ' aria-label="今日の復習をする（' + due.length + '問）">' +
+    icon("rotate-ccw", 19, "color:var(--coral)") + "復習 " + due.length + "</button>";
   html += "</div></header>";
   html += '<main class="wrap page">';
   html += '<section class="hero"><div class="hero-top">' +
@@ -1256,15 +1407,18 @@ function homeHtml() {
   html += '<figure class="hero-sister"><img class="sister-cut" src="' + SISTER_IMG.en + '" ' +
     'alt="金髪で紺白の衣装の案内役シスター・エン" width="440" height="687">' +
     "<figcaption>シスター・エン</figcaption></figure></div>";
-  var enMessage = doneCount === LESSONS.length
-    ? "全セクション制覇です、すばらしい！復習で知識を定着させましょう。"
-    : dueMistakes().length > 0
-      ? "今日の復習が" + dueMistakes().length + "問あります。間違いは宝物です、一緒に覚え直しましょう。"
-      : studiedToday
-        ? "今日の学習、おつかれさまでした。明日も3分だけ、一緒に進みましょう。"
-        : doneCount === 0
-          ? "はじめまして、案内役のシスター・エンです。まずはセクション0から、一緒に冒険しましょう。"
-          : "今日も3分だけ。1レッスン進めば、昨日の自分より一歩前です。";
+  var enMessage = due.length > 0
+    ? "今日の復習が" + due.length + "問あります。間違いは宝物です、一緒に覚え直しましょう。"
+    : doneCount === LESSONS.length
+      ? "全セクション制覇です、すばらしい！復習で知識を定着させましょう。"
+      : upcoming.length > 0
+        ? "今日の復習はありません。次回は" + formatDateKey(mistakeDueDate(upcoming[0])) +
+          "に" + upcoming.length + "問出ます。それまで新しいレッスンを進めましょう。"
+        : studiedToday
+          ? "今日の学習、おつかれさまでした。明日も3分だけ、一緒に進みましょう。"
+          : doneCount === 0
+            ? "はじめまして、案内役のシスター・エンです。まずはセクション0から、一緒に冒険しましょう。"
+            : "今日も3分だけ。1レッスン進めば、昨日の自分より一歩前です。";
   html += '<p class="speech"><span class="who">シスター・エン</span>' + esc(enMessage) + "</p>";
   html += '<div class="progress-row">' + progressBar(doneCount, LESSONS.length, "全体の進捗") +
     '<span class="num" style="font-size:0.875rem;font-weight:800;">' + doneCount + "/" + LESSONS.length + "</span></div>";
@@ -1278,18 +1432,9 @@ function homeHtml() {
       icon("play", 20) + "<span>つづきを始める：" + esc(lessonLabel(cont)) + " " + esc(cont.title) + "</span></button>";
   }
   html += "</section>";
-  if (dueMistakes().length > 0) {
-    html += '<button type="button" class="review-banner btn-chunk" data-action="start-review">' +
-      icon("rotate-ccw", 28) +
-      '<span style="flex:1;"><span class="t">今日の復習が' + dueMistakes().length + "問あります</span>" +
-      '<span class="s">間違えた問題は翌日と3日後に戻ってきます</span></span>' +
-      icon("play", 24) + "</button>";
-  }
-  html += '<button type="button" class="review-banner btn-chunk" data-action="start-diagnosis">' +
-    icon("trophy", 28) +
-    '<span style="flex:1;"><span class="t">60秒シスター診断</span>' +
-    '<span class="s">' + (state.diagnosis ? "前回のタイプ：" + esc(state.diagnosis) + "。もう一度診断できます" : "6問であなたの投資タイプとおすすめレッスンが分かります") + "</span></span>" +
-    icon("play", 24) + "</button>";
+  html += reviewCardHtml(due, upcoming);
+  html += diagBannerHtml();
+  html += freezeCardHtml(streak);
   SECTIONS.forEach(function (section) { html += sectionPathHtml(section, done); });
   html += '<section aria-label="今後のコース" class="coming">';
   [{ name: "FXコース", detail: "為替の基礎と値動き" },
@@ -1320,8 +1465,8 @@ function guideHtml() {
   html += "<ul>" +
     "<li>・1日1レッスン、約3分・7問が目安です</li>" +
     "<li>・説明カードを読んでから問題に答えます</li>" +
-    "<li>・間違えた問題は翌日と3日後に復習に戻ってきます</li>" +
-    "<li>・7日連続でストリーク保護がもらえます</li>" +
+    "<li>・間違えた問題は翌日に「今日の復習」へ出ます。正解したら3日後にもう一度、そこで正解すると卒業です</li>" +
+    "<li>・7日連続で学習すると「ストリーク保護」を1個もらえます（最大2個）。1日お休みしても連続日数が途切れません</li>" +
     "<li>・登録不要。進捗はこの端末に保存されます</li></ul>";
   html += '<div class="risk"><p class="t">' + icon("triangle-alert", 18) + "投資のリスクについて</p>" +
     '<p class="b">投資には元本割れのリスクがあります。このアプリは教育目的の学習用で、' +
@@ -1335,6 +1480,175 @@ function guideHtml() {
   html += "</div>";
   html += '<p class="foot">このガイドは次回から表示されません。<br>アプリ情報画面からいつでも見直せます。</p>';
   html += "</div></div>";
+  return html;
+}
+
+/* ------------------------- 60秒診断 ------------------------- */
+var DIAG_QUESTIONS = [
+  { q: "投資を始める一番の目的は？", choices: [
+    { t: "まずは仕組みを理解したい", type: "en" },
+    { t: "将来のためにコツコツ増やしたい", type: "midori" },
+    { t: "値動きを読んで売買を楽しみたい", type: "akane" } ] },
+  { q: "投資のチェックに使える時間は？", choices: [
+    { t: "1日3分だけ、無理なく続けたい", type: "en" },
+    { t: "月1回の積立確認くらいで十分", type: "midori" },
+    { t: "チャートを毎日見たい", type: "akane" } ] },
+  { q: "値段が下がったとき、どう感じる？", choices: [
+    { t: "不安。まず理由を知りたい", type: "en" },
+    { t: "積立なら安く買えるチャンス", type: "midori" },
+    { t: "反発のサインを探したくなる", type: "akane" } ] },
+  { q: "一番興味があるのはどれ？", choices: [
+    { t: "投資・NISA・税金の基本", type: "en" },
+    { t: "投資信託と積立の仕組み", type: "midori" },
+    { t: "ローソク足と売買タイミング", type: "akane" } ] },
+  { q: "目指すスタイルは？", choices: [
+    { t: "損を避ける判断力をつけたい", type: "en" },
+    { t: "ほったらかしで長く続けたい", type: "midori" },
+    { t: "自分で銘柄を選んでみたい", type: "akane" } ] },
+  { q: "今の知識レベルは？", choices: [
+    { t: "ほぼゼロから始めたい", type: "en" },
+    { t: "NISAの名前は知っている", type: "midori" },
+    { t: "株を買ったことがある", type: "akane" } ] }
+];
+var DIAG_TYPES = {
+  en: { name: "まずは基礎固めタイプ", sister: "シスター・エン", img: "en",
+    alt: "金髪で紺白の衣装の案内役シスター・エン", w: 440, h: 687,
+    desc: "土台を固めてから進む慎重派です。セクション0「超入門：投資って何？」から順に進むのがおすすめ。毎日3分で、判断の土台ができていきます。" },
+  midori: { name: "コツコツ積立タイプ", sister: "シスター・ミドリ", img: "midori",
+    alt: "銀髪で緑の衣装のシスター・ミドリ", w: 380, h: 589,
+    desc: "時間を味方につけるコツコツ派です。セクション0で積立とNISAの仕組みを押さえれば、ほったらかしの土台が完成します。" },
+  akane: { name: "チャート分析タイプ", sister: "シスター・アカネ", img: "akane",
+    alt: "赤髪で赤の衣装のシスター・アカネ", w: 420, h: 504,
+    desc: "値動きを読むのが好きな分析派です。セクション0の基礎を終えたら、セクション1「チャートと判断」で読み方を磨いていきましょう。" }
+};
+function diagBannerHtml() {
+  return '<button type="button" class="diag-banner btn-chunk" data-action="open-diagnosis">' +
+    '<span style="flex:1;min-width:0;"><span class="t">' + icon("compass", 20) +
+    " 60秒診断：あなたの投資タイプは？</span>" +
+    '<span class="s">6問に答えるだけ。担当シスターとおすすめの進み方が分かります。</span></span>' +
+    '<img class="sister-cut" src="' + SISTER_IMG.normal + '" alt="" width="380" height="323">' +
+    icon("play", 24) + "</button>";
+}
+function reviewCardHtml(due, upcoming) {
+  if (due.length > 0) {
+    var sub = "間違えた問題の復習です。正解を重ねると卒業します";
+    if (upcoming.length > 0) {
+      sub += "（ほかに" + upcoming.length + "問が" +
+        formatDateKey(mistakeDueDate(upcoming[0])) + "以降）";
+    }
+    return '<button type="button" class="review-banner btn-chunk" data-action="start-review">' +
+      icon("rotate-ccw", 28) +
+      '<span style="flex:1;min-width:0;"><span class="t">今日の復習 ' + due.length + "問</span>" +
+      '<span class="s">' + sub + "</span></span>" +
+      icon("play", 24) + "</button>";
+  }
+  var body = upcoming.length > 0
+    ? "次回は" + formatDateKey(mistakeDueDate(upcoming[0])) + "に" + upcoming.length +
+      "問出ます。間違えた問題は翌日に、復習で正解した問題は3日後に戻ってきて、" +
+      "そこで正解すると卒業です。"
+    : "間違えた問題は翌日にここへ出ます。復習で正解したら3日後にもう一度、" +
+      "そこで正解すると卒業です。";
+  return '<section class="review-card" aria-label="今日の復習">' +
+    '<span class="review-badge">' + icon("rotate-ccw", 24) + "</span>" +
+    '<div style="flex:1;min-width:0;">' +
+    '<p class="t">今日の復習 <span class="num">0問</span></p>' +
+    '<p class="b">' + body + "</p></div></section>";
+}
+function freezeCardHtml(streak) {
+  var freezes = state.freezes || 0;
+  var slots = "";
+  for (var i = 0; i < FREEZE_MAX; i++) {
+    slots += '<span class="freeze-slot' + (i < freezes ? " filled" : "") + '">' +
+      icon("shield-check", 18) + "</span>";
+  }
+  var next;
+  if (freezes >= FREEZE_MAX) {
+    next = "満タンです。お休みした日は自動で使われます。";
+  } else if (streak > 0) {
+    next = "次の保護まであと" + (FREEZE_EVERY - (streak % FREEZE_EVERY)) + "日連続です。";
+  } else {
+    next = "まずは今日の1レッスンから。7日続けると最初の保護がもらえます。";
+  }
+  return '<section class="freeze-card" aria-label="ストリーク保護">' +
+    '<span class="shield-badge">' + icon("shield-check", 24) + "</span>" +
+    '<div style="flex:1;min-width:0;">' +
+    '<p class="t">ストリーク保護 <span class="num">' + freezes + "個</span>（最大" + FREEZE_MAX + "個）</p>" +
+    '<p class="b">7日連続で学習すると1個もらえます。1日お休みしても、保護を1個使って' +
+    "連続日数が途切れません（手続きは不要、自動で使われます）。" + next + "</p>" +
+    '<div class="freeze-slots" role="img" aria-label="ストリーク保護を' + freezes +
+    "個所持（最大" + FREEZE_MAX + '個）">' + slots + "</div></div></section>";
+}
+function startDiagnosis() {
+  diag = { index: 0, answers: [], result: null, copied: false };
+  screen = { name: "diagnosis" };
+  render(true);
+}
+function diagResultType() {
+  var scores = { en: 0, midori: 0, akane: 0 };
+  diag.answers.forEach(function (t) { scores[t] += 1; });
+  var best = "en";
+  ["en", "midori", "akane"].forEach(function (t) {
+    if (scores[t] > scores[best]) best = t;
+  });
+  return best;
+}
+function diagnosisHtml() {
+  var total = DIAG_QUESTIONS.length;
+  var html = '<header class="bar bordered"><div class="wrap bar-in">' +
+    '<button type="button" class="back-pill" data-action="go-home">' +
+    icon("arrow-left", 18) + "トップへ戻る</button>" +
+    '<p class="runner-title trunc">60秒診断</p>' +
+    (diag.result ? "" :
+      '<span class="q-count num" aria-label="全' + total + "問中" + (diag.index + 1) + '問目">' +
+      (diag.index + 1) + "/" + total + "問</span>") +
+    "</div></header>";
+  if (diag.result) {
+    var type = DIAG_TYPES[diag.result];
+    var cont = continueLesson();
+    html += '<main class="wrap page">';
+    html += '<div class="result-hero pop-in"><img class="sister-cut result-sister diag-sister" src="' +
+      SISTER_IMG[type.img] + '" alt="' + esc(type.alt) + '" width="' + type.w + '" height="' + type.h + '">';
+    html += "<h1>" + esc(type.name) + "</h1>";
+    html += '<p class="result-speech"><span class="who">' + esc(type.sister) + "</span>" +
+      esc(type.desc) + "</p></div>";
+    html += '<div class="stack">';
+    if (cont) {
+      html += '<button type="button" class="btn btn-chunk btn-indigo" data-action="start-lesson" data-lesson="' +
+        cont.id + '">' + icon("play", 20) + "<span>おすすめのレッスンを始める：" +
+        esc(lessonLabel(cont)) + " " + esc(cont.title) + "</span></button>";
+    }
+    html += '<button type="button" class="btn btn-chunk btn-sky" data-action="diag-copy">' +
+      icon("copy", 19) + "診断結果の文章をコピー</button>";
+    if (diag.copied) {
+      html += '<p class="note-center" role="status">コピーしました。ThreadsやXに貼り付けてください。</p>';
+    }
+    html += '<button type="button" class="btn btn-chunk btn-surface" data-action="diag-restart">もう一度診断する</button>';
+    html += '<button type="button" class="btn btn-chunk btn-surface" data-action="go-home">' +
+      icon("arrow-left", 19) + "トップへ戻る</button>";
+    html += "</div></main>";
+    return html;
+  }
+  var question = DIAG_QUESTIONS[diag.index];
+  var marks = ["A", "B", "C"];
+  html += '<main class="wrap page">';
+  html += '<div class="q-head"><span class="tag">投資タイプ診断</span></div>';
+  html += '<h1 class="q">' + esc(question.q) + "</h1>";
+  html += '<div class="progress quiz" style="margin-top:1rem;" role="progressbar" aria-valuenow="' +
+    diag.index + '" aria-valuemin="0" aria-valuemax="' + total + '" aria-label="診断の進捗">' +
+    '<div style="width:' + (diag.index / total) * 100 + '%"></div></div>';
+  html += '<div class="choices">';
+  question.choices.forEach(function (choice, i) {
+    html += '<button type="button" class="choice" data-action="diag-choose" data-type="' +
+      choice.type + '"><span class="mark">' + marks[i] + "</span><span>" +
+      esc(choice.t) + "</span></button>";
+  });
+  html += "</div>";
+  if (diag.index > 0) {
+    html += '<div class="diag-back-row"><button type="button" class="back-pill" data-action="diag-back">' +
+      icon("arrow-left", 18) + "前の質問に戻る</button></div>";
+  }
+  html += '<p class="intro-note">直感で選んでOKです。途中でやめたいときは上の「トップへ戻る」からどうぞ。</p>';
+  html += "</main>";
   return html;
 }
 
@@ -1355,7 +1669,7 @@ function startReview() {
   var questions = reviewQuestions();
   if (!questions.length) return;
   runner = {
-    kind: "review", lesson: null, title: "復習",
+    kind: "review", lesson: null, title: "今日の復習",
     intro: null, introGoal: null, questions: questions,
     showIntro: false, index: 0, selected: null, checked: false,
     results: [], confirmingExit: false
@@ -1493,90 +1807,18 @@ function finishRunner() {
     screen = {
       name: "result", kind: "review", title: "復習おつかれさま！",
       shareLabel: "復習クエスト", shareTitle: "間違えた問題の復習",
-      correct: res2.cleared.length, total: r.results.length,
+      correct: res2.correctCount, total: r.results.length,
+      graduated: res2.graduated.length,
       xpEarned: res2.xpEarned, firstCompletion: true,
       freezeUsed: res2.freezeUsed, freezeEarned: res2.freezeEarned,
       wrongTitles: res2.stillWrong.map(function (x) { return x.question.tag + "：" + x.question.prompt; }),
+      advancedTitles: res2.advanced.map(function (x) { return x.question.tag + "：" + x.question.prompt; }),
+      graduatedTitles: res2.graduated.map(function (x) { return x.question.tag + "：" + x.question.prompt; }),
       nextLesson: null
     };
   }
   runner = null;
   render(true);
-}
-
-
-/* ------------------------- 60秒シスター診断 ------------------------- */
-var DIAG_QUESTIONS = [
-  { sister: "en", q: "投資について、今の気持ちに一番近いのは？",
-    choices: [ { t: "何から始めるか分からない", a: "en" }, { t: "NISAや積立が気になる", a: "midori" }, { t: "株の値動きが気になる", a: "akane" } ] },
-  { sister: "midori", q: "お金を増やすなら、どちらが合っていそう？",
-    choices: [ { t: "毎月コツコツ積み立てたい", a: "midori" }, { t: "タイミングを見て売買したい", a: "akane" }, { t: "まずは仕組みを知りたい", a: "en" } ] },
-  { sister: "akane", q: "チャート（値動きのグラフ）を見ると？",
-    choices: [ { t: "読めるようになりたい", a: "akane" }, { t: "あまり見ずに続けたい", a: "midori" }, { t: "何が描いてあるか分からない", a: "en" } ] },
-  { sister: "en", q: "値段が下がったら、どうしそう？",
-    choices: [ { t: "怖くてすぐ売りたくなる", a: "en" }, { t: "安く買えるかもと考える", a: "midori" }, { t: "損切りの決め方を学びたい", a: "akane" } ] },
-  { sister: "midori", q: "続けられそうなペースは？",
-    choices: [ { t: "月1回の自動積立", a: "midori" }, { t: "毎日少しずつチェック", a: "akane" }, { t: "まず1週間だけ試したい", a: "en" } ] },
-  { sister: "akane", q: "一番知りたいのは？",
-    choices: [ { t: "買う・見送るの判断", a: "akane" }, { t: "NISAの使い方", a: "midori" }, { t: "投資と預金の違い", a: "en" } ] }
-];
-var DIAG_TYPES = {
-  en: { name: "基礎から冒険タイプ", sister: "シスター・エン", img: "normal",
-    desc: "まずは仕組みを知るのが近道です。セクション0の超入門から、エンと一緒に進みましょう。", section: 0 },
-  midori: { name: "コツコツ積立タイプ", sister: "シスター・ミドリ", img: "midori",
-    desc: "毎月の積立とNISAが合っていそうです。ミドリと一緒に、無理のない続け方を学びましょう。", section: 0 },
-  akane: { name: "チャート判断タイプ", sister: "シスター・アカネ", img: "akane",
-    desc: "値動きを読んで判断する力が伸びそうです。基礎を固めてから、アカネのチャート編へ進みましょう。", section: 1 }
-};
-var diag = null;
-function startDiagnosis() {
-  diag = { index: 0, scores: { en: 0, midori: 0, akane: 0 }, result: null };
-  screen = { name: "diagnosis" };
-  render(true);
-}
-function diagnosisHtml() {
-  var html = '<main class="wrap page spacer-safe">';
-  if (diag.result) {
-    var type = DIAG_TYPES[diag.result];
-    var cont = continueLesson();
-    var shareBody = "「とうしクエスト」60秒シスター診断の結果は「" + type.name + "」でした！\n" +
-      type.sister + "と一緒に毎日3分・7問で投資の基礎を学べる、登録不要の無料アプリです。\n" +
-      "https://toushi-quest.vercel.app/\n#とうしクエスト #投資の勉強";
-    html += '<div class="result-hero pop-in"><img class="sister-cut result-sister" src="' + SISTER_IMG[type.img] +
-      '" alt="' + esc(type.sister) + '" width="380" height="400">';
-    html += "<h1>あなたは「" + esc(type.name) + "」</h1>";
-    html += '<p class="result-speech"><span class="who">' + esc(type.sister) + "</span>" + esc(type.desc) + "</p></div>";
-    html += '<section class="share-card"><h2>' + icon("share-2", 22) + "診断結果をシェアしよう</h2>" +
-      '<p class="lead">結果を投稿して、友だちにも診断してもらいましょう。</p>' +
-      '<div class="share-grid">' +
-      '<a class="btn btn-chunk btn-indigo" href="https://www.threads.com/intent/post?text=' + encodeURIComponent(shareBody) + '" target="_blank" rel="noopener noreferrer">Threadsに投稿</a>' +
-      '<a class="btn btn-chunk btn-surface" href="https://x.com/intent/post?text=' + encodeURIComponent(shareBody) + '" target="_blank" rel="noopener noreferrer">Xにポスト</a>' +
-      '<button type="button" class="btn btn-chunk btn-sky" data-action="diag-copy">文章をコピー</button>' +
-      '<button type="button" class="btn btn-chunk btn-sky" data-action="start-diagnosis">もう一度診断</button>' +
-      '</div><p id="share-status" class="share-status" role="status" aria-live="polite"></p></section>';
-    html += '<div class="stack">';
-    if (cont) {
-      html += '<button type="button" class="btn btn-chunk btn-indigo" data-action="start-lesson" data-lesson="' + cont.id + '">' +
-        "<span>おすすめレッスンを始める：" + esc(lessonLabel(cont)) + " " + esc(cont.title) + "</span></button>";
-    }
-    html += '<button type="button" class="btn btn-chunk btn-surface" data-action="go-home">学習パスに戻る</button></div>';
-  } else {
-    var q = DIAG_QUESTIONS[diag.index];
-    var sisterName = q.sister === "midori" ? "シスター・ミドリ" : q.sister === "akane" ? "シスター・アカネ" : "シスター・エン";
-    html += '<p class="runner-title">60秒シスター診断（' + (diag.index + 1) + "/" + DIAG_QUESTIONS.length + "）</p>";
-    html += '<div class="guide-row pop-in"><img class="sister-cut" src="' + SISTER_IMG[q.sister === "en" ? "normal" : q.sister] +
-      '" alt="' + esc(sisterName) + '" width="380" height="400"><div class="guide-text">' +
-      '<p class="who">' + esc(sisterName) + '</p><p class="msg">' + esc(q.q) + "</p></div></div>";
-    html += '<div class="choices" role="group" aria-label="選択肢" style="margin-top:1rem;">';
-    q.choices.forEach(function (c, i) {
-      html += '<button type="button" class="choice" data-action="diag-answer" data-choice="' + i + '">' +
-        '<span class="mark" aria-hidden="true">' + "ABC"[i] + "</span><span>" + esc(c.t) + "</span></button>";
-    });
-    html += "</div>";
-    html += '<div class="stack" style="margin-top:1rem;"><button type="button" class="btn btn-chunk btn-surface" data-action="go-home">やめる</button></div>';
-  }
-  html += "</main>";
-  return html;
 }
 
 /* ------------------------- Result ------------------------- */
@@ -1592,8 +1834,8 @@ function resultHtml() {
   html += '<p class="result-speech"><span class="who">シスター・エン</span>' + (allCorrect
     ? "全問正解、すばらしいです！判断の土台がしっかりしてきました。"
     : s.kind === "review"
-      ? "復習おつかれさまでした。間違えた問題はまた戻ってきますから、安心してください。"
-      : "おつかれさまでした。間違えた問題は復習に戻ってくるので、一緒に覚え直しましょう。") + "</p></div>";
+      ? "復習おつかれさまでした。間違えた問題は明日、今日正解した問題は3日後にもう一度出ます。そこで正解したら卒業です。"
+      : "おつかれさまでした。間違えた問題は明日「今日の復習」に出るので、一緒に覚え直しましょう。") + "</p></div>";
   html += '<div class="stat-grid">';
   html += '<div class="stat"><p class="k">正答数</p><p class="v num">' + s.correct + "<small>/" + s.total + "</small></p></div>";
   html += '<div class="stat"><p class="k">' + icon("zap", 14, "color:var(--amber)") + '獲得XP</p><p class="v num">+' + s.xpEarned + "</p></div>";
@@ -1603,13 +1845,35 @@ function resultHtml() {
     html += '<p class="note-center">復習プレイのためXPは付きません（初回クリア時のみ獲得）。</p>';
   }
   html += '<p class="note-center">累計 ' + state.xp + " XP</p>";
-  if (s.freezeEarned) html += '<p class="note-center">7日連続達成！ストリーク保護を1つ獲得しました（休んでも連続が切れません）。</p>';
-  if (s.freezeUsed) html += '<p class="note-center">ストリーク保護を使って連続記録を守りました。</p>';
-  if (s.wrongTitles.length) {
-    html += '<section class="wrong-list"><h2>' +
-      (s.kind === "review" ? "もう一度復習に戻る問題" : "復習キューに入った問題") + "</h2><ul>";
-    s.wrongTitles.forEach(function (t) { html += "<li>・" + esc(t) + "</li>"; });
+  if (s.freezeUsed > 0) {
+    html += '<p class="note-center">' + icon("shield-check", 16) +
+      " お休みの日はストリーク保護" + s.freezeUsed +
+      "個で守られました。連続日数は途切れていません（残り" + (state.freezes || 0) + "個）。</p>";
+  }
+  if (s.freezeEarned > 0) {
+    html += '<p class="note-center">' + icon("shield-check", 16) +
+      " 7日連続達成！ストリーク保護を1個ゲットしました（所持" + (state.freezes || 0) +
+      "個／最大" + FREEZE_MAX + "個）。</p>";
+  }
+  if (s.kind === "review") {
+    html += '<p class="note-center">XPは復習の卒業時に付きます。</p>';
+  }
+  var resultLists = [
+    { titles: s.graduatedTitles || [], head: "卒業した問題" },
+    { titles: s.advancedTitles || [], head: "3日後にもう一度出る問題（そこで正解したら卒業）" },
+    { titles: s.wrongTitles,
+      head: s.kind === "review" ? "明日もう一度出る問題" : "明日「今日の復習」に出る問題" }
+  ];
+  resultLists.forEach(function (list) {
+    if (!list.titles.length) return;
+    html += '<section class="wrong-list"><h2>' + list.head + "</h2><ul>";
+    list.titles.forEach(function (t) { html += "<li>・" + esc(t) + "</li>"; });
     html += "</ul></section>";
+  });
+  var upcomingAfter = upcomingMistakes();
+  if (upcomingAfter.length > 0) {
+    html += '<p class="note-center">次回の復習は' +
+      formatDateKey(mistakeDueDate(upcomingAfter[0])) + "に" + upcomingAfter.length + "問です。</p>";
   }
   var share = shareData();
   var shareBody = shareText(share);
@@ -1639,8 +1903,9 @@ function resultHtml() {
     html += '<button type="button" class="btn btn-chunk btn-indigo" data-action="start-lesson" data-lesson="' + s.nextLesson.id + '">' +
       "<span>次のレッスンへ：" + esc(lessonLabel(s.nextLesson)) + " " + esc(s.nextLesson.title) + "</span></button>";
   }
-  if (dueMistakes().length > 0) {
-    html += '<button type="button" class="btn btn-chunk btn-amber" data-action="start-review">今日の復習（' + dueMistakes().length + "問）</button>";
+  var dueAfter = dueMistakes();
+  if (dueAfter.length > 0) {
+    html += '<button type="button" class="btn btn-chunk btn-amber" data-action="start-review">今日の復習をする（' + dueAfter.length + "問）</button>";
   }
   html += '<button type="button" class="btn btn-chunk btn-surface" data-action="go-home">学習パスに戻る</button>';
   html += "</div></main>";
@@ -1659,7 +1924,7 @@ function shareData() {
     kind: s.kind,
     label: s.shareLabel || s.title,
     title: s.shareTitle || s.title,
-    correct: s.correct, total: s.total,
+    correct: s.correct, total: s.total, graduated: s.graduated || 0,
     xpEarned: s.xpEarned, totalXp: state.xp,
     streak: displayStreak(state),
     allCorrect: s.correct === s.total
@@ -1669,7 +1934,7 @@ function shareText(d) {
   var lines = [];
   if (d.kind === "review") {
     lines.push("「とうしクエスト」で復習クエストを終えました！");
-    lines.push(d.total + "問中" + d.correct + "問を卒業" +
+    lines.push(d.total + "問中" + d.correct + "問正解・" + d.graduated + "問卒業" +
       (d.allCorrect ? "（全問クリア）" : "") + "・+" + d.xpEarned + " XP・" + d.streak + "日連続");
   } else {
     lines.push("「とうしクエスト」で" + d.label + "「" + d.title + "」をクリア！");
@@ -1682,7 +1947,7 @@ function shareText(d) {
   return lines.join("\n");
 }
 function shareKey(d) {
-  return [d.kind, d.label, d.title, d.correct, d.total, d.xpEarned, d.totalXp, d.streak, todayKey()].join("|");
+  return [d.kind, d.label, d.title, d.correct, d.total, d.graduated, d.xpEarned, d.totalXp, d.streak, todayKey()].join("|");
 }
 function shareFont(weight, size) {
   return weight + " " + size + 'px ui-rounded, "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif';
@@ -1813,7 +2078,7 @@ function drawShareCard(canvas, d) {
   ctx.font = shareFont(800, 36);
   ctx.fillText("とうしクエスト", 114, 92);
   /* 復習は問題数が7問とは限らないので、実際の問数を出す */
-  var topBadge = d.kind === "review" ? "復習・" + d.total + "問" : "毎日3分・7問";
+  var topBadge = d.kind === "review" ? "今日の復習・" + d.total + "問" : "毎日3分・7問";
   ctx.font = shareFont(800, 24);
   var topBadgeW = Math.max(196, ctx.measureText(topBadge).width + 48);
   ctx.fillStyle = "rgba(255,255,255,0.18)";
@@ -2048,9 +2313,9 @@ function shareResult() {
 function backupJson() {
   return JSON.stringify({
     app: "toushi-quest", version: 1, exportedAt: new Date().toISOString(),
-    xp: state.xp, streak: state.streak, lastStudyDate: state.lastStudyDate,
-    lessons: state.lessons, mistakes: state.mistakes,
-    freezes: state.freezes || 0, diagnosis: state.diagnosis || null
+    xp: state.xp, streak: state.streak, freezes: state.freezes || 0,
+    lastStudyDate: state.lastStudyDate,
+    lessons: state.lessons, mistakes: state.mistakes
   }, null, 2);
 }
 function isRecord(v) { return typeof v === "object" && v !== null && !Array.isArray(v); }
@@ -2069,6 +2334,8 @@ function parseBackup(text) {
   var xp = intIn(raw.xp, 0, 1000000);
   var streak = intIn(raw.streak, 0, 10000);
   if (xp === null || streak === null) throw new Error("XP・連続日数の値が正しくありません。");
+  var freezes = raw.freezes === undefined ? 0 : intIn(raw.freezes, 0, FREEZE_MAX);
+  if (freezes === null) throw new Error("ストリーク保護の値が正しくありません。");
   var lastStudyDate = null;
   if (raw.lastStudyDate !== null && raw.lastStudyDate !== undefined) {
     if (typeof raw.lastStudyDate !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(raw.lastStudyDate)) {
@@ -2099,18 +2366,10 @@ function parseBackup(text) {
     var known = QUESTION_BY_ID[entry.questionId];
     var wrongCount = intIn(entry.wrongCount === undefined ? 1 : entry.wrongCount, 1, 10000);
     if (!known || wrongCount === null) { skipped += 1; return; }
-    var stage = intIn(entry.stage === undefined ? 0 : entry.stage, 0, 2);
-    var dueDate = typeof entry.dueDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(entry.dueDate) ? entry.dueDate : null;
-    mistakeMap[entry.questionId] = {
-      questionId: entry.questionId, lessonId: known.lesson.id, wrongCount: wrongCount,
-      stage: stage === null ? 0 : stage, dueDate: dueDate
-    };
+    mistakeMap[entry.questionId] = normalizeMistake(entry, known.lesson.id, wrongCount);
   });
-  var freezes = intIn(raw.freezes === undefined ? 0 : raw.freezes, 0, 2);
   return {
-    xp: xp, streak: streak, lastStudyDate: lastStudyDate,
-    freezes: freezes === null ? 0 : freezes,
-    diagnosis: typeof raw.diagnosis === "string" ? raw.diagnosis : null,
+    xp: xp, streak: streak, freezes: freezes, lastStudyDate: lastStudyDate,
     lessons: Object.keys(lessonMap).map(function (k) { return lessonMap[k]; }),
     mistakes: Object.keys(mistakeMap).map(function (k) { return mistakeMap[k]; }),
     exportedAt: typeof raw.exportedAt === "string" ? raw.exportedAt : null,
@@ -2151,8 +2410,10 @@ function infoHtml() {
     "<ul>" +
     "<li>・1日1レッスン、約3分・7問が目安です。無理なく続けるのがコツです。</li>" +
     "<li>・セクション0から順に進めます。レッスンは説明カードを読んでから確認問題に答える形で、途中でも説明カードに戻れます。</li>" +
-    "<li>・間違えた問題は復習キューに入り、復習で正解すると卒業します。</li>" +
+    "<li>・間違えた問題は翌日にホームの「今日の復習」へ出ます。復習で正解したら3日後にもう一度出て、そこで正解すると卒業します。復習で間違えたら翌日に戻ります。</li>" +
     "<li>・XPはレッスンの初回クリア時と復習の卒業時に獲得できます。学習した日が連続日数にカウントされます。</li>" +
+    "<li>・ストリーク保護：7日連続で学習すると1個もらえます（最大2個）。1日お休みしても、保護を1個使って連続日数が途切れません。手続きは不要で、自動で使われます。</li>" +
+    "<li>・60秒診断：ホームの「60秒診断」から6問に答えると、投資タイプと担当シスター、おすすめの進み方が分かります。</li>" +
     "<li>・次のレッスン・セクションは、前のものを終えると解放されます。</li>" +
     "<li>・レッスンや復習の結果画面から、結果カード画像つきでThreadsやXにシェアできます。</li></ul>" +
     '<button type="button" class="btn btn-chunk btn-sky mt4" data-action="show-guide">初回ガイドをもう一度見る</button>');
@@ -2193,7 +2454,7 @@ function infoHtml() {
   html += infoSection("shield-alert", "プライバシーポリシー",
     "<ul>" +
     "<li>・アカウント登録は不要です。氏名・メールアドレス・電話番号などの個人情報は収集しません。</li>" +
-    "<li>・学習進捗（XP、連続日数、最終学習日、レッスンごとの完了状況、復習キューの問題）は、" +
+    "<li>・学習進捗（XP、連続日数、ストリーク保護の所持数、最終学習日、レッスンごとの完了状況、復習キューの問題と出題予定日）は、" +
     "お使いの端末のブラウザ内（localStorage）にのみ保存されます。サーバーへ送信されることはなく、他の利用者に公開されることもありません。</li>" +
     "<li>・初回ガイドを表示したかどうかも、ブラウザ内に保存します。</li>" +
     "<li>・サービス改善のため、アクセス解析（Vercel Web Analytics）を使い、匿名の利用統計（ページの閲覧数など）を収集します。" +
@@ -2203,7 +2464,9 @@ function infoHtml() {
     '<p class="date">制定日：2026年12月12日</p>');
 
   var transfer = "<p><strong>現在の進捗：完了 " + doneCount + "/" + LESSONS.length + " レッスン・" +
-    state.xp + " XP・" + streak + "日連続・復習 " + state.mistakes.length + "問</strong></p>" +
+    state.xp + " XP・" + streak + "日連続・ストリーク保護 " + (state.freezes || 0) +
+    "個・今日の復習 " + dueMistakes().length + "問（復習キュー計 " +
+    state.mistakes.length + "問）</strong></p>" +
     '<p class="sub" style="margin-top:0.375rem;">端末を変えるときや、バックアップを取りたいときに使います。' +
     "進捗はこの端末のブラウザ内にのみ保存されるため、ブラウザのデータを消すと進捗も消えます。" +
     "インポートすると現在の進捗は上書きされます。</p>";
@@ -2226,7 +2489,9 @@ function infoHtml() {
     var p = ui.pending;
     transfer += '<div class="pending-box pop-in"><p class="t">この進捗で上書きしますか？</p>' +
       '<p class="s">完了 ' + p.lessons.length + "/" + LESSONS.length + " レッスン・" + p.xp + " XP・" +
-      p.streak + "日連続・復習 " + p.mistakes.length + "問" +
+      p.streak + "日連続・ストリーク保護 " + (p.freezes || 0) + "個・今日の復習 " +
+      p.mistakes.filter(function (m) { return mistakeDueDate(m) <= todayKey(); }).length +
+      "問（復習キュー計 " + p.mistakes.length + "問）" +
       (p.exportedAt ? "（" + esc(p.exportedAt.slice(0, 10)) + " にエクスポート）" : "") + "</p>";
     if (p.skipped > 0) {
       transfer += '<p class="s" style="color:var(--dim);">このバージョンに存在しないデータ ' + p.skipped + " 件は取り込まれません。</p>";
@@ -2238,7 +2503,7 @@ function infoHtml() {
   }
   html += infoSection("arrow-left-right", "進捗の移行（エクスポート／インポート）", transfer);
 
-  var reset = "<p>XP・連続日数・レッスンの完了状況・復習キューをすべて消して、最初からやり直せます。</p>";
+  var reset = "<p>XP・連続日数・ストリーク保護・レッスンの完了状況・復習キューをすべて消して、最初からやり直せます。</p>";
   if (ui.resetMessage) reset += '<p class="msg-ok" role="status">' + esc(ui.resetMessage) + "</p>";
   if (ui.resetError) reset += '<p class="msg-error" role="alert">' + esc(ui.resetError) + "</p>";
   if (ui.confirmingReset) {
@@ -2293,27 +2558,29 @@ document.addEventListener("click", function (event) {
     if (lesson) startLesson(lesson);
   } else if (action === "start-review") {
     startReview();
-  } else if (action === "start-diagnosis") {
+  } else if (action === "open-diagnosis") {
     startDiagnosis();
-  } else if (action === "diag-answer") {
-    var dq = DIAG_QUESTIONS[diag.index];
-    var dc = dq.choices[Number(el.getAttribute("data-choice"))];
-    if (dc) diag.scores[dc.a] += 1;
+  } else if (action === "diag-choose") {
+    diag.answers.push(el.getAttribute("data-type"));
     diag.index += 1;
-    if (diag.index >= DIAG_QUESTIONS.length) {
-      var best = "en";
-      ["midori", "akane"].forEach(function (k) { if (diag.scores[k] > diag.scores[best]) best = k; });
-      diag.result = best;
-      state.diagnosis = DIAG_TYPES[best].name;
-      saveState();
-    }
+    diag.copied = false;
+    if (diag.index >= DIAG_QUESTIONS.length) diag.result = diagResultType();
     render(true);
+  } else if (action === "diag-back") {
+    if (diag.index > 0) {
+      diag.answers.pop();
+      diag.index -= 1;
+      render(true);
+    }
+  } else if (action === "diag-restart") {
+    startDiagnosis();
   } else if (action === "diag-copy") {
     var dtype = DIAG_TYPES[diag.result];
-    copyText("「とうしクエスト」60秒シスター診断の結果は「" + dtype.name + "」でした！\n" +
-      dtype.sister + "と一緒に毎日3分・7問で投資の基礎を学べる、登録不要の無料アプリです。\n" +
-      "https://toushi-quest.vercel.app/\n#とうしクエスト #投資の勉強").then(function (ok) {
-      setShareStatus(ok ? "診断結果をコピーしました。" : "コピーできませんでした。", !ok);
+    copyText("「とうしクエスト」の60秒診断で、私は「" + dtype.name + "」（担当：" +
+      dtype.sister + "）でした！\n毎日3分・7問で投資の基礎を学べる、登録不要の無料アプリです。\n" +
+      APP_URL + "\n#とうしクエスト #投資の勉強").then(function (ok) {
+      diag.copied = ok;
+      render(false);
     });
   } else if (action === "open-info") {
     infoUi = freshInfoUi();
@@ -2322,6 +2589,7 @@ document.addEventListener("click", function (event) {
   } else if (action === "go-home") {
     screen = { name: "home" };
     runner = null;
+    diag = null;
     render(true);
   } else if (action === "guide-close") {
     writeGuideSeen();
@@ -2437,9 +2705,9 @@ document.addEventListener("click", function (event) {
     if (infoUi.pending) {
       state = {
         xp: infoUi.pending.xp, streak: infoUi.pending.streak,
+        freezes: infoUi.pending.freezes || 0,
         lastStudyDate: infoUi.pending.lastStudyDate,
-        lessons: infoUi.pending.lessons, mistakes: infoUi.pending.mistakes,
-        freezes: infoUi.pending.freezes || 0, diagnosis: infoUi.pending.diagnosis || null
+        lessons: infoUi.pending.lessons, mistakes: infoUi.pending.mistakes
       };
       saveState();
       infoUi.pending = null;
