@@ -15,15 +15,15 @@
     <!-- OGP画像は assets/ogp.png。同梱の配置のまま公開サイトへ置くこと
          （index.htmlと一緒に assets/ogp.png をアップロード）。
          data URIはSNSのプレビューに使えないため、絶対URLで参照する。 -->
-    <meta property="og:image" content="https://toushi-quest.vercel.app/assets/ogp.png" />
-    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image" content="https://toushi-quest.vercel.app/api/ogp" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="とうしクエスト｜毎日3分、投資の冒険。全21レッスン・147問、登録不要。案内役シスター3人" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="とうしクエスト｜毎日3分、投資の冒険" />
     <meta name="twitter:description" content="毎日3分・7問で投資の基礎を学ぶ学習アプリ。超入門から株コースまで全21レッスン・147問。登録不要。" />
-    <meta name="twitter:image" content="https://toushi-quest.vercel.app/assets/ogp.png" />
+    <meta name="twitter:image" content="https://toushi-quest.vercel.app/api/ogp" />
     <meta name="twitter:image:alt" content="とうしクエスト｜毎日3分、投資の冒険。全21レッスン・147問、登録不要。案内役シスター3人" />
     <meta name="theme-color" content="#3b4bd8" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233b4bd8'/%3E%3Cpolyline points='12,44 26,32 36,38 52,18' fill='none' stroke='%23ffffff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpolyline points='40,18 52,18 52,30' fill='none' stroke='%2358b531' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
@@ -840,6 +840,24 @@
       }
       .review-card .t { margin: 0; font-weight: 800; line-height: 1.5; }
       .review-card .b { margin: 0.25rem 0 0; font-size: 0.875rem; font-weight: 700; line-height: 1.75; color: var(--dim); }
+      /* Home CTA hierarchy: today's lesson is the primary action;
+         diagnosis and review sit one step smaller below it. */
+      .hero .continue {
+        margin-top: 1.125rem; padding: 1.125rem 1.25rem; min-height: 4rem;
+        font-size: 1.1875rem; font-weight: 800; border-radius: 1.25rem;
+        box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.6), 0 6px 0 var(--btn-edge, rgba(0,0,0,0.25)), 0 16px 32px rgba(0,0,0,0.22);
+      }
+      .review-banner { margin-top: 0.875rem; padding: 0.75rem 1rem; border-radius: 1.25rem; }
+      .review-banner .t { font-size: 1rem; }
+      .review-banner .s { font-size: 0.8125rem; }
+      .review-card { margin-top: 0.875rem; padding: 0.75rem 1rem; border-radius: 1.25rem; }
+      .review-card .review-badge { width: 2.5rem; height: 2.5rem; }
+      .review-card .t { font-size: 0.9375rem; }
+      .review-card .b { font-size: 0.8125rem; line-height: 1.65; }
+      .diag-banner { margin-top: 0.75rem; padding: 0.625rem 0.875rem 0.625rem 1rem; border-radius: 1.25rem; }
+      .diag-banner img { height: 3.5rem; margin-bottom: -0.625rem; }
+      .diag-banner .t { font-size: 1rem; }
+      .diag-banner .s { font-size: 0.8125rem; line-height: 1.5; }
       .freeze-slots { display: flex; gap: 0.375rem; margin-top: 0.5rem; }
       .freeze-slot {
         display: flex; align-items: center; justify-content: center;
@@ -1429,7 +1447,7 @@ function homeHtml() {
       : "今日の1レッスンを始めましょう。") + "</p>";
   if (cont) {
     html += '<button type="button" class="btn btn-chunk continue" data-action="start-lesson" data-lesson="' + cont.id + '">' +
-      icon("play", 20) + "<span>つづきを始める：" + esc(lessonLabel(cont)) + " " + esc(cont.title) + "</span></button>";
+      icon("play", 24) + "<span>今日の分をつづける：" + esc(lessonLabel(cont)) + " " + esc(cont.title) + "</span></button>";
   }
   html += "</section>";
   html += reviewCardHtml(due, upcoming);
